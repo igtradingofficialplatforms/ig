@@ -7867,3 +7867,6 @@ video {
 .negative {
   color: #ff4757 !important;
 }
+.mobile-nav {
+  grid-template-columns: repeat(6, 1fr);
+}

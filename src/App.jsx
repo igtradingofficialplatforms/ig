@@ -9,6 +9,7 @@ import {
 } from "react-icons/si";
 import React, { useEffect, useMemo, useRef, useState } from 'react'
 import './consoleWelcome.js';
+import Trading from './AITrading.jsx'
 import countryToCurrency from 'country-to-currency';
 import AdminPanel from './Admin.jsx'
 import CustomerService from './CustomerService.jsx'
@@ -4219,19 +4220,19 @@ useEffect(() => {
   connectCrypto();
 
   const providerSymbols = {
-    USDT: 'USDT/USD',
-    AAPL: 'AAPL',
-    NVDA: 'NVDA',
-    TSLA: 'TSLA',
-    GBPUSD: 'GBP/USD',
-    EURUSD: 'EUR/USD',
-    USDJPY: 'USD/JPY',
-    SPX: 'SPX',
-    NDX: 'NDX',
-    DAX: 'DAX',
-    DJI: 'DJI'
-  };
-
+  USDT: 'USDT/USD',
+  XAU: 'XAU/USD',
+  AAPL: 'AAPL',
+  NVDA: 'NVDA',
+  TSLA: 'TSLA',
+  GBPUSD: 'GBP/USD',
+  EURUSD: 'EUR/USD',
+  USDJPY: 'USD/JPY',
+  SPX: 'SPX',
+  NDX: 'NDX',
+  DAX: 'DAX',
+  DJI: 'DJI'
+};
   let pricePollTimer;
   let pricePollStopped = false;
 
@@ -4317,7 +4318,7 @@ useEffect(() => {
   ...cryptoMarkets
 ].find(m => m.symbol === selected)
 
-  if (!market || market.symbol === 'XAU') return
+ if (!market) return
 
   const controller = new AbortController()
 
@@ -4358,18 +4359,18 @@ candles = data.map(k => ({
       } else {
         // Other markets use your existing /api/market backend.
         const providerSymbols = {
-          AAPL: 'AAPL',
-          NVDA: 'NVDA',
-          TSLA: 'TSLA',
-          GBPUSD: 'GBP/USD',
-          EURUSD: 'EUR/USD',
-          USDJPY: 'USD/JPY',
-          SPX: 'SPX',
-          NDX: 'NDX',
-          DAX: 'DAX',
-          DJI: 'DJI'
-        }
-
+  XAU: 'XAU/USD',
+  AAPL: 'AAPL',
+  NVDA: 'NVDA',
+  TSLA: 'TSLA',
+  GBPUSD: 'GBP/USD',
+  EURUSD: 'EUR/USD',
+  USDJPY: 'USD/JPY',
+  SPX: 'SPX',
+  NDX: 'NDX',
+  DAX: 'DAX',
+  DJI: 'DJI'
+};
         const providerSymbol = providerSymbols[market.symbol]
         if (!providerSymbol) return
 
@@ -4630,8 +4631,6 @@ useEffect(() => {
 
 // Load real XAUS historical Gold candles
 useEffect(() => {
-  if (selected !== 'XAU') return;
-
   const controller = new AbortController();
 
   const loadGoldHistory = async () => {
@@ -4717,7 +4716,7 @@ useEffect(() => {
   loadGoldHistory();
 
   return () => controller.abort();
-}, [selected, chartTimeframe]);
+}, [chartTimeframe]);
 
   const installApp = async () => {
     if (installPrompt) { installPrompt.prompt(); await installPrompt.userChoice; setInstallPrompt(null) }
@@ -5705,6 +5704,7 @@ if (!authSession && !isAdminRoute) {
   {[
     { name: 'Home' },
     { name: 'Trade' },
+    { name: 'AI Trading' },
     { name: 'Dashboard' },
     { name: 'Assets' },
     { name: 'Earn' }
@@ -6336,7 +6336,29 @@ onTimeframeChange={setChartTimeframe}
           </div><div className="panel trade-controls"><div className="control-head"><h2>Place trade</h2><span className="tiny-tag">IG</span></div><div className="label-row"><label>Direction</label></div><div className="direction-row"><button className={`direction buy ${direction === 'BUY' ? 'direction-active' : ''}`} onClick={() => setDirection('BUY')}>↗ BUY</button><button className={`direction sell ${direction === 'SELL' ? 'direction-active' : ''}`} onClick={() => setDirection('SELL')}>↘ SELL</button></div><label className="field-label">Trade duration</label><div className="duration-options">{[30, 60, 120].map(d => <button key={d} className={duration === d ? 'duration-active' : ''} onClick={() => { setDuration(d); setAmount(d === 30 ? '100' : d === 60 ? '12000' : '35000') }}><strong>{d}s</strong><small>{d === 30 ? '20% rate' : d === 60 ? '40% rate' : '80% rate'}</small></button>)}</div><label className="field-label" htmlFor="amount">Amount (USDT)</label><div className="amount-input"><span>$</span><input id="amount" type="number" min="1" value={amount} onChange={e => setAmount(e.target.value)} /></div><div className="amount-hint">{duration === 30 ? 'Amount range: $20 – $10,000' : duration === 60 ? '$12,000 – $30,000' : '$35,000 – $99,000'} · Account balance: {money(balance)}</div><button className="btn btn-gold btn-full btn-large"disabled={tradeStarting || !!(trade && !trade.done)}onClick={startTrade}
 >{tradeStarting ? 'Saving trade...' : !tradeEnabled ? 'Trading' : trade && !trade.done ? `Trade running · ${remaining}s` : 'Start trade'} <span>↗</span></button><p className="fine-print">IG trading platforms</p></div></div>
         </section>}
-
+{page === 'AI Trading' && (
+  <section className="page-section">
+    <Trading
+      asset={asset}
+      fundingBalance={fundingTotalUSDT}
+      markets={markets}
+      livePrices={livePrices}
+      liveCandles={liveCandles}
+      candles={liveCandles[asset?.symbol] || []}
+      timeframe={chartTimeframe}
+      onTimeframeChange={setChartTimeframe}
+      onSelectAsset={(symbol) => {
+        setSelected(symbol);
+        setSelectedAsset(symbol);
+      }}
+      connection={
+        asset?.kind === 'Crypto'
+          ? marketConnection.crypto
+          : marketConnection.other
+      }
+    />
+  </section>
+)}
         {page === 'Deposit' && (
   <section className="page-section narrow-page deposit-page">
 
@@ -10348,7 +10370,7 @@ setTelegramUrl={setTelegramUrl}
        
 
 <nav className="mobile-nav">
-  {['Home', 'Trade', 'Dashboard', 'Assets', 'Earn'].map((item) => (
+  {['Home', 'Trade', 'AI Trading', 'Dashboard', 'Assets', 'Earn'].map((item) => (
     <button
       key={item}
       onClick={() => setPage(item)}
@@ -10366,7 +10388,21 @@ setTelegramUrl={setTelegramUrl}
             <path d="M7 7h13l-3-3M17 17H4l3 3" />
           </svg>
         )}
-
+{item === 'AI Trading' && (
+  <svg
+    viewBox="0 0 24 24"
+    width="22"
+    height="22"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.8"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <circle cx="12" cy="12" r="9" />
+    <path d="M12 7v10M7 12h10M9 9l6 6M15 9l-6 6" />
+  </svg>
+)}
         {item === 'Dashboard' && (
   <svg
     viewBox="0 0 24 24"

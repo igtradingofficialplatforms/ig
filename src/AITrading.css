@@ -1,0 +1,3965 @@
+
+:root {
+  --ait-bg: #080d17;
+  --ait-panel: #101827;
+  --ait-panel-2: #141f30;
+  --ait-border: rgba(148, 163, 184, 0.13);
+  --ait-text: #edf3fb;
+  --ait-muted: #8493a8;
+  --ait-green: #20d99a;
+  --ait-green-bg: rgba(32, 217, 154, 0.12);
+  --ait-red: #ff6475;
+  --ait-red-bg: rgba(255, 100, 117, 0.12);
+  --ait-blue: #60a5fa;
+  --ait-blue-bg: rgba(96, 165, 250, 0.12);
+  --ait-gold: #e6bd68;
+  --ait-radius: 15px;
+}
+
+.ait-root {
+  width: 100%;
+  min-width: 0;
+  color: var(--ait-text);
+  font-family: Inter, Manrope, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 13px;
+  line-height: 1.55;
+  padding: 5px 0 25px;
+}
+
+.ait-root * {
+  box-sizing: border-box;
+}
+
+.ait-root button,
+.ait-root input,
+.ait-root select {
+  font: inherit;
+}
+
+.ait-root button {
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* Header */
+
+.ait-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin: 5px 0 23px;
+}
+
+.ait-head > div > small {
+  color: var(--ait-gold);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 2.5px;
+}
+
+.ait-head h1 {
+  margin: 6px 0;
+  font-size: clamp(25px, 3vw, 36px);
+  line-height: 1.2;
+  font-weight: 850;
+  letter-spacing: -1.2px;
+  color: #ffffff;
+}
+
+.ait-head p {
+  margin: 7px 0 0;
+  color: var(--ait-muted);
+  font-size: 12px;
+}
+
+.ait-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 13px;
+  border: 1px solid rgba(32, 217, 154, 0.22);
+  border-radius: 9px;
+  background: rgba(32, 217, 154, 0.07);
+  color: #9debd0;
+  font-size: 11px;
+  font-weight: 750;
+  animation: aitStatusGlow 3s infinite;
+}
+
+.ait-status b {
+  margin-left: 5px;
+  padding: 4px 7px;
+  border-radius: 5px;
+  background: rgba(230, 189, 104, 0.13);
+  color: var(--ait-gold);
+  font-size: 9px;
+  letter-spacing: 0.7px;
+}
+
+@keyframes aitStatusGlow {
+  0%, 100% {
+    box-shadow: 0 0 0 rgba(32, 217, 154, 0);
+  }
+  50% {
+    box-shadow: 0 0 13px rgba(32, 217, 154, 0.10);
+  }
+}
+
+/* Navigation */
+
+.ait-tabs {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px;
+  margin-bottom: 20px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  border: 1px solid var(--ait-border);
+  border-radius: 12px;
+  background: #0d1522;
+}
+
+.ait-tabs button {
+  flex: 0 0 auto;
+  padding: 10px 15px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: #8d9bb0;
+  font-size: 11px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.ait-tabs button:hover {
+  color: #ffffff;
+  background: rgba(255,255,255,0.045);
+}
+
+.ait-tabs button.active {
+  color: #ffffff;
+  background: linear-gradient(135deg, #1d3550, #173e42);
+  border-color: rgba(32, 217, 154, 0.28);
+  box-shadow: inset 0 0 15px rgba(32, 217, 154, 0.05);
+}
+
+/* Main panels */
+
+.ait-panel {
+  min-width: 0;
+  padding: 19px;
+  margin-bottom: 16px;
+  border: 1px solid var(--ait-border);
+  border-radius: var(--ait-radius);
+  background: linear-gradient(145deg, #121d2d, #0e1725);
+  box-shadow: 0 8px 28px rgba(0,0,0,0.15);
+}
+
+.ait-panel h2 {
+  margin: 0 0 12px;
+  color: #f3f7ff;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.25px;
+}
+
+.ait-panel h2 span {
+  margin-left: 5px;
+  color: var(--ait-muted);
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.ait-panel h3 {
+  margin: 20px 0 12px;
+  color: #dce7f5;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.ait-panel p {
+  color: #a0aec0;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.ait-panelhead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.ait-panelhead h2 {
+  margin-bottom: 4px;
+}
+
+.ait-panelhead p {
+  margin: 3px 0;
+}
+
+/* Layout */
+
+.ait-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+.ait-columns > * {
+  min-width: 0;
+}
+
+.ait-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.ait-metrics.ait-two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.ait-metric {
+  min-width: 0;
+  min-height: 105px;
+  padding: 15px;
+  border: 1px solid var(--ait-border);
+  border-radius: 12px;
+  background: linear-gradient(145deg, #142033, #101a29);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  overflow: hidden;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.ait-metric:hover {
+  border-color: rgba(96, 165, 250, 0.3);
+  transform: translateY(-2px);
+}
+
+.ait-metric small {
+  color: #8495aa;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 0.45px;
+  text-transform: uppercase;
+}
+
+.ait-metric strong {
+  color: #f4f8ff;
+  font-size: clamp(17px, 2vw, 23px);
+  font-weight: 850;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+.ait-metric span {
+  color: #74849a;
+  font-size: 10px;
+}
+
+/* Profit and loss colors */
+
+.ait-up {
+  color: var(--ait-green) !important;
+  font-weight: 800;
+  text-shadow: 0 0 12px rgba(32, 217, 154, 0.12);
+}
+
+.ait-down {
+  color: var(--ait-red) !important;
+  font-weight: 800;
+  text-shadow: 0 0 12px rgba(255, 100, 117, 0.12);
+}
+
+/* Signal badges */
+
+.ait-signal {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 65px;
+  padding: 6px 12px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.8px;
+}
+
+.ait-signal.buy {
+  color: var(--ait-green);
+  background: var(--ait-green-bg);
+  border-color: rgba(32, 217, 154, 0.28);
+}
+
+.ait-signal.sell {
+  color: var(--ait-red);
+  background: var(--ait-red-bg);
+  border-color: rgba(255, 100, 117, 0.28);
+}
+
+.ait-signal.wait {
+  color: var(--ait-gold);
+  background: rgba(230, 189, 104, 0.10);
+  border-color: rgba(230, 189, 104, 0.25);
+}
+
+/* Chart */
+
+.ait-chart {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid rgba(148, 163, 184, 0.09);
+  border-radius: 10px;
+  background: #0b1421;
+}
+
+.ait-chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 180px;
+}
+
+.ait-grid {
+  stroke: rgba(148, 163, 184, 0.12);
+  stroke-width: 1;
+  stroke-dasharray: 4 5;
+}
+
+.ait-axis {
+  fill: #8292a8;
+  font-size: 10px;
+}
+
+.ait-ema {
+  fill: none;
+  stroke: #f5c451;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.ait-sma {
+  fill: none;
+  stroke: #65a9ff;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.ait-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  padding: 13px 2px 0;
+  color: #8796aa;
+  font-size: 10px;
+}
+
+.ait-tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 17px;
+  margin: 10px 0 13px;
+  color: #aab7c8;
+  font-size: 11px;
+}
+
+.ait-tools label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.ait-tools input,
+.ait-setting-toggle input {
+  accent-color: var(--ait-green);
+}
+
+.ait-tools > span {
+  margin-left: auto;
+  color: #75859b;
+  font-size: 10px;
+}
+
+.ait-tf {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.ait-tf button {
+  padding: 6px 10px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: #182538;
+  color: #9aabc0;
+  font-size: 10px;
+  font-weight: 750;
+}
+
+.ait-tf button:hover,
+.ait-tf button.active {
+  border-color: rgba(32, 217, 154, 0.3);
+  background: var(--ait-green-bg);
+  color: var(--ait-green);
+}
+
+/* Indicator intelligence */
+
+.ait-indicators {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.ait-indicators > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 12px;
+  border: 1px solid rgba(148, 163, 184, 0.10);
+  border-radius: 9px;
+  background: rgba(8, 15, 27, 0.48);
+}
+
+.ait-indicators small {
+  color: #8292a8;
+  font-size: 10px;
+}
+
+.ait-indicators b {
+  color: #eaf1fa;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ait-indicators span {
+  color: #91a0b4;
+  font-size: 10px;
+}
+
+/* Rows */
+
+.ait-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  min-height: 40px;
+  padding: 9px 0;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.09);
+}
+
+.ait-row:last-child {
+  border-bottom: 0;
+}
+
+.ait-row > span {
+  color: #91a0b4;
+  font-size: 11px;
+}
+
+.ait-row > b {
+  color: #e8eef8;
+  font-size: 11px;
+  font-weight: 750;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+/* Callout */
+
+.ait-callout {
+  padding: 15px;
+  margin: 14px 0;
+  border: 1px solid rgba(96, 165, 250, 0.18);
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgba(35, 70, 105, 0.18), rgba(15, 29, 46, 0.5));
+}
+
+.ait-callout > b {
+  display: block;
+  margin-bottom: 8px;
+  color: #8dc4ff;
+  font-size: 12px;
+  font-weight: 850;
+}
+
+.ait-callout p {
+  margin: 7px 0;
+  color: #a8b6c8;
+  font-size: 11px;
+}
+
+.ait-callout small {
+  display: block;
+  margin-top: 10px;
+  color: #8494a9;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+/* Paper trading */
+
+.ait-paper {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 10px;
+  border: 1px solid rgba(230, 189, 104, 0.25);
+  border-radius: 6px;
+  background: rgba(230, 189, 104, 0.10);
+  color: var(--ait-gold);
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.8px;
+}
+
+.ait-cash {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 16px;
+  margin-bottom: 16px;
+  border: 1px solid rgba(32, 217, 154, 0.2);
+  border-radius: 10px;
+  background: rgba(32, 217, 154, 0.07);
+}
+
+.ait-cash span {
+  color: #9aabbd;
+  font-size: 11px;
+}
+
+.ait-cash b {
+  color: var(--ait-green);
+  font-size: 22px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+
+.ait-side {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 10px 0 16px;
+}
+
+.ait-side button {
+  padding: 12px 8px;
+  border: 1px solid var(--ait-border);
+  border-radius: 8px;
+  background: #172337;
+  color: #9baabe;
+  font-size: 11px;
+  font-weight: 850;
+}
+
+.ait-side button.buy.active {
+  color: var(--ait-green);
+  border-color: rgba(32, 217, 154, 0.5);
+  background: rgba(32, 217, 154, 0.12);
+  box-shadow: inset 0 0 15px rgba(32, 217, 154, 0.05);
+}
+
+.ait-side button.sell.active {
+  color: var(--ait-red);
+  border-color: rgba(255, 100, 117, 0.5);
+  background: rgba(255, 100, 117, 0.12);
+  box-shadow: inset 0 0 15px rgba(255, 100, 117, 0.05);
+}
+
+.ait-side button.buy:hover {
+  border-color: rgba(32, 217, 154, 0.45);
+}
+
+.ait-side button.sell:hover {
+  border-color: rgba(255, 100, 117, 0.45);
+}
+
+/* Inputs and labels */
+
+.ait-root label {
+  display: block;
+  margin: 12px 0 6px;
+  color: #aab8ca;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.ait-root input:not([type="checkbox"]),
+.ait-root select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 41px;
+  padding: 10px 12px;
+  border: 1px solid rgba(148, 163, 184, 0.19);
+  border-radius: 8px;
+  outline: none;
+  background: #0b1421;
+  color: #edf4ff;
+  font-size: 12px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.ait-root input:focus,
+.ait-root select:focus {
+  border-color: rgba(96, 165, 250, 0.7);
+  box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.09);
+}
+
+.ait-root input:disabled,
+.ait-root select:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.ait-root input::placeholder {
+  color: #64748b;
+}
+
+.ait-root select option {
+  background: #111d2d;
+  color: #edf4ff;
+}
+
+.ait-setting-toggle {
+  display: flex !important;
+  align-items: center;
+  gap: 9px;
+  padding: 12px;
+  border: 1px solid var(--ait-border);
+  border-radius: 8px;
+  background: rgba(255,255,255,0.025);
+}
+
+/* Buttons */
+
+.ait-primary {
+  width: 100%;
+  min-height: 43px;
+  padding: 11px 16px;
+  margin-top: 15px;
+  border: 1px solid rgba(32, 217, 154, 0.35);
+  border-radius: 8px;
+  background: linear-gradient(135deg, #087d60, #10a879);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.35px;
+  box-shadow: 0 5px 18px rgba(16, 168, 121, 0.15);
+}
+
+.ait-primary:hover {
+  background: linear-gradient(135deg, #09916d, #13bd8a);
+  box-shadow: 0 7px 22px rgba(16, 168, 121, 0.23);
+  transform: translateY(-1px);
+}
+
+.ait-smallbtn {
+  padding: 8px 12px;
+  border: 1px solid rgba(96, 165, 250, 0.24);
+  border-radius: 7px;
+  background: rgba(96, 165, 250, 0.09);
+  color: #8fc4ff;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.ait-smallbtn:hover {
+  border-color: rgba(96, 165, 250, 0.5);
+  background: rgba(96, 165, 250, 0.16);
+}
+
+/* Open positions */
+
+.ait-position {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 14px;
+  margin: 10px 0;
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  border-radius: 10px;
+  background: rgba(8, 15, 27, 0.48);
+}
+
+.ait-position > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.ait-position > div:last-child {
+  align-items: flex-end;
+  flex-shrink: 0;
+}
+
+.ait-position b {
+  color: #edf4ff;
+  font-size: 12px;
+}
+
+.ait-position small {
+  color: #8c9bb0;
+  font-size: 10px;
+}
+
+.ait-position strong {
+  color: var(--ait-green);
+  font-size: 16px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Scanner and journal tables */
+
+.ait-tablewrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--ait-border);
+  border-radius: 10px;
+  background: rgba(8, 15, 27, 0.45);
+}
+
+.ait-tablewrap table {
+  width: 100%;
+  min-width: 620px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.ait-tablewrap th {
+  padding: 13px 12px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+  background: #172438;
+  color: #91a3ba;
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: 0.55px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.ait-tablewrap td {
+  padding: 12px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+  color: #b7c4d5;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.ait-tablewrap tr:last-child td {
+  border-bottom: 0;
+}
+
+.ait-tablewrap tbody tr {
+  transition: background 0.15s;
+}
+
+.ait-tablewrap tbody tr:hover {
+  background: rgba(96, 165, 250, 0.045);
+}
+
+.ait-tablewrap td b {
+  display: block;
+  color: #edf4ff;
+  font-size: 11px;
+}
+
+.ait-tablewrap td small {
+  display: block;
+  margin-top: 3px;
+  color: #75869d;
+  font-size: 9px;
+}
+
+/* Risk checklist */
+
+.ait-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 10px;
+  margin: 5px 0;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+  color: var(--ait-green);
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.ait-check span {
+  color: #aebdd0;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* Empty states */
+
+.ait-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 115px;
+  padding: 20px;
+  border: 1px dashed rgba(148, 163, 184, 0.22);
+  border-radius: 10px;
+  background: rgba(8, 15, 27, 0.35);
+  color: #7e8da3;
+  font-size: 11px;
+  text-align: center;
+}
+
+/* Notice */
+
+.ait-notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 15px;
+  margin: 0 0 16px;
+  border: 1px solid rgba(96, 165, 250, 0.25);
+  border-radius: 9px;
+  background: rgba(96, 165, 250, 0.09);
+  color: #a9d1ff;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.ait-notice button {
+  flex-shrink: 0;
+  border: 0;
+  background: transparent;
+  color: #a9d1ff;
+  font-size: 21px;
+  line-height: 1;
+}
+
+.ait-notice button:hover {
+  color: #ffffff;
+}
+
+/* Disclaimers */
+
+.ait-disclaimer {
+  margin: 14px 0 0 !important;
+  color: #73839a !important;
+  font-size: 10px !important;
+  line-height: 1.7 !important;
+}
+
+/* Footer */
+
+.ait-footer {
+  padding: 17px 5px 5px;
+  margin-top: 14px;
+  border-top: 1px solid var(--ait-border);
+  color: #687a91;
+  font-size: 10px;
+  line-height: 1.7;
+  text-align: center;
+}
+
+/* Scrollbars */
+
+.ait-root * {
+  scrollbar-color: #33465d #101827;
+  scrollbar-width: thin;
+}
+
+.ait-root ::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.ait-root ::-webkit-scrollbar-track {
+  background: #101827;
+}
+
+.ait-root ::-webkit-scrollbar-thumb {
+  border-radius: 10px;
+  background: #34475e;
+}
+
+/* Responsive tablet */
+
+@media (max-width: 900px) {
+  .ait-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ait-columns {
+    grid-template-columns: 1fr;
+  }
+
+  .ait-head {
+    align-items: flex-start;
+  }
+}
+
+/* Responsive mobile */
+
+@media (max-width: 600px) {
+  .ait-root {
+    font-size: 12px;
+  }
+
+  .ait-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .ait-head h1 {
+    font-size: 25px;
+  }
+
+  .ait-status {
+    font-size: 10px;
+  }
+
+  .ait-tabs {
+    margin-bottom: 14px;
+    border-radius: 9px;
+  }
+
+  .ait-tabs button {
+    padding: 9px 12px;
+    font-size: 10px;
+  }
+
+  .ait-panel {
+    padding: 13px;
+    border-radius: 11px;
+  }
+
+  .ait-metrics {
+    gap: 8px;
+  }
+
+  .ait-metric {
+    min-height: 92px;
+    padding: 11px;
+  }
+
+  .ait-metric strong {
+    font-size: 17px;
+  }
+
+  .ait-panelhead {
+    align-items: flex-start;
+  }
+
+  .ait-tf {
+    width: 100%;
+  }
+
+  .ait-tf button {
+    flex: 1;
+    padding: 7px 5px;
+  }
+
+  .ait-tools {
+    gap: 10px;
+  }
+
+  .ait-tools > span {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .ait-indicators {
+    gap: 7px;
+  }
+
+  .ait-indicators > div {
+    padding: 10px;
+  }
+
+  .ait-position {
+    padding: 11px;
+    gap: 8px;
+  }
+
+  .ait-position strong {
+    font-size: 14px;
+  }
+
+  .ait-cash b {
+    font-size: 19px;
+  }
+
+  .ait-row {
+    gap: 8px;
+  }
+
+  .ait-row > span,
+  .ait-row > b {
+    font-size: 10px;
+  }
+
+  .ait-legend {
+    gap: 10px;
+    font-size: 9px;
+  }
+}
+
+@media (max-width: 380px) {
+  .ait-metrics,
+  .ait-metrics.ait-two {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .ait-metric {
+    padding: 9px;
+  }
+
+  .ait-metric strong {
+    font-size: 15px;
+  }
+
+  .ait-side button {
+    font-size: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ait-root *,
+  .ait-root *::before,
+  .ait-root *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Metric number colors */
+
+.ait-root .ait-metric strong {
+  font-size: clamp(18px, 2vw, 23px);
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+
+.ait-root .ait-metric-gold strong {
+  color: #e6bd68 !important;
+}
+
+.ait-root .ait-metric-blue strong {
+  color: #60a5fa !important;
+}
+
+.ait-root .ait-metric-green strong {
+  color: #20d99a !important;
+}
+
+.ait-root .ait-metric-red strong {
+  color: #ff6475 !important;
+}
+
+.ait-root .ait-metric-yellow strong {
+  color: #facc15 !important;
+}
+
+.ait-root .ait-metric-purple strong {
+  color: #a78bfa !important;
+}
+
+.ait-root .ait-metric-neutral strong {
+  color: #edf3fb !important;
+}
+
+/* Metric card borders */
+
+.ait-root .ait-metric-gold {
+  border-top: 2px solid #e6bd68;
+}
+
+.ait-root .ait-metric-blue {
+  border-top: 2px solid #60a5fa;
+}
+
+.ait-root .ait-metric-green {
+  border-top: 2px solid #20d99a;
+}
+
+.ait-root .ait-metric-red {
+  border-top: 2px solid #ff6475;
+}
+
+.ait-root .ait-metric-yellow {
+  border-top: 2px solid #facc15;
+}
+
+.ait-root .ait-metric-purple {
+  border-top: 2px solid #a78bfa;
+}
+
+/* Scanner colors */
+
+.ait-root .ait-scanner-price {
+  color: #60a5fa !important;
+  font-weight: 850;
+  font-variant-numeric: tabular-nums;
+}
+
+.ait-root .ait-trend-green {
+  color: #20d99a !important;
+  font-weight: 850;
+}
+
+.ait-root .ait-trend-red {
+  color: #ff6475 !important;
+  font-weight: 850;
+}
+
+.ait-root .ait-trend-yellow {
+  color: #facc15 !important;
+  font-weight: 850;
+}
+
+/* Signal colors */
+
+.ait-root .ait-signal.buy {
+  color: #20d99a !important;
+  background: rgba(32, 217, 154, 0.13);
+  border-color: rgba(32, 217, 154, 0.35);
+}
+
+.ait-root .ait-signal.sell {
+  color: #ff6475 !important;
+  background: rgba(255, 100, 117, 0.13);
+  border-color: rgba(255, 100, 117, 0.35);
+}
+
+.ait-root .ait-signal.wait {
+  color: #facc15 !important;
+  background: rgba(250, 204, 21, 0.12);
+  border-color: rgba(250, 204, 21, 0.3);
+}
+
+/* Trading P/L */
+
+.ait-root .ait-up {
+  color: #20d99a !important;
+}
+
+.ait-root .ait-down {
+  color: #ff6475 !important;
+}
+
+/* Gold Market Logo */
+
+.ait-root .ait-gold-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 27px;
+  height: 27px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #ffe8a3, #d49a27, #98630c);
+  border: 1px solid #ffe6a0;
+  color: #382400;
+  font-size: 12px;
+  font-weight: 1000;
+  vertical-align: middle;
+  box-shadow: 0 0 12px rgba(230, 189, 104, 0.25);
+}
+
+/* =====================================
+   COMPLETE MOBILE RESPONSIVE LAYOUT
+   ===================================== */
+
+.ait-root {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: hidden;
+  overflow-wrap: anywhere;
+}
+
+.ait-root * {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* Mobile Navigation - All 10 Tabs Visible */
+
+@media (max-width: 700px) {
+
+  .ait-tabs {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+    width: 100%;
+    padding: 6px;
+    overflow: visible !important;
+    border-radius: 9px;
+  }
+
+  .ait-tabs button {
+    width: 100%;
+    min-width: 0;
+    padding: 9px 3px;
+    font-size: 9px;
+    line-height: 1.3;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: center;
+    border-radius: 6px;
+  }
+
+  /* Header */
+
+  .ait-head {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    width: 100%;
+    margin-bottom: 12px;
+  }
+
+  .ait-head h1 {
+    font-size: 22px;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+
+  .ait-head p {
+    font-size: 10px;
+    line-height: 1.5;
+  }
+
+  .ait-status {
+    max-width: 100%;
+    flex-wrap: wrap;
+    font-size: 9px;
+  }
+
+  /* All Layouts */
+
+  .ait-columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    gap: 9px;
+  }
+
+  .ait-metrics,
+  .ait-metrics.ait-two {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+    width: 100%;
+  }
+
+  .ait-panel {
+    width: 100%;
+    padding: 11px;
+    margin-bottom: 9px;
+    border-radius: 9px;
+  }
+
+  .ait-panel h2 {
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  .ait-panel h3 {
+    font-size: 11px;
+    margin: 13px 0 8px;
+  }
+
+  .ait-panel p {
+    font-size: 10px;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+  }
+
+  /* Metric Cards */
+
+  .ait-metric {
+    width: 100%;
+    min-height: 75px;
+    padding: 9px;
+    gap: 4px;
+    border-radius: 8px;
+  }
+
+  .ait-metric small {
+    font-size: 8px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+
+  .ait-metric strong {
+    font-size: clamp(12px, 4vw, 17px) !important;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+
+  .ait-metric span {
+    font-size: 8px;
+    line-height: 1.35;
+  }
+
+  /* Gold Logo */
+
+  .ait-gold-logo {
+    width: 21px !important;
+    height: 21px !important;
+    font-size: 9px !important;
+    margin-right: 4px !important;
+  }
+
+  /* Panel Headers */
+
+  .ait-panelhead {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  .ait-panelhead h2 {
+    font-size: 12px;
+  }
+
+  .ait-paper,
+  .ait-signal {
+    font-size: 8px;
+    padding: 5px 7px;
+  }
+
+  /* Inputs */
+
+  .ait-root label {
+    font-size: 9px;
+    margin: 9px 0 5px;
+  }
+
+  .ait-root input:not([type="checkbox"]),
+  .ait-root select {
+    width: 100%;
+    min-height: 37px;
+    padding: 8px;
+    font-size: 11px;
+  }
+
+  /* Trading Buttons */
+
+  .ait-side {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .ait-side button {
+    padding: 10px 4px;
+    font-size: 9px;
+    white-space: normal;
+  }
+
+  .ait-primary {
+    width: 100%;
+    min-height: 39px;
+    padding: 9px;
+    font-size: 10px;
+    white-space: normal;
+  }
+
+  .ait-smallbtn {
+    max-width: 100%;
+    padding: 7px 9px;
+    font-size: 9px;
+    white-space: normal;
+  }
+
+  /* Indicator Cards */
+
+  .ait-indicators {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .ait-indicators > div {
+    padding: 8px;
+  }
+
+  .ait-indicators small,
+  .ait-indicators span {
+    font-size: 8px;
+  }
+
+  .ait-indicators b {
+    font-size: 11px;
+    overflow-wrap: anywhere;
+  }
+
+  /* Information Rows */
+
+  .ait-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 7px;
+    padding: 8px 0;
+  }
+
+  .ait-row > span {
+    flex: 1 1 45%;
+    font-size: 9px;
+    overflow-wrap: anywhere;
+  }
+
+  .ait-row > b {
+    flex: 1 1 55%;
+    font-size: 9px;
+    overflow-wrap: anywhere;
+    text-align: right;
+  }
+
+  /* Positions */
+
+  .ait-position {
+    width: 100%;
+    padding: 9px;
+    gap: 7px;
+  }
+
+  .ait-position b {
+    font-size: 10px;
+  }
+
+  .ait-position small {
+    font-size: 8px;
+    overflow-wrap: anywhere;
+  }
+
+  .ait-position strong {
+    font-size: 12px;
+    overflow-wrap: anywhere;
+  }
+
+  /* Callouts */
+
+  .ait-callout {
+    width: 100%;
+    padding: 10px;
+    margin: 9px 0;
+  }
+
+  .ait-callout > b {
+    font-size: 10px;
+  }
+
+  .ait-callout p,
+  .ait-callout small {
+    font-size: 9px;
+  }
+
+  /* Charts */
+
+  .ait-chart {
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .ait-chart svg {
+    width: 100%;
+    height: auto;
+    min-height: 130px;
+  }
+
+  .ait-tools {
+    gap: 8px;
+    font-size: 9px;
+  }
+
+  .ait-tools > span {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .ait-tf {
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+    gap: 4px;
+  }
+
+  .ait-tf button {
+    flex: 1 1 35px;
+    min-width: 0;
+    padding: 6px 3px;
+    font-size: 8px;
+  }
+
+  .ait-legend {
+    gap: 8px;
+    font-size: 8px;
+  }
+
+  /* Tables - Fit Mobile Screen */
+
+  .ait-tablewrap {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .ait-tablewrap table {
+    width: 100%;
+    min-width: 0 !important;
+    table-layout: fixed;
+    border-collapse: collapse;
+  }
+
+  .ait-tablewrap th,
+  .ait-tablewrap td {
+    padding: 6px 3px;
+    font-size: 8px;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+    word-break: normal;
+    line-height: 1.4;
+  }
+
+  .ait-tablewrap th {
+    font-size: 7px;
+  }
+
+  .ait-tablewrap td b {
+    font-size: 8px;
+  }
+
+  .ait-tablewrap td small {
+    font-size: 7px;
+  }
+
+  /* Checklist */
+
+  .ait-check {
+    padding: 8px 5px;
+    gap: 6px;
+    font-size: 10px;
+  }
+
+  .ait-check span {
+    font-size: 9px;
+  }
+
+  /* Cash and Notices */
+
+  .ait-cash {
+    padding: 10px;
+    flex-wrap: wrap;
+  }
+
+  .ait-cash span {
+    font-size: 9px;
+  }
+
+  .ait-cash b {
+    font-size: 17px;
+  }
+
+  .ait-notice {
+    padding: 9px;
+    font-size: 9px;
+  }
+
+  /* Footer and Disclaimer */
+
+  .ait-disclaimer {
+    font-size: 8px !important;
+    line-height: 1.5 !important;
+  }
+
+  .ait-footer {
+    font-size: 8px;
+    padding: 12px 4px;
+  }
+}
+
+/* Extra Small Phones */
+
+@media (max-width: 360px) {
+
+  .ait-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ait-tabs button {
+    font-size: 9px;
+    padding: 8px 3px;
+  }
+
+  .ait-metric {
+    padding: 7px;
+  }
+
+  .ait-metric strong {
+    font-size: 12px !important;
+  }
+
+  .ait-panel {
+    padding: 9px;
+  }
+
+  .ait-tablewrap th,
+  .ait-tablewrap td {
+    padding: 5px 2px;
+    font-size: 7px;
+  }
+}
+
+/* Overview Indicator Colors */
+
+.ait-value-green {
+  color: #22c55e !important;
+}
+
+.ait-value-red {
+  color: #ef4444 !important;
+}
+
+.ait-value-orange {
+  color: #f59e0b !important;
+}
+
+.ait-value-blue {
+  color: #38bdf8 !important;
+}
+
+.ait-value-purple {
+  color: #a78bfa !important;
+}
+
+.ait-value-cyan {
+  color: #06b6d4 !important;
+}
+
+.ait-value-neutral {
+  color: #94a3b8 !important;
+}
+
+.ait-indicators > div b {
+  display: block;
+  font-size: 17px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  margin: 5px 0;
+}
+
+/* Portfolio Profit and Loss Colors */
+
+.ait-metric.ait-profit strong {
+  color: #22c55e !important;
+}
+
+.ait-metric.ait-loss strong {
+  color: #ef4444 !important;
+}
+
+.ait-metric.ait-profit {
+  border-color: rgba(34, 197, 94, 0.3);
+}
+
+.ait-metric.ait-loss {
+  border-color: rgba(239, 68, 68, 0.3);
+}
+/* Risk Intelligence Assessment */
+
+.ait-callout .ait-row b.ait-value-green {
+  color: #22c55e !important;
+}
+
+.ait-callout .ait-row b.ait-value-red {
+  color: #ef4444 !important;
+}
+
+.ait-callout .ait-row b.ait-value-orange {
+  color: #f59e0b !important;
+}
+
+.ait-callout .ait-row b.ait-value-cyan {
+  color: #06b6d4 !important;
+}
+
+.ait-callout .ait-row b.ait-value-blue {
+  color: #38bdf8 !important;
+}
+
+.ait-callout .ait-row b.ait-value-neutral {
+  color: #94a3b8 !important;
+}
+
+/* AI Insights Metric Colors */
+
+.ait-metric strong.ait-value-green {
+  color: #22c55e !important;
+}
+
+.ait-metric strong.ait-value-red {
+  color: #ef4444 !important;
+}
+
+.ait-metric strong.ait-value-orange {
+  color: #f59e0b !important;
+}
+
+.ait-metric strong.ait-value-blue {
+  color: #38bdf8 !important;
+}
+
+.ait-metric strong.ait-value-purple {
+  color: #a78bfa !important;
+}
+
+.ait-metric strong.ait-value-cyan {
+  color: #06b6d4 !important;
+}
+
+.ait-metric strong.ait-value-neutral {
+  color: #94a3b8 !important;
+}
+
+.ait-panel .ait-row b.ait-value-green {
+  color: #22c55e !important;
+}
+
+.ait-panel .ait-row b.ait-value-red {
+  color: #ef4444 !important;
+}
+
+.ait-panel .ait-row b.ait-value-orange {
+  color: #f59e0b !important;
+}
+
+.ait-panel .ait-row b.ait-value-neutral {
+  color: #94a3b8 !important;
+}
+.ait-bot-control {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 18px;
+  margin: 20px 0;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.65);
+}
+
+.ait-bot-info {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.ait-bot-info > span {
+  color: #94a3b8;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.ait-bot-info strong {
+  font-size: 17px;
+}
+
+.ait-bot-info small {
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.ait-bot-running {
+  color: #22c55e;
+}
+
+.ait-bot-stopped {
+  color: #f59e0b;
+}
+
+.ait-bot-start,
+.ait-bot-stop {
+  border: 0;
+  border-radius: 8px;
+  padding: 13px 22px;
+  color: white;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.ait-bot-start {
+  background: #16a34a;
+}
+
+.ait-bot-stop {
+  background: #dc2626;
+}
+
+.ait-bot-start:hover:not(:disabled),
+.ait-bot-stop:hover {
+  filter: brightness(1.15);
+  transform: translateY(-1px);
+}
+
+.ait-bot-start:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+  .ait-bot-control {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .ait-bot-start,
+  .ait-bot-stop {
+    width: 100%;
+  }
+}
+.ait-risk-analytics {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-top: 22px;
+}
+
+.ait-risk-analytics .ait-panel {
+  padding: 18px;
+  border: 1px solid rgba(255,255,255,.09);
+  border-radius: 14px;
+  background: rgba(255,255,255,.025);
+}
+
+.ait-risk-analytics .ait-panelhead h2,
+.ait-risk-analytics .ait-panelhead h3 {
+  margin: 5px 0;
+}
+
+.ait-risk-analytics .ait-panelhead p,
+.ait-risk-analytics small {
+  color: #9297a5;
+  font-size: 12px;
+}
+
+.ait-risk-analytics .ait-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0;
+}
+
+.ait-risk-analytics .ait-actions button {
+  padding: 9px 14px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.ait-risk-analytics .ait-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(255,255,255,.07);
+}
+
+.ait-risk-analytics .ait-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.ait-risk-analytics .ait-metric {
+  padding: 16px;
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 12px;
+  background: rgba(255,255,255,.035);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ait-risk-analytics .ait-metric strong {
+  font-size: 22px;
+}
+
+@media (max-width: 650px) {
+  .ait-risk-analytics .ait-metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .ait-risk-analytics .ait-row {
+    flex-wrap: wrap;
+  }
+}
+
+/* Institutional Risk Analytics - Color Theme */
+
+.ait-risk-analytics {
+  margin-top: 24px;
+  padding: 20px;
+  border: 1px solid rgba(201, 164, 92, 0.28);
+  border-radius: 18px;
+  background: linear-gradient(145deg, #111a2b, #101522);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
+}
+
+.ait-risk-analytics .ait-panelhead small {
+  color: #d6ad61;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.ait-risk-analytics .ait-panelhead h2 {
+  color: #f3d58e;
+  font-weight: 800;
+}
+
+.ait-risk-analytics .ait-panelhead h3 {
+  color: #e9c778;
+  font-weight: 750;
+}
+
+.ait-risk-analytics .ait-panelhead p,
+.ait-risk-analytics .ait-panelhead span {
+  color: #aab9d0;
+}
+
+/* Metric Cards */
+
+.ait-risk-analytics .ait-metric {
+  background: linear-gradient(145deg, #19263b, #131d30);
+  border: 1px solid rgba(120, 160, 210, 0.2);
+  border-radius: 14px;
+  padding: 17px;
+}
+
+.ait-risk-analytics .ait-metric span {
+  color: #9db7d9;
+  font-weight: 700;
+}
+
+.ait-risk-analytics .ait-metric strong {
+  display: block;
+  margin: 9px 0;
+  color: #55d6b0;
+  font-size: 25px;
+  font-weight: 850;
+  text-shadow: 0 0 15px rgba(85, 214, 176, 0.2);
+}
+
+.ait-risk-analytics .ait-metric:nth-child(2) strong {
+  color: #ffbd69;
+}
+
+.ait-risk-analytics .ait-metric:nth-child(3) strong {
+  color: #78b7ff;
+}
+
+.ait-risk-analytics .ait-metric:nth-child(4) strong {
+  color: #c5a6ff;
+}
+
+.ait-risk-analytics .ait-metric small {
+  color: #899bb5;
+}
+
+/* Panel Text */
+
+.ait-risk-analytics .ait-panel {
+  background: rgba(22, 34, 54, 0.78);
+  border: 1px solid rgba(120, 160, 210, 0.16);
+  border-radius: 14px;
+  padding: 18px;
+}
+
+.ait-risk-analytics .ait-panel p {
+  color: #bdc9da;
+}
+
+.ait-risk-analytics .ait-row {
+  color: #b8c8df;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  padding: 12px 0;
+}
+
+.ait-risk-analytics .ait-row > span:first-child {
+  color: #83b9ef;
+  font-weight: 700;
+}
+
+.ait-risk-analytics .ait-row b {
+  color: #f3d58e;
+  font-weight: 800;
+}
+
+/* Scenario Buttons */
+
+.ait-risk-analytics .ait-actions button {
+  border-radius: 9px;
+  font-weight: 800;
+  transition: 0.2s ease;
+}
+
+.ait-risk-analytics .ait-actions button:not(.ait-primary) {
+  color: #a9c9f5;
+  background: #1b2b43;
+  border: 1px solid #344e70;
+}
+
+.ait-risk-analytics .ait-actions button:hover {
+  transform: translateY(-2px);
+  border-color: #d6ad61;
+}
+
+/* Paper Mode */
+
+.ait-risk-analytics .ait-signal {
+  color: #55d6b0;
+  background: rgba(85, 214, 176, 0.12);
+  border: 1px solid rgba(85, 214, 176, 0.35);
+  padding: 7px 12px;
+  border-radius: 8px;
+  font-weight: 850;
+}
+
+/* Disclaimer */
+
+.ait-risk-analytics .ait-disclaimer {
+  color: #91a3bc;
+  border-left: 3px solid #d6ad61;
+  padding-left: 12px;
+}
+
+/* Risk Scenario Color Buttons */
+
+.ait-risk-analytics .ait-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.ait-risk-analytics .ait-actions button {
+  min-width: 65px;
+  padding: 10px 15px;
+  border-radius: 9px;
+  font-weight: 850;
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+}
+
+/* Negative Scenarios */
+
+.ait-risk-analytics .ait-actions button:nth-child(1) {
+  background: rgba(239, 68, 68, 0.18);
+  color: #ff5555;
+  border-color: #e04444;
+}
+
+.ait-risk-analytics .ait-actions button:nth-child(2) {
+  background: rgba(249, 115, 22, 0.18);
+  color: #ff914d;
+  border-color: #e87932;
+}
+
+.ait-risk-analytics .ait-actions button:nth-child(3) {
+  background: rgba(234, 179, 8, 0.16);
+  color: #facc15;
+  border-color: #c9a20b;
+}
+
+/* Positive Scenarios */
+
+.ait-risk-analytics .ait-actions button:nth-child(4) {
+  background: rgba(34, 197, 94, 0.15);
+  color: #4ade80;
+  border-color: #22a653;
+}
+
+.ait-risk-analytics .ait-actions button:nth-child(5) {
+  background: rgba(16, 185, 129, 0.18);
+  color: #34d399;
+  border-color: #10a77a;
+}
+
+.ait-risk-analytics .ait-actions button:nth-child(6) {
+  background: rgba(20, 184, 166, 0.2);
+  color: #2dd4bf;
+  border-color: #0d9488;
+}
+
+/* Selected Scenario */
+
+.ait-risk-analytics .ait-actions button.ait-primary {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+  transform: translateY(-2px);
+  filter: brightness(1.25);
+}
+
+/* Position Risk Breakdown Colors */
+
+.ait-risk-analytics .ait-row > span:last-child {
+  color: #9db7d9;
+  font-weight: 700;
+}
+
+.ait-risk-analytics .ait-row > span:last-child b {
+  color: #f3d58e;
+}
+
+/* Exposure amount */
+.ait-risk-analytics .ait-row > span:last-child {
+  color: #78b7ff;
+}
+
+/* Stop risk highlight */
+.ait-risk-analytics .ait-row > span:last-child {
+  font-weight: 800;
+}
+
+/* Asset Market Intelligence */
+
+.ait-market-intelligence {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ait-market-live {
+  color: #35d6a0;
+  background: rgba(53, 214, 160, .12);
+  border: 1px solid rgba(53, 214, 160, .3);
+  padding: 6px 10px;
+  border-radius: 7px;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.ait-market-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px;
+  border-radius: 12px;
+  background: rgba(255,255,255,.035);
+  border: 1px solid rgba(130,160,200,.14);
+}
+
+.ait-market-identity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.ait-market-logo {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #26344b;
+  color: #f3d58e;
+  font-size: 19px;
+  font-weight: 900;
+  overflow: hidden;
+}
+
+.ait-market-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.ait-market-name {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.ait-market-name strong {
+  color: #eaf1ff;
+  font-size: 14px;
+}
+
+.ait-market-name small {
+  color: #91a8c5;
+  font-size: 11px;
+}
+
+.ait-market-exposure {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+  text-align: right;
+}
+
+.ait-market-exposure strong {
+  color: #55d6b0;
+  font-size: 14px;
+  font-weight: 850;
+}
+
+.ait-market-exposure small {
+  color: #d6ad61;
+  font-size: 11px;
+}
+.ait-exposure-value {
+  color: #78b7ff !important;
+  font-weight: 800;
+}
+
+.ait-market-logo {
+  border: 1px solid rgba(120, 183, 255, 0.2);
+  box-shadow: 0 0 12px rgba(120, 183, 255, 0.08);
+}
+
+.ait-market-logo span {
+  font-size: 19px;
+  font-weight: 900;
+  color: #f3d58e;
+}
+.ait-market-exposure .ait-up {
+  color: #35c98b !important;
+  font-weight: 800;
+}
+
+.ait-market-exposure .ait-down {
+  color: #ef7777 !important;
+  font-weight: 800;
+}
+
+.ait-market-exposure .ait-exposure-value {
+  color: #78b7ff !important;
+  font-weight: 800;
+}
+
+/* Portfolio Performance Intelligence */
+
+.ait-performance-risk {
+  margin-top: 20px;
+}
+
+.ait-risk-graph-panel {
+  margin-top: 18px;
+  padding: 18px;
+  border: 1px solid rgba(120, 150, 180, 0.18);
+  border-radius: 14px;
+  background: rgba(10, 20, 35, 0.35);
+}
+
+.ait-risk-graph-panel .ait-panelhead {
+  margin-bottom: 18px;
+}
+
+.ait-equity-bars {
+  height: 190px;
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  padding: 12px 4px 0;
+  border-bottom: 1px solid rgba(150, 170, 190, 0.2);
+}
+
+.ait-equity-bar-wrap {
+  flex: 1;
+  min-width: 3px;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+}
+
+.ait-equity-bar {
+  width: 100%;
+  min-height: 3px;
+  border-radius: 4px 4px 0 0;
+  background: linear-gradient(
+    180deg,
+    #38c9b4,
+    #2877c7
+  );
+  transition: height 0.3s ease;
+}
+
+.ait-graph-footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 9px;
+  color: var(--muted, #8b9aab);
+  font-size: 11px;
+}
+
+.ait-daily-bars {
+  min-height: 160px;
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  padding: 12px 4px 0;
+  border-bottom: 1px solid rgba(150, 170, 190, 0.2);
+}
+
+.ait-daily-bar-item {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.ait-daily-bar-space {
+  height: 125px;
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.ait-daily-bar {
+  width: 75%;
+  max-width: 30px;
+  min-height: 3px;
+  border-radius: 5px 5px 0 0;
+}
+
+.ait-daily-bar.positive {
+  background: #24b995;
+}
+
+.ait-daily-bar.negative {
+  background: #e05d69;
+}
+
+.ait-daily-bar-item small {
+  color: var(--muted, #8b9aab);
+  font-size: 10px;
+}
+
+.ait-risk-summary {
+  margin-top: 18px;
+  padding: 18px;
+  border: 1px solid rgba(120, 150, 180, 0.18);
+  border-radius: 14px;
+}
+
+.ait-risk-summary h3 {
+  margin-top: 0;
+  margin-bottom: 14px;
+}
+
+@media (max-width: 600px) {
+  .ait-risk-graph-panel {
+    padding: 12px;
+  }
+
+  .ait-equity-bars {
+    height: 140px;
+    gap: 2px;
+  }
+
+  .ait-daily-bars {
+    gap: 5px;
+  }
+
+  .ait-daily-bar-space {
+    height: 100px;
+  }
+}
+
+/* Portfolio Performance Intelligence */
+
+.ait-performance-risk {
+  margin-top: 20px;
+}
+
+.ait-performance-risk .ait-panelhead {
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.ait-risk-graph-panel {
+  margin-top: 18px;
+  padding: 18px;
+  border: 1px solid rgba(120, 150, 180, 0.18);
+  border-radius: 14px;
+  background: rgba(10, 20, 35, 0.35);
+}
+
+.ait-risk-graph-panel .ait-panelhead {
+  margin-bottom: 18px;
+}
+
+.ait-equity-bars {
+  height: 190px;
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  padding: 12px 4px 0;
+  border-bottom: 1px solid rgba(150, 170, 190, 0.2);
+}
+
+.ait-equity-bar-wrap {
+  flex: 1;
+  min-width: 3px;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+}
+
+.ait-equity-bar {
+  width: 100%;
+  min-height: 3px;
+  border-radius: 4px 4px 0 0;
+  background: linear-gradient(
+    180deg,
+    #38c9b4,
+    #2877c7
+  );
+  transition: height 0.3s ease;
+}
+
+.ait-graph-footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 9px;
+  color: var(--muted, #8b9aab);
+  font-size: 11px;
+}
+
+.ait-daily-bars {
+  min-height: 160px;
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  padding: 12px 4px 0;
+  border-bottom: 1px solid rgba(150, 170, 190, 0.2);
+}
+
+.ait-daily-bar-item {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.ait-daily-bar-space {
+  height: 125px;
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.ait-daily-bar {
+  width: 75%;
+  max-width: 30px;
+  min-height: 3px;
+  border-radius: 5px 5px 0 0;
+}
+
+.ait-daily-bar.positive {
+  background: #24b995;
+}
+
+.ait-daily-bar.negative {
+  background: #e05d69;
+}
+
+.ait-daily-bar-item small {
+  color: var(--muted, #8b9aab);
+  font-size: 10px;
+}
+
+.ait-risk-summary {
+  margin-top: 18px;
+  padding: 18px;
+  border: 1px solid rgba(120, 150, 180, 0.18);
+  border-radius: 14px;
+}
+
+.ait-risk-summary h3 {
+  margin-top: 0;
+  margin-bottom: 14px;
+}
+
+.ait-empty {
+  padding: 18px 10px;
+  text-align: center;
+  color: var(--muted, #8b9aab);
+  font-size: 13px;
+}
+
+@media (max-width: 600px) {
+  .ait-risk-graph-panel {
+    padding: 12px;
+  }
+
+  .ait-equity-bars {
+    height: 140px;
+    gap: 2px;
+  }
+
+  .ait-daily-bars {
+    gap: 5px;
+  }
+
+  .ait-daily-bar-space {
+    height: 100px;
+  }
+
+  .ait-risk-summary {
+    padding: 12px;
+  }
+}
+
+/* Advanced Portfolio Analytics */
+
+.ait-portfolio-analytics {
+  margin-top: 20px;
+}
+
+.ait-portfolio-section {
+  margin-top: 18px;
+  padding: 18px;
+  border: 1px solid rgba(120, 150, 180, 0.18);
+  border-radius: 14px;
+  background: rgba(10, 20, 35, 0.35);
+}
+
+.ait-allocation-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.ait-allocation-item {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.ait-allocation-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.ait-allocation-heading > div:first-child,
+.ait-allocation-value {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ait-allocation-heading strong {
+  font-size: 13px;
+}
+
+.ait-allocation-heading small,
+.ait-allocation-meta {
+  color: var(--muted, #8b9aab);
+  font-size: 11px;
+}
+
+.ait-allocation-value {
+  text-align: right;
+}
+
+.ait-allocation-track {
+  width: 100%;
+  height: 9px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: rgba(130, 150, 180, 0.15);
+}
+
+.ait-allocation-fill {
+  height: 100%;
+  min-width: 0;
+  border-radius: 20px;
+  background: linear-gradient(90deg, #2877c7, #38c9b4);
+  transition: width 0.3s ease;
+}
+
+.ait-allocation-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ait-concentration-card {
+  padding: 15px;
+  border-radius: 12px;
+  background: rgba(120, 150, 180, 0.07);
+}
+
+.ait-concentration-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 0;
+  border-bottom: 1px solid rgba(120, 150, 180, 0.13);
+  font-size: 13px;
+}
+
+.ait-concentration-row:last-of-type {
+  border-bottom: none;
+}
+
+.ait-concentration-row span {
+  color: var(--muted, #8b9aab);
+}
+
+.ait-concentration-card p {
+  margin: 14px 0 0;
+  color: var(--muted, #8b9aab);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.ait-position-table {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.ait-position-table-head,
+.ait-position-table-row {
+  min-width: 420px;
+  display: grid;
+  grid-template-columns: 1.1fr 0.8fr 1.2fr 0.8fr;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 8px;
+}
+
+.ait-position-table-head {
+  color: var(--muted, #8b9aab);
+  font-size: 11px;
+  border-bottom: 1px solid rgba(120, 150, 180, 0.2);
+}
+
+.ait-position-table-row {
+  font-size: 12px;
+  border-bottom: 1px solid rgba(120, 150, 180, 0.1);
+}
+
+.ait-position-table-row:last-child {
+  border-bottom: none;
+}
+
+.ait-position-table-row strong {
+  color: var(--text, #e7edf5);
+}
+
+@media (max-width: 600px) {
+  .ait-portfolio-section {
+    padding: 12px;
+  }
+
+  .ait-allocation-heading {
+    align-items: flex-start;
+  }
+
+  .ait-allocation-meta {
+    font-size: 10px;
+  }
+
+  .ait-position-table-head,
+  .ait-position-table-row {
+    gap: 8px;
+  }
+}
+
+/* Advanced Risk Engine */
+
+.ait-advanced-risk {
+  margin-top: 22px;
+}
+
+.ait-advanced-risk .ait-risk-graph-panel {
+  margin-top: 18px;
+}
+
+.ait-risk-limit-track {
+  width: 100%;
+  height: 12px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: rgba(130, 150, 180, 0.15);
+  margin-top: 16px;
+}
+
+.ait-risk-limit-fill {
+  height: 100%;
+  min-width: 0;
+  border-radius: 20px;
+  background: linear-gradient(90deg, #24b995, #e0a343, #e05d69);
+  transition: width 0.3s ease;
+}
+
+.ait-risk-note {
+  margin-top: 14px;
+  color: var(--muted, #8b9aab);
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.ait-stress-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0;
+}
+
+.ait-stress-buttons button {
+  padding: 9px 15px;
+  border: 1px solid rgba(120, 150, 180, 0.22);
+  border-radius: 8px;
+  background: rgba(120, 150, 180, 0.08);
+  color: var(--text, #e7edf5);
+  cursor: pointer;
+  font-size: 12px;
+  transition: all 0.2s ease;
+}
+
+.ait-stress-buttons button:hover {
+  border-color: #38c9b4;
+}
+
+.ait-stress-buttons button.active {
+  background: rgba(56, 201, 180, 0.15);
+  border-color: #38c9b4;
+  color: #38c9b4;
+}
+
+.ait-risk-alert-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.ait-risk-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid rgba(224, 163, 67, 0.25);
+  border-radius: 10px;
+  background: rgba(224, 163, 67, 0.07);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.ait-risk-alert strong {
+  color: #e0a343;
+  white-space: nowrap;
+}
+
+.ait-risk-alert span {
+  color: var(--text, #e7edf5);
+}
+
+.ait-advanced-risk .ait-position-table-row {
+  grid-template-columns: 1fr 0.7fr 1fr 1.2fr;
+}
+
+.ait-advanced-risk .ait-allocation-item {
+  margin-bottom: 17px;
+}
+
+@media (max-width: 600px) {
+  .ait-advanced-risk .ait-risk-graph-panel {
+    padding: 12px;
+  }
+
+  .ait-stress-buttons {
+    gap: 6px;
+  }
+
+  .ait-stress-buttons button {
+    padding: 8px 11px;
+  }
+
+  .ait-risk-alert {
+    flex-direction: column;
+    gap: 5px;
+  }
+}
+
+/* Advanced Indicator Charts */
+
+.ait-bb-upper,
+.ait-bb-lower {
+  fill: none;
+  stroke: #a78bfa;
+  stroke-width: 1.5;
+  stroke-dasharray: 5 4;
+  opacity: 0.85;
+}
+
+.ait-bb-mid {
+  fill: none;
+  stroke: #d6ad61;
+  stroke-width: 1.5;
+  stroke-dasharray: 3 4;
+}
+
+.ait-indicator-chart {
+  margin-top: 14px;
+}
+
+.ait-indicator-chart h3 {
+  margin-top: 0;
+}
+
+.ait-indicator-chart .ait-chart svg {
+  min-height: 110px;
+}
+
+.ait-indicator-chart .ait-legend {
+  padding-top: 8px;
+}
+
+@media (max-width: 600px) {
+  .ait-indicator-chart {
+    padding: 10px;
+  }
+
+  .ait-indicator-chart .ait-chart svg {
+    min-height: 85px;
+  }
+}
+/* Market Data Intelligence */
+
+.ait-feed-health {
+  margin-bottom: 20px;
+}
+
+.ait-feed-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 18px 0;
+}
+
+.ait-feed-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid rgba(120, 150, 180, 0.18);
+  border-radius: 12px;
+  background: rgba(10, 20, 35, 0.35);
+}
+
+.ait-feed-item > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.ait-feed-item strong {
+  color: #e7edf5;
+  font-size: 13px;
+}
+
+.ait-feed-item small {
+  color: #91a2b8;
+  font-size: 11px;
+}
+
+.ait-feed-item b {
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+@media (max-width: 650px) {
+  .ait-feed-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ait-feed-item {
+    padding: 12px;
+  }
+}
+/* Advanced Chart Intelligence */
+
+.ait-chart {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  border-radius: 12px;
+}
+
+.ait-chart svg {
+  display: block;
+  width: 100%;
+  min-width: 600px;
+  height: auto;
+}
+
+.ait-chart .ait-grid {
+  stroke: rgba(150, 170, 200, 0.13);
+  stroke-width: 1;
+}
+
+.ait-chart .ait-axis {
+  fill: #91a2b8;
+  font-size: 11px;
+}
+
+.ait-tools label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+}
+
+.ait-tools input[type="checkbox"] {
+  accent-color: #8995ff;
+}
+
+.ait-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 14px;
+  color: #91a2b8;
+  font-size: 11px;
+}
+/* PAPER TRADING HISTORY */
+
+.ait-history-panel {
+  margin-top: 18px;
+}
+
+.ait-history-toolbar {
+  display: flex;
+  gap: 12px;
+  margin: 20px 0;
+  flex-wrap: wrap;
+}
+
+.ait-history-toolbar input,
+.ait-history-toolbar select {
+  min-width: 180px;
+  flex: 1;
+  padding: 12px 14px;
+  color: #e8edf5;
+  background: rgba(10, 20, 35, 0.8);
+  border: 1px solid rgba(120, 150, 180, 0.25);
+  border-radius: 9px;
+  outline: none;
+}
+
+.ait-history-toolbar input:focus,
+.ait-history-toolbar select:focus {
+  border-color: #d6ad55;
+}
+
+.ait-history-table {
+  width: 100%;
+  min-width: 1050px;
+  border-collapse: collapse;
+}
+
+.ait-history-table th,
+.ait-history-table td {
+  padding: 13px 12px;
+  text-align: left;
+  border-bottom: 1px solid rgba(120, 150, 180, 0.14);
+  white-space: nowrap;
+}
+
+.ait-history-table th {
+  color: #aebbd0;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.ait-history-table td {
+  color: #e3eaf4;
+  font-size: 12px;
+}
+
+.ait-history-open {
+  color: #55baff;
+  font-weight: 700;
+}
+
+.ait-history-close {
+  color: #d6ad55;
+  font-weight: 700;
+}
+
+.ait-history-table .ait-up {
+  color: #35c98b;
+}
+
+.ait-history-table .ait-down {
+  color: #ef7777;
+}
+
+@media (max-width: 700px) {
+  .ait-history-toolbar {
+    flex-direction: column;
+  }
+
+  .ait-history-toolbar input,
+  .ait-history-toolbar select {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .ait-history-table {
+    min-width: 950px;
+  }
+}
+/* ADVANCED INTERACTIVE CHART */
+
+.ait-chart-shell {
+  width: 100%;
+  margin-top: 14px;
+}
+
+.ait-chart-ohlc {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+  padding: 12px;
+  margin-bottom: 12px;
+  background: rgba(10, 20, 35, 0.55);
+  border: 1px solid rgba(120, 150, 180, 0.16);
+  border-radius: 10px;
+}
+
+.ait-chart-ohlc > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.ait-chart-ohlc small {
+  color: #91a0b5;
+  font-size: 10px;
+  letter-spacing: 0.6px;
+}
+
+.ait-chart-ohlc strong {
+  color: #e8edf5;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.ait-chart-ohlc .ait-up {
+  color: #2dd4a0;
+}
+
+.ait-chart-ohlc .ait-down {
+  color: #f06470;
+}
+
+.ait-chart-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 12px 4px 4px;
+  color: #aebbd0;
+  font-size: 11px;
+}
+
+.ait-chart-hint {
+  margin: 8px 4px;
+  color: #8291a7;
+  font-size: 11px;
+}
+
+.ait-chart svg {
+  display: block;
+  width: 100%;
+  user-select: none;
+}
+
+@media (max-width: 700px) {
+  .ait-chart-ohlc {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .ait-chart-ohlc strong {
+    font-size: 11px;
+  }
+
+  .ait-chart-footer {
+    gap: 9px;
+    font-size: 10px;
+  }
+}
+
+/* Portfolio Correlation Matrix */
+
+.ait-correlation-panel {
+  margin-top: 20px;
+  overflow: hidden;
+}
+
+.ait-correlation-scroll {
+  width: 100%;
+  overflow-x: auto;
+  margin-top: 18px;
+}
+
+.ait-correlation-table {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: separate;
+  border-spacing: 5px;
+}
+
+.ait-correlation-table th,
+.ait-correlation-table td {
+  padding: 13px 10px;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 12px;
+}
+
+.ait-correlation-table thead th {
+  color: #aabbd0;
+  background: rgba(100, 130, 170, 0.10);
+  font-weight: 700;
+}
+
+.ait-correlation-table tbody th {
+  min-width: 105px;
+  text-align: left;
+  background: rgba(100, 130, 170, 0.08);
+}
+
+.ait-correlation-table tbody th span,
+.ait-correlation-table tbody th small {
+  display: block;
+}
+
+.ait-correlation-table tbody th span {
+  color: #e4edf8;
+  font-size: 12px;
+}
+
+.ait-correlation-table tbody th small {
+  margin-top: 4px;
+  color: #8498b1;
+  font-size: 10px;
+}
+
+.ait-correlation-table td {
+  min-width: 65px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #fff;
+}
+
+.ait-corr-high {
+  background: rgba(34, 197, 94, 0.30);
+  color: #86efac !important;
+}
+
+.ait-corr-medium {
+  background: rgba(34, 197, 94, 0.16);
+  color: #bbf7d0 !important;
+}
+
+.ait-corr-neutral {
+  background: rgba(148, 163, 184, 0.16);
+  color: #cbd5e1 !important;
+}
+
+.ait-corr-low {
+  background: rgba(239, 68, 68, 0.15);
+  color: #fecaca !important;
+}
+
+.ait-corr-negative {
+  background: rgba(239, 68, 68, 0.30);
+  color: #fca5a5 !important;
+}
+
+.ait-corr-na {
+  background: rgba(100, 116, 139, 0.12);
+  color: #8498a8 !important;
+}
+
+.ait-correlation-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.ait-correlation-legend span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #aabbd0;
+  font-size: 11px;
+}
+
+.ait-correlation-legend i {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+}
+
+@media (max-width: 600px) {
+  .ait-correlation-table th,
+  .ait-correlation-table td {
+    padding: 10px 7px;
+    font-size: 10px;
+  }
+
+  .ait-correlation-legend {
+    gap: 10px;
+  }
+}
+
+/* Portfolio Performance Attribution */
+
+.ait-attribution-panel {
+  margin-top: 20px;
+  overflow: hidden;
+}
+
+.ait-attribution-list {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  margin-top: 22px;
+}
+
+.ait-attribution-row {
+  min-width: 0;
+}
+
+.ait-attribution-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.ait-attribution-heading > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.ait-attribution-heading strong {
+  color: #e5edf8;
+  font-size: 13px;
+}
+
+.ait-attribution-heading small {
+  color: #8fa2ba;
+  font-size: 11px;
+}
+
+.ait-profit-text {
+  color: #35c98b !important;
+}
+
+.ait-loss-text {
+  color: #ef7777 !important;
+}
+
+.ait-attribution-track {
+  width: 100%;
+  height: 9px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: rgba(130, 150, 180, 0.13);
+}
+
+.ait-attribution-fill {
+  height: 100%;
+  min-width: 2px;
+  border-radius: 20px;
+  transition: width 0.3s ease;
+}
+
+.ait-attribution-fill.positive {
+  background: #35c98b;
+}
+
+.ait-attribution-fill.negative {
+  background: #ef7777;
+}
+
+.ait-attribution-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px 18px;
+  margin-top: 9px;
+}
+
+.ait-attribution-stats span {
+  color: #91a4bb;
+  font-size: 10px;
+}
+
+@media (max-width: 600px) {
+  .ait-attribution-heading strong {
+    font-size: 12px;
+  }
+
+  .ait-attribution-stats {
+    gap: 8px 12px;
+  }
+
+  .ait-attribution-stats span {
+    font-size: 9px;
+  }
+}
+/* Historical Risk Intelligence */
+
+.ait-historical-risk {
+  margin-top: 20px;
+  overflow: hidden;
+}
+
+.ait-risk-model-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 18px 0;
+  padding: 13px 15px;
+  border: 1px solid rgba(120, 150, 180, 0.16);
+  border-radius: 12px;
+  background: rgba(10, 20, 35, 0.35);
+}
+
+.ait-risk-model-status span {
+  color: #91a4bb;
+  font-size: 11px;
+}
+
+.ait-risk-model-status strong {
+  font-size: 10px;
+  letter-spacing: 0.7px;
+}
+
+.ait-risk-model-status strong.ready {
+  color: #35c98b;
+}
+
+.ait-risk-model-status strong.waiting {
+  color: #e7b75c;
+}
+
+.ait-loss-distribution {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.ait-loss-row {
+  display: grid;
+  grid-template-columns: 85px minmax(50px, 1fr) 35px;
+  align-items: center;
+  gap: 12px;
+}
+
+.ait-loss-row > span {
+  color: #9aacc2;
+  font-size: 11px;
+}
+
+.ait-loss-row > strong {
+  color: #dce7f5;
+  font-size: 11px;
+  text-align: right;
+}
+
+.ait-loss-track {
+  height: 9px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: rgba(130, 150, 180, 0.13);
+}
+
+.ait-loss-fill {
+  height: 100%;
+  min-width: 2px;
+  border-radius: 20px;
+  background: linear-gradient(90deg, #d99b45, #e56e6e);
+  transition: width 0.3s ease;
+}
+
+.ait-risk-model-summary {
+  margin-top: 20px;
+  padding: 14px;
+  border: 1px solid rgba(120, 150, 180, 0.14);
+  border-radius: 12px;
+  background: rgba(10, 20, 35, 0.25);
+}
+
+.ait-risk-model-summary .ait-row {
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(120, 150, 180, 0.1);
+}
+
+.ait-risk-model-summary .ait-row:last-child {
+  border-bottom: 0;
+}
+
+.ait-historical-risk .ait-disclaimer {
+  margin-top: 18px;
+}
+
+@media (max-width: 600px) {
+  .ait-risk-model-status {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .ait-loss-row {
+    grid-template-columns: 70px minmax(40px, 1fr) 28px;
+    gap: 8px;
+  }
+}
+/* Market Regime Intelligence */
+
+.ait-regime-panel {
+  grid-column: 1 / -1;
+  min-width: 0;
+  margin-top: 18px;
+  overflow: hidden;
+}
+
+.ait-regime-track {
+  height: 12px;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 20px;
+  background: rgba(130, 150, 180, 0.14);
+  margin-top: 18px;
+}
+
+.ait-regime-fill {
+  height: 100%;
+  min-width: 2px;
+  border-radius: 20px;
+  background: linear-gradient(90deg, #3888c9, #35c98b);
+  transition: width 0.3s ease;
+}
+
+.ait-regime-panel .ait-risk-graph-panel {
+  margin-top: 18px;
+}
+
+.ait-regime-panel .ait-risk-model-summary {
+  margin-top: 18px;
+}
+
+.ait-regime-panel .ait-callout {
+  margin-top: 18px;
+}
+
+@media (max-width: 600px) {
+  .ait-regime-panel {
+    grid-column: auto;
+  }
+
+  .ait-regime-panel .ait-panelhead {
+    align-items: flex-start;
+    gap: 10px;
+  }
+}
+/* Alerts and Event Intelligence 2.0 */
+
+.ait-alert-history {
+  grid-column: 1 / -1;
+  min-width: 0;
+  margin-top: 18px;
+  overflow: hidden;
+}
+
+.ait-alert-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.ait-alert-history-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  border: 1px solid rgba(120, 150, 180, 0.16);
+  border-radius: 12px;
+  background: rgba(10, 20, 35, 0.28);
+  min-width: 0;
+}
+
+.ait-alert-history-icon {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(45, 190, 130, 0.12);
+  color: #35c98b;
+}
+
+.ait-alert-history-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.ait-alert-history-content strong {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.ait-alert-history-content small {
+  color: var(--muted, #8d9bad);
+  font-size: 11px;
+}
+
+.ait-alert-history-item .ait-paper {
+  flex-shrink: 0;
+}
+
+.ait-alert-history .ait-panelhead {
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 600px) {
+  .ait-alert-history {
+    grid-column: auto;
+  }
+
+  .ait-alert-history-item {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .ait-alert-history-item .ait-paper {
+    margin-left: 48px;
+  }
+}
+.ait-correlation {
+  margin-bottom: 20px;
+  min-width: 0;
+}
+
+.ait-correlation-scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.ait-correlation-table {
+  width: 100%;
+  min-width: 420px;
+  border-collapse: collapse;
+  text-align: center;
+}
+
+.ait-correlation-table th,
+.ait-correlation-table td {
+  padding: 12px 10px;
+  border-bottom: 1px solid rgba(140, 160, 190, 0.14);
+  font-size: 12px;
+}
+
+.ait-correlation-table th {
+  color: #91a4bd;
+  font-weight: 600;
+}
+
+.ait-correlation-table td {
+  color: #dce7f5;
+  font-variant-numeric: tabular-nums;
+}
+/* Portfolio Risk Overview */
+
+.ait-risk-overview {
+  margin: 20px 0;
+  padding: 20px;
+  border: 1px solid rgba(120, 150, 180, 0.18);
+  border-radius: 14px;
+  background: rgba(10, 20, 35, 0.42);
+}
+
+.ait-risk-overview-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.ait-risk-overview-head h3 {
+  margin: 0 0 5px;
+}
+
+.ait-risk-overview-head p {
+  margin: 0;
+  color: #91a4ba;
+  font-size: 12px;
+}
+
+.ait-risk-status {
+  padding: 7px 11px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.ait-risk-status.normal {
+  color: #2dd4a0;
+  background: rgba(45, 212, 160, 0.12);
+}
+
+.ait-risk-status.elevated {
+  color: #eabf62;
+  background: rgba(234, 191, 98, 0.12);
+}
+
+.ait-risk-status.high {
+  color: #f06470;
+  background: rgba(240, 100, 112, 0.13);
+}
+
+.ait-risk-overview-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.ait-risk-overview-card {
+  min-width: 0;
+  padding: 15px;
+  border: 1px solid rgba(120, 150, 180, 0.14);
+  border-radius: 11px;
+  background: rgba(5, 14, 27, 0.48);
+}
+
+.ait-risk-overview-card span {
+  display: block;
+  color: #91a4ba;
+  font-size: 12px;
+}
+
+.ait-risk-overview-card strong {
+  display: block;
+  margin: 9px 0 5px;
+  font-size: 21px;
+  font-weight: 750;
+  overflow-wrap: anywhere;
+}
+
+.ait-risk-overview-card small {
+  color: #91a4ba;
+  font-size: 11px;
+}
+
+.ait-risk-progress {
+  height: 6px;
+  margin-top: 13px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: rgba(140, 160, 185, 0.15);
+}
+
+.ait-risk-progress-fill {
+  height: 100%;
+  border-radius: inherit;
+  transition: width 0.3s ease;
+}
+
+.ait-risk-progress-fill.exposure {
+  background: #4b9de8;
+}
+
+.ait-risk-progress-fill.planned {
+  background: #d6ad55;
+}
+
+@media (max-width: 600px) {
+  .ait-risk-overview {
+    padding: 14px;
+  }
+
+  .ait-risk-overview-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ait-risk-overview-head {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+/* Paper Trading Position Cards */
+
+.ait-paper-position {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 18px;
+  margin-top: 12px;
+  border: 1px solid rgba(120, 150, 180, 0.18);
+  border-radius: 13px;
+  background: rgba(8, 18, 32, 0.55);
+}
+
+.ait-paper-position-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.ait-paper-position-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 17px;
+}
+
+.ait-paper-position-title > div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ait-paper-position-title b {
+  font-size: 15px;
+}
+
+.ait-paper-position-title small {
+  font-size: 11px;
+}
+
+.ait-paper-position-details {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.ait-paper-position-details > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.ait-paper-position-details small {
+  color: #91a4ba;
+  font-size: 10px;
+}
+
+.ait-paper-position-details strong {
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.ait-paper-position-result {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  min-width: 110px;
+}
+
+.ait-paper-position-result > strong {
+  font-size: 19px;
+}
+
+.ait-paper-position-result > span {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+@media (max-width: 650px) {
+  .ait-paper-position {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .ait-paper-position-details {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ait-paper-position-result {
+    align-items: flex-start;
+  }
+}
+
+/* ==================================
+   INSTITUTIONAL AI NAVIGATION
+================================== */
+
+.ait-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 15px;
+  margin-bottom: 18px;
+  background: #121216;
+  border: 1px solid #2b2b32;
+  border-radius: 12px;
+}
+
+.ait-nav-group {
+  min-width: 0;
+  flex: 1 1 180px;
+}
+
+.ait-nav-heading {
+  color: #8d8d98;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  margin: 0 0 10px 8px;
+}
+
+.ait-nav-items {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ait-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: #aaaab4;
+  font-size: 11px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.ait-nav-item:hover {
+  background: #ffffff08;
+  color: #f1d18a;
+}
+
+.ait-nav-item.active {
+  background: #d8b66d14;
+  border-color: #65502c;
+  color: #efd18b;
+}
+
+.ait-nav-icon {
+  width: 20px;
+  text-align: center;
+  font-size: 16px;
+}
+
+/* Tablet */
+
+@media(max-width: 900px) {
+  .ait-navigation {
+    gap: 12px;
+  }
+
+  .ait-nav-group {
+    flex: 1 1 140px;
+  }
+}
+
+/* Mobile */
+
+@media(max-width: 600px) {
+  .ait-navigation {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    padding: 10px;
+  }
+
+  .ait-nav-group {
+    min-width: 0;
+  }
+
+  .ait-nav-item {
+    padding: 10px 7px;
+    font-size: 10px;
+    gap: 6px;
+  }
+
+  .ait-nav-icon {
+    width: 16px;
+    font-size: 14px;
+  }
+
+  .ait-nav-heading {
+    font-size: 8px;
+    letter-spacing: 1px;
+    margin-left: 5px;
+  }
+}
