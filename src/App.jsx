@@ -74,6 +74,121 @@ const supabase = isSupabaseConfigured
   : null
 
 
+function urlBase64ToUint8Array(base64String) {
+  const padding = '='.repeat((4 - base64String.length % 4) % 4);
+  const base64 = (base64String + padding)
+    .replace(/-/g, '+')
+    .replace(/_/g, '/');
+
+  const rawData = window.atob(base64);
+  return Uint8Array.from(
+    [...rawData].map(char => char.charCodeAt(0))
+  );
+}
+
+async function subscribeToIGtradePush() {
+  try {
+    if (!supabase) {
+      throw new Error('Supabase is not configured.');
+    }
+
+    if (!('serviceWorker' in navigator) ||
+        !('PushManager' in window)) {
+      throw new Error('Push notifications are not supported by this browser.');
+    }
+
+    const publicKey = import.meta.env.VITE_VAPID_PUBLIC_KEY;
+
+    if (!publicKey) {
+      throw new Error('VAPID Public Key is missing.');
+    }
+
+    const { data: { user }, error: userError } =
+      await supabase.auth.getUser();
+
+    if (userError || !user) {
+      throw new Error('Please sign in first.');
+    }
+
+    const permission = await Notification.requestPermission();
+
+    if (permission !== 'granted') {
+      throw new Error('Notification permission was not granted.');
+    }
+
+    const registration = await navigator.serviceWorker.ready;
+
+    let subscription = await registration.pushManager.getSubscription();
+
+    if (!subscription) {
+      subscription = await registration.pushManager.subscribe({
+        userVisibleOnly: true,
+        applicationServerKey: urlBase64ToUint8Array(publicKey)
+      });
+    }
+
+    const subscriptionData = subscription.toJSON();
+
+    const { error } = await supabase
+      .from('push_subscriptions')
+      .upsert({
+        user_id: user.id,
+        endpoint: subscriptionData.endpoint,
+        p256dh: subscriptionData.keys.p256dh,
+        auth: subscriptionData.keys.auth,
+        device_type: /iPhone|iPad|iPod/i.test(navigator.userAgent)
+          ? 'iOS'
+          : 'Android/Desktop',
+        updated_at: new Date().toISOString(),
+        is_active: true
+      }, {
+        onConflict: 'endpoint'
+      });
+
+    if (error) throw error;
+
+    return {
+      success: true,
+      message: 'IGtrade notifications enabled successfully.'
+    };
+const { data: pushTest, error: pushTestError } =
+  await supabase.functions.invoke("send-push", {
+    body: { type: "TEST" }
+  });
+
+if (pushTestError) throw pushTestError;
+
+if (!pushTest?.success) {
+  throw new Error(
+    pushTest?.message || "Test notification could not be sent."
+  );
+}
+  } catch (error) {
+    console.error('IGtrade Push Subscription Error:', error);
+
+    return {
+      success: false,
+      message: error.message
+    };
+  }
+}
+
+async function sendIGtradePush(type = "TEST", symbol = "IGtrade") {
+  if (!supabase) {
+    return { success: false, message: "Supabase is not configured." };
+  }
+
+  const { data, error } = await supabase.functions.invoke("send-push", {
+    body: { type, symbol }
+  });
+
+  if (error) {
+    return { success: false, message: error.message };
+  }
+
+  return data;
+}
+
 async function trackActivity(eventType, pagePath = null) {
   try {
     if (!supabase) return;
@@ -1975,6 +2090,7 @@ const [convertPreview, setConvertPreview] = useState(null);
   const [trade, setTrade] = useState(null)
   const [remaining, setRemaining] = useState(0)
   const [balance, setBalance] = useState(0)
+  const aiFundingUpdateQueue = useRef(Promise.resolve());
   const [btcBalance, setBtcBalance] = useState(0);
 const [ethBalance, setEthBalance] = useState(0);
   const [coinWallets, setCoinWallets] = useState({
@@ -2771,7 +2887,62 @@ const fundingTotalUSDT =
     },
     0
   );
+const syncAiPaperPnlToFunding = (rawPnl) => {
+  const pnl = Number(rawPnl);
+  const userId = authSession?.user?.id;
 
+  if (!supabase || !userId || !Number.isFinite(pnl)) {
+    setToast("AI balance update failed. Please sign in again.");
+    return Promise.resolve(false);
+  }
+
+  aiFundingUpdateQueue.current =
+    aiFundingUpdateQueue.current.then(async () => {
+      const { data: profile, error: readError } = await supabase
+        .from("profiles")
+        .select("virtual_balance")
+        .eq("id", userId)
+        .maybeSingle();
+
+      if (readError || !profile) {
+        throw readError || new Error("Funding balance not found.");
+      }
+
+      const currentBalance = Number(profile.virtual_balance || 0);
+      const nextBalance = currentBalance + pnl;
+
+      if (nextBalance < 0) {
+        throw new Error("Not enough Main Funding balance to apply this loss.");
+      }
+
+      const { data: updated, error: updateError } = await supabase
+        .from("profiles")
+        .update({
+          virtual_balance: Number(nextBalance.toFixed(2))
+        })
+        .eq("id", userId)
+        .select("virtual_balance")
+        .maybeSingle();
+
+      if (updateError || !updated) {
+        throw updateError || new Error("Funding balance was not saved.");
+      }
+
+      setBalance(Number(updated.virtual_balance));
+
+      setToast(
+        `AI P/L ${pnl >= 0 ? "+" : "-"}$${Math.abs(pnl).toFixed(2)}`
+      );
+
+      return true;
+    }).catch(error => {
+      console.error("AI Funding update failed:", error);
+      setToast("AI P/L could not be saved: " + error.message);
+      return false;
+    });
+
+  return aiFundingUpdateQueue.current;
+};
 const estimatedTotalValue = fundingTotalUSDT;
 
 const todaysPNL = useMemo(() => {
@@ -7094,6 +7265,7 @@ onTimeframeChange={setChartTimeframe}
     <Trading
       asset={asset}
       fundingBalance={fundingTotalUSDT}
+      onPaperPnl={syncAiPaperPnlToFunding}
       markets={markets}
       livePrices={livePrices}
       liveCandles={liveCandles}
@@ -7104,6 +7276,7 @@ onTimeframeChange={setChartTimeframe}
         setSelected(symbol);
         setSelectedAsset(symbol);
       }}
+      onEnablePush={subscribeToIGtradePush}
       connection={
         asset?.kind === 'Crypto'
           ? marketConnection.crypto

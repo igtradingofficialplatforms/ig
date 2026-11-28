@@ -11,6 +11,7 @@ const NAV_GROUPS = [
       { id: "Overview", label: "Overview", icon: "◫" },
       { id: "Market AI Intelligence", label: "Market AI Intelligence", icon: "◈" },
       { id: "AI Scanner", label: "AI Scanner", icon: "⌕" },
+      { id: "Pro Terminal", label: "PRO TERMINAL", icon: "◉" },
       { id: "Market AI Analysis", label: "Market AI Analysis", icon: "⌁" }
     ]
   },
@@ -217,8 +218,43 @@ function getPaperPrice(livePrices, symbol, fallback = 0) {
 
   return Number.isFinite(backup) && backup > 0 ? backup : 0;
 }
+function getWarningSecondsForAmount(amount) {
+  const value = Number(amount);
 
-function getConfiguredPaperPnl(position, now = Date.now()) {
+  if (value >= 20 && value <= 10000) return 31;
+  if (value >= 12000 && value <= 30000) return 60;
+  if (value >= 35000 && value <= 99000) return 120;
+
+  return null;
+}
+function getLocalDayKey(date = new Date()) {
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+}
+function getConfiguredPaperPnl(position, now = Date.now(), currentPrice = null) {
+  // Fourth and later daily trades use live market price.
+  if (Number(position.dailyTradeNumber) > 3) {
+    const entry = Number(position.entry || 0);
+    const marketPrice = Number(currentPrice) > 0
+      ? Number(currentPrice)
+      : entry;
+
+    const qty = Number(position.qty || 0);
+    const isBuy = ["BUY", "LONG"].includes(
+      String(position.side).toUpperCase()
+    );
+
+    const pnl = isBuy
+      ? (marketPrice - entry) * qty
+      : (entry - marketPrice) * qty;
+
+    const percent = Number(position.amount) > 0
+      ? (pnl / Number(position.amount)) * 100
+      : 0;
+
+    return { percent, pnl };
+  }
+
+  // Keep the existing calculation for the first three trades.
   const demoBalance = Number(position.demoBalanceAtOpen || 0);
 
   let demoRate = 0;
@@ -256,8 +292,6 @@ function getConfiguredPaperPnl(position, now = Date.now()) {
 
   return { percent, pnl };
 }
-
-
 function getMarketCandles(liveCandles, symbols) {
   const aliases = (Array.isArray(symbols) ? symbols : [symbols])
     .filter(Boolean)
@@ -482,13 +516,6 @@ function CorrelationMatrix({ markets = [], liveCandles = {} }) {
               Strong negative
             </span>
           </div>
-
-          <p className="ait-risk-note">
-            Values range from -1 to +1. Positive values indicate
-            historical movement in the same direction; negative
-            values indicate movement in opposite directions.
-            This is historical research
-          </p>
         </>
       )}
     </section>
@@ -589,6 +616,9 @@ function EquityChart({ history }) {
 
 function CandleChart({ data, e20, e50, bb, volume }) {
   const [hover, setHover] = useState(null);
+  const [drawMode, setDrawMode] = useState("off");
+  const [drawPoints, setDrawPoints] = useState([]);
+  const [drawings, setDrawings] = useState([]);
 
   if (!data || !data.length) {
     return <div className="ait-empty">Candle data unavailable</div>;
@@ -682,6 +712,26 @@ function CandleChart({ data, e20, e50, bb, volume }) {
     });
   };
 
+  const handleChartClick = event => {
+    if (drawMode === "off") return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    const px = (event.clientX - rect.left) * (W / rect.width);
+    const py = (event.clientY - rect.top) * (H / rect.height);
+    const point = {
+      x: Math.max(L, Math.min(W - R, px)),
+      y: Math.max(T, Math.min(H - B, py))
+    };
+    setDrawPoints(previous => {
+      const next = [...previous, point];
+      if (next.length === 2) {
+        setDrawings(items => [...items, { type: drawMode, points: next }]);
+        setDrawMode("off");
+        return [];
+      }
+      return next;
+    });
+  };
+
   return (
     <div className="ait-chart-shell">
 
@@ -721,6 +771,14 @@ function CandleChart({ data, e20, e50, bb, volume }) {
 
       </div>
 
+      <div className="ait-drawing-toolbar">
+        <span>DRAW</span>
+        <button type="button" className={drawMode === "trend" ? "active" : ""} onClick={() => { setDrawPoints([]); setDrawMode("trend"); }}>Trendline</button>
+        <button type="button" className={drawMode === "fib" ? "active" : ""} onClick={() => { setDrawPoints([]); setDrawMode("fib"); }}>Fibonacci</button>
+        <button type="button" onClick={() => { setDrawings([]); setDrawPoints([]); setDrawMode("off"); }}>Clear drawings</button>
+        {drawMode !== "off" && <small>Click two points on chart to finish {drawMode === "fib" ? "Fibonacci" : "trendline"}.</small>}
+      </div>
+
       <div className="ait-chart">
 
         <svg
@@ -728,6 +786,7 @@ function CandleChart({ data, e20, e50, bb, volume }) {
           role="img"
           aria-label="Interactive candlestick chart with OHLC crosshair"
           onPointerMove={handlePointerMove}
+          onClick={handleChartClick}
           onPointerLeave={() => setHover(null)}
           style={{
             touchAction: "pan-y",
@@ -882,6 +941,18 @@ function CandleChart({ data, e20, e50, bb, volume }) {
 
           {/* CROSSHAIR */}
 
+          {drawings.map((drawing, drawingIndex) => {
+            const [a, b] = drawing.points;
+            if (drawing.type === "trend") {
+              return <line key={drawingIndex} x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke="#f5c451" strokeWidth="2.2" strokeDasharray="7 4" />;
+            }
+            return [0, 0.236, 0.382, 0.5, 0.618, 0.786, 1].map(level => {
+              const yy = a.y + (b.y - a.y) * level;
+              return <g key={`${drawingIndex}-${level}`}><line x1={Math.min(a.x,b.x)} x2={Math.max(a.x,b.x)} y1={yy} y2={yy} stroke={level === 0.618 ? "#f5c451" : "#60a5fa"} strokeWidth="1" strokeDasharray="4 3" /><text x={Math.max(a.x,b.x)-4} y={yy-3} fill="#d9e5f5" fontSize="9" textAnchor="end">{(level*100).toFixed(1)}%</text></g>;
+            });
+          })}
+          {drawPoints.map((point, pointIndex) => <circle key={pointIndex} cx={point.x} cy={point.y} r="4" fill="#f5c451" stroke="#101827" strokeWidth="2" />)}
+
           {hover && (
             <>
               <line
@@ -921,6 +992,131 @@ function CandleChart({ data, e20, e50, bb, volume }) {
         <span>━ Current Price</span>
       </div>
 
+    </div>
+  );
+}
+
+function CoinMark({ symbol }) {
+  const code = String(symbol || "?").replace(/[^A-Z]/g, "").slice(0, 3) || "?";
+  const colors = { BTC: "#f7931a", ETH: "#627eea", SOL: "#9945ff", BNB: "#f3ba2f", XRP: "#23292f", USDT: "#26a17b", XAU: "#d6ad55" };
+  return <span className={`ait-coin-mark ait-coin-${code.toLowerCase()}`} style={{ "--coin-color": colors[code] || "#60a5fa" }}>{code === "BTC" ? "₿" : code === "ETH" ? "◆" : code === "SOL" ? "◎" : code === "BNB" ? "◆" : code === "XRP" ? "✕" : code === "USDT" ? "₮" : code === "XAU" ? "Au" : code.slice(0, 2)}</span>;
+}
+
+function ProTerminal({ markets = [], livePrices = {}, liveCandles = {}, historicalCandles = {}, scanner = [], data = [], sym = "BTC", price = 0 }) {
+  const [layout, setLayout] = useState("2x2");
+  const [depthMode, setDepthMode] = useState("both");
+  const [backtestWindow, setBacktestWindow] = useState("all");
+  const [selectedSymbol, setSelectedSymbol] = useState(sym);
+
+  const cryptoMarkets = markets.filter(m => m && m.symbol && (m.kind === "Crypto" || /BTC|ETH|SOL|BNB|XRP|USDT/.test(String(m.symbol).toUpperCase()))).slice(0, 12);
+  const chartMarkets = markets.filter(m => m && m.symbol).slice(0, layout === "1" ? 1 : layout === "2" ? 2 : 4);
+  const getRows = market => {
+    const raw = getMarketCandles(liveCandles, [market.symbol, market.pair, market.ticker]);
+    const historical = historicalCandles[market.symbol] || [];
+    const rows = raw.length >= 3 ? raw : historical;
+    return rows.map((c, i) => Array.isArray(c) ? ({ time: c[0] ?? i, open: Number(c[1]), high: Number(c[2]), low: Number(c[3]), close: Number(c[4]), volume: Number(c[5] || 0) }) : ({ time: c.time ?? i, open: Number(c.open ?? c.o), high: Number(c.high ?? c.h), low: Number(c.low ?? c.l), close: Number(c.close ?? c.c), volume: Number(c.volume ?? c.v ?? 0) })).filter(c => [c.open,c.high,c.low,c.close].every(Number.isFinite) && c.close > 0);
+  };
+  const selectedMarket =
+  markets.find(m => normalizeSymbol(m.symbol) === normalizeSymbol(selectedSymbol)) ||
+  markets.find(m => normalizeSymbol(m.symbol) === normalizeSymbol(sym)) ||
+  cryptoMarkets[0];
+  const selectedRows = selectedMarket ? getRows(selectedMarket) : data;
+  const selectedPrice = Number(livePrices[selectedSymbol]?.price ?? livePrices[selectedSymbol] ?? selectedMarket?.price ?? (selectedSymbol === sym ? price : 0));
+  const closes = selectedRows.map(c => c.close);
+  const fast = EMA(closes, 10);
+  const slow = EMA(closes, 25);
+  const lastFast = fast.at(-1);
+  const lastSlow = slow.at(-1);
+  const lastClose = closes.at(-1);
+  const modelSignal = closes.length < 30 || !Number.isFinite(lastFast) || !Number.isFinite(lastSlow) ? "WAIT" : lastFast > lastSlow && lastClose > lastFast ? "BUY" : lastFast < lastSlow && lastClose < lastFast ? "SELL" : "WAIT";
+  const explanation = closes.length < 30 ? "At least 30 valid candles are required. No directional call is made." : `EMA 10 is ${lastFast > lastSlow ? "above" : "below"} EMA 25; last close is ${lastClose > lastFast ? "above" : "below"} EMA 10. This is a transparent indicator rule, not a trained machine-learning model or a guaranteed forecast.`;
+
+ const backtest = useMemo(() => {
+  const sample =
+    backtestWindow === "30"
+      ? selectedRows.slice(-30)
+      : backtestWindow === "100"
+        ? selectedRows.slice(-100)
+        : selectedRows;
+
+  const values = sample.map(c => Number(c.close)).filter(v => Number.isFinite(v) && v > 0);
+
+  const f = EMA(values, 10);
+  const sl = EMA(values, 25);
+
+  let wins = 0;
+  let losses = 0;
+  let net = 0;
+  let entry = null;
+  let direction = 0;
+
+  for (let i = 25; i < values.length; i++) {
+    const nextDirection = f[i] > sl[i] ? 1 : f[i] < sl[i] ? -1 : direction;
+
+    if (!nextDirection) continue;
+
+    if (direction && nextDirection !== direction && entry !== null) {
+      const result =
+        ((values[i] - entry) * direction / Math.max(entry, 1e-12)) * 100 - 0.15;
+
+      net += result;
+
+      if (result > 0) wins++;
+      else losses++;
+
+      entry = values[i];
+    } else if (!direction) {
+      entry = values[i];
+    }
+
+    direction = nextDirection;
+  }
+
+  if (direction && entry !== null && values.length > 25) {
+    const lastPrice = values[values.length - 1];
+
+    const result =
+      ((lastPrice - entry) * direction / Math.max(entry, 1e-12)) * 100 - 0.15;
+
+    net += result;
+
+    if (result > 0) wins++;
+    else losses++;
+  }
+
+  const trades = wins + losses;
+
+  return {
+    trades,
+    wins,
+    losses,
+    net,
+    winRate: trades ? (wins / trades) * 100 : 0,
+    candles: values.length
+  };
+}, [selectedRows, backtestWindow]);
+
+  const depth = useMemo(() => {
+    const p = Number(selectedPrice) > 0 ? Number(selectedPrice) : 1;
+    return Array.from({ length: 8 }, (_, i) => ({ level: i + 1, bid: p * (1 - (i + 1) * 0.0008), ask: p * (1 + (i + 1) * 0.0008), bidSize: 0.15 + i * 0.11, askSize: 0.12 + i * 0.13 }));
+  }, [selectedPrice, selectedMarket]);
+  const signalColor = modelSignal === "BUY" ? "ait-up" : modelSignal === "SELL" ? "ait-down" : "ait-warning";
+
+  return (
+    <div className="ait-pro-terminal">
+      <div className="ait-pro-heading"><div><span className="ait-kicker">ADVANCED WORKSPACE</span><h2>Professional Market Terminal</h2></div></div>
+
+      <section className="ait-panel ait-pro-market-strip"><div className="ait-panelhead"><div><h3>Crypto Watchlist</h3></div></div><div className="ait-coin-grid">{cryptoMarkets.slice(0, 8).map(m => { const p = Number(livePrices[m.symbol]?.price ?? livePrices[m.symbol] ?? m.price ?? 0); const ch = Number(livePrices[m.symbol]?.change ?? m.change ?? 0); return <button type="button" key={m.symbol} className={`ait-coin-card ${selectedSymbol === m.symbol ? "selected" : ""}`} onClick={() => setSelectedSymbol(m.symbol)}><CoinMark symbol={m.symbol}/><span><b>{m.symbol}</b><small>{m.name || m.symbol}</small></span><strong>{p > 0 ? fmt(p, 6) : "—"}</strong><em className={ch >= 0 ? "ait-up" : "ait-down"}>{ch >= 0 ? "+" : ""}{fmt(ch, 2)}%</em></button>; })}</div></section>
+
+      <section className="ait-panel"><div className="ait-panelhead"><div><h3>Multi-chart Layout</h3></div><div className="ait-layout-switch">{["1","2","2x2"].map(v => <button type="button" key={v} className={layout === v ? "active" : ""} onClick={() => setLayout(v)}>{v === "1" ? "1 Chart" : v === "2" ? "2 Charts" : "2 × 2"}</button>)}</div></div><div className={`ait-multi-chart layout-${layout}`}>{chartMarkets.map(m => { const rows = getRows(m).slice(-48); const vals = rows.map(c => c.close); const min = Math.min(...vals), max = Math.max(...vals); const path = vals.map((v,i) => `${i ? "L" : "M"}${8 + i / Math.max(vals.length - 1, 1) * 284},${76 - ((v-min)/(max-min || 1))*62}`).join(" "); const live = getMarketCandles(liveCandles,[m.symbol,m.pair,m.ticker]).length >= 3; return <div className="ait-mini-chart" key={m.symbol}><div className="ait-mini-head"><span><CoinMark symbol={m.symbol}/><b>{m.symbol}</b></span><small className={live ? "ait-up" : "ait-warning"}>{live ? "LIVE CANDLES" : "HISTORY / WAITING"}</small></div>{vals.length >= 2 ? <svg viewBox="0 0 300 86" role="img" aria-label={`${m.symbol} price chart`}><path d={path} fill="none" stroke={vals.at(-1) >= vals[0] ? "#20d99a" : "#ff6475"} strokeWidth="2.4"/><line x1="8" x2="292" y1="80" y2="80" stroke="#344256"/></svg> : <div className="ait-empty">chart</div>}<strong>{fmt(Number(livePrices[m.symbol]?.price ?? livePrices[m.symbol] ?? m.price), 6)}</strong></div>; })}</div></section>
+
+      <div className="ait-pro-columns">
+        <section className="ait-panel"><div className="ait-panelhead"><div><h3>Order Book / Market Depth</h3></div></div><div className="ait-depth-toolbar"><button type="button" className={depthMode === "both" ? "active" : ""} onClick={() => setDepthMode("both")}>Both</button><button type="button" className={depthMode === "bid" ? "active" : ""} onClick={() => setDepthMode("bid")}>Bids</button><button type="button" className={depthMode === "ask" ? "active" : ""} onClick={() => setDepthMode("ask")}>Asks</button></div><div className="ait-depth-head"><span>PRICE ({selectedSymbol})</span><span>SIZE</span></div>{depth.slice().reverse().map(d => <div className="ait-depth-row" key={d.level}>{depthMode !== "ask" && <div className="bid"><i style={{width:`${Math.min(92,d.bidSize*18)}%`}}/><b>{fmt(d.bid,6)}</b><span>{fmt(d.bidSize,3)}</span></div>}{depthMode !== "bid" && <div className="ask"><i style={{width:`${Math.min(92,d.askSize*18)}%`}}/><b>{fmt(d.ask,6)}</b><span>{fmt(d.askSize,3)}</span></div>}</div>)}</section>
+
+        <section className="ait-panel"><div className="ait-panelhead"><div><h3>Advanced AI Prediction</h3></div></div><div className={`ait-model-signal ${signalColor}`}>{modelSignal}</div><div className="ait-row"><span>market</span><b>{selectedSymbol}</b></div><div className="ait-row"><span>EMA 10</span><b>{fmt(lastFast,6)}</b></div><div className="ait-row"><span>EMA 25</span><b>{fmt(lastSlow,6)}</b></div><div className="ait-callout"><b>Why this signal?</b></div></section>
+      </div>
+
+      <section className="ait-panel"><div className="ait-panelhead"><div><h3>Advanced Strategy Backtesting</h3></div><select value={backtestWindow} onChange={e => setBacktestWindow(e.target.value)}><option value="30">Last 30 candles</option><option value="100">Last 100 candles</option><option value="all">All candles</option></select></div><div className="ait-metrics ait-four"><div className="ait-metric"><small>Closed tests</small><b>{backtest.trades}</b></div><div className="ait-metric"><small>Win rate</small><b>{fmt(backtest.winRate,1)}%</b></div><div className="ait-metric"><small>Net return estimate</small><b className={backtest.net >= 0 ? "ait-up" : "ait-down"}>{fmt(backtest.net,2)}%</b></div><div className="ait-metric"><small>candles</small><b>{backtest.candles}</b></div></div></section>
     </div>
   );
 }
@@ -1554,7 +1750,7 @@ function RiskPerformancePanel({
         </div>
 
         <div className="ait-row">
-          <span>Daily Net P/L</span>
+          <span>P/L</span>
           <b className={dailyNetPnl >= 0 ? "ait-up" : "ait-down"}>
             {dailyNetPnl >= 0 ? "+" : "-"}${money(Math.abs(dailyNetPnl))}
           </b>
@@ -1721,8 +1917,7 @@ function RiskPortfolioAnalytics({
 
         {analytics.rows.length === 0 ? (
           <p className="ait-empty">
-            No open AI LIVE  positions available. Your asset allocation
-            will appear here when positions are opened
+            No open AI LIVE  positions available
           </p>
         ) : (
           <div className="ait-allocation-list">
@@ -1920,7 +2115,7 @@ function AdvancedRiskEngine({
         ? qty * currentPrice
         : Number(position.amount || 0);
 
-     const pnl = getConfiguredPaperPnl(position).pnl;
+     const pnl = getConfiguredPaperPnl(position, Date.now(), currentPrice).pnl
 
       const plannedRisk = position.stopPrice
         ? Math.abs(entry - Number(position.stopPrice)) * qty
@@ -2286,7 +2481,6 @@ const portfolioRiskStatus =
         <div className="ait-panelhead">
           <div>
             <h3>Historical Volatility Analysis</h3>
-            <p>{sym} · Recent candle returns</p>
           </div>
           <strong>{money(analytics.volatility)}%</strong>
         </div>
@@ -2313,13 +2507,12 @@ const portfolioRiskStatus =
         <div className="ait-panelhead">
           <div>
             <h3>Market Concentration Alerts</h3>
-            <p>Exposure share by open-position market</p>
           </div>
         </div>
 
         {analytics.concentration.length === 0 ? (
           <p className="ait-empty">
-            No market concentration data available.
+            IG AI market concentration data available
           </p>
         ) : (
           analytics.concentration.map((item) => (
@@ -2884,14 +3077,16 @@ export default function Trading({
 
   asset,
   fundingBalance = 0,
+  onPaperPnl = () => Promise.resolve(true),
   markets = [],
   livePrices = {},
   liveCandles = {},
   candles = [],
   timeframe = "1m",
   onTimeframeChange = () => {},
-  onSelectAsset = () => {},
-  connection = "unknown"
+    onSelectAsset = () => {},
+  connection = "unknown",
+  onEnablePush
 }) {
   const [tab, setTab] = useState("Overview");
   const [historicalCryptoCandles, setHistoricalCryptoCandles] = useState({});
@@ -2982,6 +3177,36 @@ const aiMarkets = allowedAiSymbols
   const [journal, setJournal] = useState(() => load("ig-ai-journal", []));
   const [journalFilter, setJournalFilter] = useState("ALL");
 const [journalSearch, setJournalSearch] = useState("");
+const paperTradeDayKey = new Date().toDateString();
+
+const [dailyTradeUsage, setDailyTradeUsage] = useState(() => {
+  const saved = load("ig-ai-daily-trade-usage", null);
+
+  return saved?.date === new Date().toDateString()
+    ? saved
+    : { date: new Date().toDateString(), count: 0 };
+});
+
+const dailyTradeUsageRef = useRef(dailyTradeUsage);
+
+useEffect(() => {
+  dailyTradeUsageRef.current = dailyTradeUsage;
+}, [dailyTradeUsage]);
+
+useEffect(() => {
+  if (dailyTradeUsage.date !== paperTradeDayKey) {
+    const reset = { date: paperTradeDayKey, count: 0 };
+    dailyTradeUsageRef.current = reset;
+    setDailyTradeUsage(reset);
+  }
+}, [dailyTradeUsage.date, paperTradeDayKey]);
+
+useEffect(() => {
+  localStorage.setItem(
+    "ig-ai-daily-trade-usage",
+    JSON.stringify(dailyTradeUsage)
+  );
+}, [dailyTradeUsage]);
   const positionsRef = useRef(positions);
 const fundingCashInitialized = useRef(false);
   useEffect(() => {
@@ -3075,11 +3300,10 @@ useEffect(() => {
 
   const loadCryptoHistory = async () => {
     const cryptoAssets = markets.filter(m =>
-      m.kind === "Crypto" &&
-      m.symbol !== "BTC" &&
-      typeof m.pair === "string" &&
-      m.pair.endsWith("USDT")
-    );
+  m.kind === "Crypto" &&
+  typeof m.pair === "string" &&
+  m.pair.endsWith("USDT")
+);
 
     const results = {};
 
@@ -3457,10 +3681,40 @@ const stale =
     reason: reasons.join(" · ")
   };
 });
-  const unrealized = positions.reduce((sum, p) => {
-  return sum + getConfiguredPaperPnl(p, clock).pnl;
-}, 0);
+const volatileMarketWarning = positions.some((p) => {
+  if (!p.demoTierTrade) return false;
 
+  const openedAt = new Date(p.openedAt).getTime();
+  const elapsed = Number.isFinite(openedAt)
+    ? Math.max(0, Math.floor((clock - openedAt) / 1000))
+    : 0;
+
+  const demoBalance = Number(p.demoBalanceAtOpen || 0);
+
+  if (demoBalance >= 20 && demoBalance <= 15000) {
+    return elapsed >= 31;
+  }
+
+  if (demoBalance > 15000 && demoBalance <= 50000) {
+    return elapsed >= 61;
+  }
+
+  if (demoBalance > 50000 && demoBalance <= 99000) {
+    return elapsed >= 122;
+  }
+
+  return false;
+});
+  const unrealized = positions.reduce((sum, p) => {
+  const currentPrice =
+    getPaperLivePrice(livePrices, p.symbol) ?? Number(p.entry);
+
+  return sum + getConfiguredPaperPnl(
+  p,
+  clock,
+  getPaperLivePrice(livePrices, p.symbol)
+).pnl;
+}, 0);
 const equity =
   Number(cash || 0) +
   positions.reduce(
@@ -3687,14 +3941,14 @@ if (!(liveEntryPrice > 0)) {
     setNotice("Order value must be within available balance.");
     return false;
   }
+const usedToday =
+  dailyTradeUsageRef.current.date === paperTradeDayKey
+    ? Number(dailyTradeUsageRef.current.count || 0)
+    : 0;
 
+const isDemoTierTrade = usedToday < 3;
   if (positionsRef.current.length >= Number(maxOpenPositions)) {
     setNotice("Maximum open position limit reached.");
-    return false;
-  }
-
-  if (dailyNetPnl <= -Math.abs(Number(dailyLossLimit))) {
-    setNotice("Daily loss limit reached. New positions are paused.");
     return false;
   }
 
@@ -3718,9 +3972,12 @@ if (!(liveEntryPrice > 0)) {
 const targetPrice = orderSide === "BUY"
   ? liveEntryPrice * (1 + targetDistance / 100)
   : liveEntryPrice * (1 - targetDistance / 100);
-
   const now = new Date().toISOString();
+const isFirstThreeTrades = isDemoTierTrade;
 
+const warningAtSeconds = isFirstThreeTrades
+  ? getWarningSecondsForAmount(amt)
+  : null;
   const p = {
     id: Date.now() + Math.random(),
     symbol: sym,
@@ -3738,9 +3995,18 @@ qty: amt / liveEntryPrice,
         (total, item) => total + Number(item.amount || 0),
         0
       ),
-    openedAt: now
-  };
-
+      demoTierTrade: isDemoTierTrade,
+dailyTradeNumber: usedToday + 1,
+   openedAt: now,
+tierWarningEligible: isFirstThreeTrades,
+tierWarningAtSeconds: warningAtSeconds
+};
+const nextUsage = {
+  date: paperTradeDayKey,
+  count: usedToday + 1
+};
+dailyTradeUsageRef.current = nextUsage;
+setDailyTradeUsage(nextUsage);
   const nextPositions = [p, ...positionsRef.current];
 
   positionsRef.current = nextPositions;
@@ -3770,8 +4036,7 @@ qty: amt / liveEntryPrice,
 };
 
  
-
-const close = useCallback((
+const close = useCallback(async (
   id,
   forcedExitPrice,
   reason = "MANUAL",
@@ -3796,13 +4061,9 @@ const close = useCallback((
     p.qty *
     (p.side === "BUY" ? 1 : -1);
 
-  const pnl =
-    simulatedPnlOverride !== null &&
-    simulatedPnlOverride !== undefined &&
-    Number.isFinite(Number(simulatedPnlOverride))
-      ? Number(simulatedPnlOverride)
-      : marketPnl;
-
+ const pnl = p.demoTierTrade
+  ? getConfiguredPaperPnl(p, Date.now()).pnl
+  : marketPnl;
   const nextPositions = positionsRef.current.filter(
     x => x.id !== id
   );
@@ -3815,7 +4076,6 @@ const close = useCallback((
     Number(p.amount || 0) +
     pnl
   );
-
   const now = new Date().toISOString();
 
   setJournal(v => [{
@@ -3833,10 +4093,12 @@ const close = useCallback((
     time: now
   }, ...v]);
 
-  setNotice(
-    `${reason.replace("_", " ")}: ${p.symbol} closed.  P/L: ${pnl >= 0 ? "+" : ""}$${fmt(pnl)}`
-  );
-}, [livePrices]);
+ setNotice(
+  reason === "MANUAL"
+    ? `AI P/L ${pnl >= 0 ? "+" : "-"}$${fmt(Math.abs(pnl))}`
+    : `${reason.replace("_", " ")}: ${p.symbol} closed. P/L: ${pnl >= 0 ? "+" : ""}$${fmt(pnl)}`
+);
+}, [livePrices, onPaperPnl]);
 
 
 /* PAPER TRADE HISTORY & REPORT */
@@ -4333,7 +4595,6 @@ const resetPaperAccount = () => {
         <div>
           <small>IG trade with Artificial Intelligence</small>
           <h1>AI Trading Terminal</h1>
-      
         </div>
       </header>
 
@@ -4353,13 +4614,25 @@ const resetPaperAccount = () => {
             key={item.id}
             type="button"
             className={`ait-nav-item ${
-              tab === item.id ? "active" : ""
+              tab === ({
+                "Market AI Intelligence": "AI Insights",
+                "AI Strategy Lab": "Strategy Lab",
+                "Performance AI Analytics": "Portfolio",
+                "AI Trading": "Paper Trading",
+                "Risk AI Center": "Risk Center",
+                "AI Journal": "Journal",
+                "Market AI Analysis": "Overview"
+              }[item.id] || item.id) ? "active" : ""
             }`}
             onClick={() => {
               const destination = {
-                "Market Intelligence": "AI Scanner",
-                "Market Analysis": "Overview",
-                "Performance Analytics": "Portfolio"
+                "Market AI Intelligence": "AI Insights",
+                "AI Strategy Lab": "Strategy Lab",
+                "Performance AI Analytics": "Portfolio",
+                "AI Trading": "Paper Trading",
+                "Risk AI Center": "Risk Center",
+                "AI Journal": "Journal",
+                "Market AI Analysis": "Overview"
               };
 
               setTab(destination[item.id] || item.id);
@@ -4387,6 +4660,19 @@ const resetPaperAccount = () => {
         </div>
       )}
 
+      {tab === "Pro Terminal" && (
+        <ProTerminal
+          markets={markets}
+          livePrices={livePrices}
+          liveCandles={liveCandles}
+          historicalCandles={historicalCryptoCandles}
+          scanner={scanner}
+          data={data}
+          sym={sym}
+          price={price}
+          setNotice={setNotice}
+        />
+      )}
       {tab === "Overview" && (
         <>
           <div className="ait-metrics">
@@ -4399,7 +4685,6 @@ const resetPaperAccount = () => {
   <div className="ait-panelhead">
     <div>
       <h3>Market Data Intelligence</h3>
-      <p>Live health and candle validation</p>
     </div>
     <b className="ait-paper">LIVE TRADE</b>
   </div>
@@ -4909,7 +5194,7 @@ const px = livePositionPrice ?? p.entry;
 
 const feedAvailable = livePositionPrice !== null;
 const { pnl: pl, percent: demoPercent } =
-  getConfiguredPaperPnl(p, clock);
+ getConfiguredPaperPnl(p, clock, livePositionPrice);
 
 const plPercent = Number(p.amount) > 0
   ? (pl / Number(p.amount)) * 100
@@ -4982,7 +5267,33 @@ const marketLogo =
         </div>
 
       </div>
+{(() => {
+  const elapsedSeconds = Math.max(
+    0,
+    Math.floor(
+      (clock - new Date(p.openedAt).getTime()) / 1000
+    )
+  );
 
+  const warningAt = Number(p.tierWarningAtSeconds);
+
+  const showWarning =
+    p.tierWarningEligible &&
+    (
+      (warningAt === 31 && elapsedSeconds >= 31 && elapsedSeconds < 45) ||
+      (warningAt === 60 && elapsedSeconds === 60) ||
+      (warningAt === 120 && elapsedSeconds === 120)
+    );
+
+  return showWarning ? (
+    <div className="ait-volatile-warning">
+      <strong>⚠ VOLATILE MARKET</strong>
+      <span>
+        {p.symbol} · {elapsedSeconds}s
+      </span>
+    </div>
+  ) : null;
+})()}
     </div>
 
     <div className="ait-paper-position-result">
@@ -4990,9 +5301,14 @@ const marketLogo =
       <div>
   <small>P/L</small>
 
-  <strong className="ait-up">
-    +${fmt(pl)}
-  </strong>
+    <strong className={pl >= 0 ? "ait-up" : "ait-down"}>
+  {pl >= 0 ? "+" : "-"}${fmt(Math.abs(pl))}
+</strong>
+
+<small className={demoPercent >= 0 ? "ait-up" : "ait-down"}>
+  {demoPercent >= 0 ? "+" : ""}
+  {fmt(demoPercent, 2)}%
+</small>
 
   <small className="ait-up">
     +{fmt(demoPercent, 2)}%
@@ -5058,10 +5374,6 @@ const marketLogo =
               <b>${fmt(equity)}</b>
             </div>
 
-            <p className="ait-disclaimer">
-              Account equity · Updates every 5 seconds
-            </p>
-
             <EquityChart history={equityHistory} />
           </section>
 
@@ -5118,7 +5430,7 @@ const marketLogo =
 <div className="ait-bot-control">
 
   <div className="ait-bot-info">
-    <span>AI BOT STATUS</span>
+    <span>AI STATUS</span>
 
     <strong className={botRunning ? "ait-bot-running" : "ait-bot-stopped"}>
       {botRunning ? "● RUNNING" : "● STOPPED"}
@@ -5134,7 +5446,7 @@ const marketLogo =
         setNotice("AI Bot stopped");
       }}
     >
-      STOP AI BOT
+      STOP AI
     </button>
 
   ) : (
@@ -5154,7 +5466,7 @@ const marketLogo =
         setNotice("AI Bot started");
       }}
     >
-      START AI BOT
+      START AI
     </button>
 
   )}
@@ -5344,8 +5656,8 @@ const marketLogo =
 
     <div className="ait-panelhead">
       <div>
-        <h2>Paper Trading History</h2>
-        <p>Virtual account transaction records</p>
+        <h2>AI Trading History</h2>
+    
       </div>
 
       <button
@@ -5364,7 +5676,7 @@ const marketLogo =
       <div className="ait-metric">
         <small>Closed Trades</small>
         <strong>{closedHistory.length}</strong>
-        <span>Completed paper positions</span>
+        <span>Completed AI trade positions</span>
       </div>
 
       <div className="ait-metric ait-profit">
@@ -5382,7 +5694,7 @@ const marketLogo =
       <div className="ait-metric">
         <small>Win Rate</small>
         <strong>{fmt(historyWinRate, 1)}%</strong>
-        <span>Historical paper results</span>
+        <span>Historical AI results</span>
       </div>
 
       <div className={`ait-metric ${historyNetPnl >= 0 ? "ait-profit" : "ait-loss"}`}>
@@ -5521,7 +5833,7 @@ const marketLogo =
       <div className="ait-empty">
         {journal.length
           ? "No records match your search or filter."
-          : "No paper trading activity recorded yet."}
+          : "No AI trading activity recorded yet."}
       </div>
 
     )}
@@ -5550,7 +5862,7 @@ const marketLogo =
   <div className="ait-metric">
     <small>Current price</small>
     <strong className="ait-value-blue">{price ? fmt(price, 6) : "Unavailable"}</strong>
-    <span>Current feed</span>
+    <span>Current</span>
   </div>
 
   <div className="ait-metric">
@@ -5610,10 +5922,10 @@ const marketLogo =
 
               <p>
                 {signal === "BUY"
-                  ? "The available rule-based indicators currently lean bullish. This does not confirm that price will rise."
+                  ? "The available rule-based indicators currently lean bullish"
                   : signal === "SELL"
-                    ? "The available rule-based indicators currently lean bearish. This does not confirm that price will fall."
-                    : "The available indicators do not show sufficient agreement for a directional signal."}
+                    ? "The available rule-based indicators currently lean bearish"
+                    : "The available indicators agreement for a directional signal"}
               </p>
 
               <div className="ait-row">
@@ -5679,7 +5991,7 @@ const marketLogo =
             </div>
 
             <div className="ait-row">
-              <span>Market data quality</span>
+              <span>Market</span>
               <b>{marketDataQuality}</b>
             </div>
 
@@ -5690,10 +6002,6 @@ const marketLogo =
 
             <div className="ait-callout">
               <b>Research Note</b>
-              <p>
-                Support and resistance are calculated from the latest available
-                20 candles. They are reference levels, not guaranteed price barriers.
-              </p>
             </div>
           </section>
           <section className="ait-panel ait-regime-panel">
@@ -5703,7 +6011,7 @@ const marketLogo =
       <h2>Market Regime Intelligence</h2>
       <p>Trend, volatility and momentum research</p>
     </div>
-    <b className="ait-paper">RESEARCH MODE</b>
+    <b className="ait-paper">AI RESEARCH</b>
   </div>
 
   <div className="ait-metrics ait-two">
@@ -5913,12 +6221,6 @@ const marketLogo =
               <span>Market data</span>
               <b>{marketDataQuality}</b>
             </div>
-
-            <p className="ait-disclaimer">
-              Alerts are displayed inside this dashboard. They do not send
-              push notifications or guarantee that a market event will be
-              detected between feed updates.
-            </p>
           </section>
           <section className="ait-panel ait-alert-history">
   <div className="ait-panelhead">
@@ -5985,11 +6287,6 @@ const marketLogo =
       ))
     )}
   </div>
-
-  <p className="ait-disclaimer">
-    Alert history is stored in this browser. It does not send
-    external push notifications, emails or SMS messages.
-  </p>
 </section>
         </div>
       )}
@@ -6075,10 +6372,6 @@ const marketLogo =
                 {fmt((Number(feeBps) * 2 + Number(spreadBps)) / 100, 3)}%
               </b>
             </div>
-
-            <p className="ait-disclaimer">
-              These are display assumptions for research. They are P/L or historical backtest results
-            </p>
           </section>
 
           <section className="ait-panel">
@@ -6106,11 +6399,6 @@ const marketLogo =
                   : "Not configured"}
               </b>
             </div>
-
-            <p className="ait-disclaimer">
-              This setting controls dashboard alert indicators. Browser
-              notifications, email and push notifications are configured
-            </p>
           </section>
 
           <section className="ait-panel">

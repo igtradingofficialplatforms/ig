@@ -69,3 +69,64 @@ self.addEventListener('fetch', event => {
 
   // Other files use normal browser network behavior
 });
+
+// ========================================
+// IGTRADE PUSH NOTIFICATIONS
+// ========================================
+
+self.addEventListener("push", (event) => {
+  let data = {
+    title: "IGtrade",
+    body: "You have a new AI trading alert.",
+    url: "/"
+  };
+
+  if (event.data) {
+    try {
+      data = { ...data, ...event.data.json() };
+    } catch {
+      data.body = event.data.text();
+    }
+  }
+
+  const options = {
+    body: data.body,
+    icon: "/igtrade-icon.svg",
+    badge: "/igtrade-icon.svg",
+    tag: data.tag || "igtrade-alert",
+    data: {
+      url: data.url || "/"
+    }
+  };
+
+  event.waitUntil(
+    self.registration.showNotification(
+      data.title || "IGtrade",
+      options
+    )
+  );
+});
+
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+
+  const targetUrl = new URL(
+    event.notification.data?.url || "/",
+    self.location.origin
+  ).href;
+
+  event.waitUntil(
+    clients.matchAll({
+      type: "window",
+      includeUncontrolled: true
+    }).then((windowClients) => {
+      for (const client of windowClients) {
+        if (client.url.startsWith(self.location.origin)) {
+          return client.focus().then(() => client.navigate(targetUrl));
+        }
+      }
+
+      return clients.openWindow(targetUrl);
+    })
+  );
+});
