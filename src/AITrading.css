@@ -4071,3 +4071,850 @@
   font-size: 11px;
   font-weight: 500;
 }
+
+/* IGTRADE OPEN AI TRADE MODAL */
+
+.ait-open-trade-popup {
+  position: fixed !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%);
+  width: min(600px, calc(100vw - 24px)) !important;
+  max-height: 80vh;
+  overflow-y: auto;
+  z-index: 99999 !important;
+  padding: 15px !important;
+  margin: 0 !important;
+  border: 1px solid #34445b !important;
+  border-radius: 14px !important;
+  background: #101925 !important;
+  box-shadow: 0 0 0 100vmax rgba(0,0,0,.78),
+              0 20px 70px rgba(0,0,0,.65);
+  animation: aitPopupShow .22s ease-out;
+}
+
+@keyframes aitPopupShow {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -47%) scale(.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+.ait-open-trade-popup .ait-paper-position {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 13px;
+  margin-top: 10px;
+  background: #111b29;
+  border-radius: 11px;
+}
+
+.ait-open-trade-popup .ait-paper-position-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.ait-open-trade-popup .ait-paper-position-details > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.ait-open-trade-popup .ait-paper-position-details small {
+  font-size: 10px;
+  color: #91a4ba;
+}
+
+.ait-open-trade-popup .ait-paper-position-details strong {
+  font-size: 12px;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.ait-open-trade-popup .ait-paper-position-result {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid #293749;
+}
+
+.ait-open-trade-popup .ait-paper-position-result > div {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.ait-open-trade-popup .ait-paper-position-result .ait-smallbtn {
+  white-space: nowrap;
+  flex-shrink: 0;
+  padding: 9px 12px;
+}
+
+@media (max-width: 600px) {
+  .ait-open-trade-popup {
+    width: calc(100vw - 24px) !important;
+    max-height: 78vh;
+    padding: 11px !important;
+  }
+
+  .ait-open-trade-popup .ait-paper-position {
+    padding: 10px;
+  }
+
+  .ait-open-trade-popup .ait-paper-position-details {
+    gap: 12px 8px;
+  }
+
+  .ait-open-trade-popup .ait-paper-position-details strong {
+    font-size: 10px;
+  }
+
+  .ait-open-trade-popup .ait-paper-position-result {
+    flex-wrap: wrap;
+  }
+}
+/* AI Trading - Open AI Trade box compact layout */
+.ait-panel .ait-paper-position {
+  width: 100%;
+  max-width: 760px;
+  margin: 12px auto;
+  padding: 14px 16px !important;
+  display: block !important;
+  box-sizing: border-box;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+/* Position title and headings */
+.ait-paper-position h2,
+.ait-paper-position h3 {
+  font-size: 15px !important;
+  line-height: 1.3;
+  margin: 0 0 10px !important;
+}
+
+/* Labels */
+.ait-paper-position small,
+.ait-paper-position label {
+  font-size: 11px !important;
+  line-height: 1.4;
+}
+
+/* Values */
+.ait-paper-position strong,
+.ait-paper-position b {
+  font-size: 13px !important;
+  line-height: 1.4;
+}
+
+/* Keep details aligned in columns */
+.ait-paper-position .ait-position-details,
+.ait-paper-position .ait-paper-details {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px 14px !important;
+  width: 100%;
+}
+
+/* Buttons */
+.ait-paper-position button {
+  min-height: 34px;
+  padding: 7px 12px !important;
+  font-size: 12px !important;
+  border-radius: 8px;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .ait-panel .ait-paper-position {
+    max-width: 100%;
+    padding: 12px !important;
+  }
+
+  .ait-paper-position .ait-position-details,
+  .ait-paper-position .ait-paper-details {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px !important;
+  }
+
+  .ait-paper-position strong,
+  .ait-paper-position b {
+    font-size: 12px !important;
+  }
+}
+/* Manual Close Button */
+.ait-paper-position button {
+  transition: all 0.2s ease;
+}
+
+.ait-paper-position button.ait-manual-close,
+.ait-paper-position .ait-manual-close {
+  background: linear-gradient(135deg, #ff4d4f, #d9363e) !important;
+  color: #ffffff !important;
+  border: 1px solid #ff686b !important;
+  font-weight: 700 !important;
+  box-shadow: 0 3px 10px rgba(255, 55, 65, 0.22);
+}
+
+.ait-paper-position button.ait-manual-close:hover,
+.ait-paper-position .ait-manual-close:hover {
+  background: linear-gradient(135deg, #e9363e, #b91c28) !important;
+  box-shadow: 0 5px 14px rgba(255, 55, 65, 0.35);
+  transform: translateY(-1px);
+}
+/* Manual Close - exact existing JSX selector */
+.ait-paper-position-result button.ait-smallbtn {
+  background: linear-gradient(135deg, #ff4d4f, #d9363e) !important;
+  color: #fff !important;
+  border: 1px solid #ff686b !important;
+  font-weight: 700 !important;
+  padding: 9px 16px !important;
+  border-radius: 9px !important;
+  box-shadow: 0 3px 12px rgba(255, 55, 65, 0.25);
+}
+
+.ait-paper-position-result button.ait-smallbtn:hover {
+  background: linear-gradient(135deg, #e9363e, #b91c28) !important;
+}
+/* AI Trading Journal - mobile readable table */
+.ait-tablewrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch;
+}
+
+.ait-history-table {
+  width: 100%;
+  min-width: 950px !important;
+  table-layout: auto !important;
+  border-collapse: collapse;
+}
+
+.ait-history-table th,
+.ait-history-table td {
+  white-space: nowrap !important;
+  min-width: 85px;
+  padding: 14px 12px !important;
+  font-size: 13px !important;
+  line-height: 1.5 !important;
+  word-break: normal !important;
+  overflow-wrap: normal !important;
+}
+
+.ait-history-table th {
+  font-size: 12px !important;
+  font-weight: 700;
+}
+
+@media (max-width: 600px) {
+  .ait-history-table {
+    min-width: 950px !important;
+  }
+
+  .ait-history-table th,
+  .ait-history-table td {
+    padding: 13px 10px !important;
+    font-size: 12px !important;
+  }
+}
+/* Manual Close - Red button */
+.ait-paper-position .ait-manual-close {
+  background: linear-gradient(135deg, #ff4b55, #c9182b) !important;
+  color: #fff !important;
+  border: 1px solid #ff6872 !important;
+  font-weight: 800 !important;
+  min-height: 38px;
+  padding: 9px 18px !important;
+  border-radius: 9px !important;
+  box-shadow: 0 3px 12px rgba(255, 55, 65, .25);
+}
+
+.ait-paper-position .ait-manual-close:hover {
+  background: linear-gradient(135deg, #e52e3c, #a90f20) !important;
+  transform: translateY(-1px);
+}
+
+/* Open AI Trade - full screen overlay */
+.ait-panel.ait-open-trade-popup {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 99999 !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-height: 100vh;
+  margin: 0 !important;
+  padding: 28px 18px !important;
+  box-sizing: border-box;
+  overflow-y: auto;
+  background: rgba(8, 12, 22, .97) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.ait-open-trade-popup > h2 {
+  width: 100%;
+  max-width: 850px;
+  margin: 0 auto 18px !important;
+  font-size: 21px;
+}
+
+.ait-open-trade-popup .ait-paper-position {
+  width: 100%;
+  max-width: 850px;
+  margin: 0 auto !important;
+  box-sizing: border-box;
+}
+
+/* Journal table readability */
+.ait-history-panel {
+  min-width: 0;
+}
+
+.ait-tablewrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.ait-history-table {
+  width: 100%;
+  min-width: 850px;
+  border-collapse: collapse;
+  table-layout: auto;
+}
+
+.ait-history-table th,
+.ait-history-table td {
+  padding: 12px 10px;
+  text-align: left;
+  vertical-align: middle;
+  white-space: nowrap;
+  line-height: 1.5;
+  font-size: 12px;
+}
+
+.ait-history-table th {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .3px;
+}
+
+.ait-history-table td {
+  border-top: 1px solid rgba(150, 160, 180, .14);
+}
+
+@media (max-width: 600px) {
+  .ait-open-trade-popup {
+    padding: 18px 10px !important;
+  }
+
+  .ait-open-trade-popup > h2 {
+    font-size: 18px;
+  }
+
+  .ait-open-trade-popup .ait-paper-position {
+    padding: 12px !important;
+  }
+
+  .ait-history-table th,
+  .ait-history-table td {
+    padding: 10px 8px;
+    font-size: 11px;
+  }
+}
+/* IGtrade Manual Close Button */
+.ait-paper-position .ait-paper-position-result button.ait-manual-close {
+  background: linear-gradient(135deg, #ff4d4f, #d9363e) !important;
+  color: #ffffff !important;
+  border: 1px solid #ff686b !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  padding: 9px 16px !important;
+  border-radius: 8px !important;
+  box-shadow: 0 3px 12px rgba(255, 55, 65, 0.25) !important;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.ait-paper-position .ait-paper-position-result button.ait-manual-close:hover {
+  background: linear-gradient(135deg, #e9363e, #b91c28) !important;
+  box-shadow: 0 5px 15px rgba(255, 55, 65, 0.4) !important;
+  transform: translateY(-1px);
+}
+
+.ait-paper-position .ait-paper-position-result button.ait-manual-close:active {
+  transform: scale(0.97);
+}
+/* AI Trade popup - centered on mobile */
+.ait-open-trade-popup {
+  position: fixed !important;
+  top: 42% !important;
+  left: 50% !important;
+  right: auto !important;
+  bottom: auto !important;
+  transform: translate(-50%, -50%) !important;
+
+  width: calc(100vw - 28px) !important;
+  max-width: 420px !important;
+  max-height: 78vh !important;
+  overflow-y: auto !important;
+
+  margin: 0 !important;
+  z-index: 99999 !important;
+  box-sizing: border-box !important;
+}
+
+/* Trade details must remain visible */
+.ait-open-trade-popup .ait-position,
+.ait-open-trade-popup .ait-paper-position {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+
+.ait-open-trade-popup .ait-paper-position-details {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+}
+
+.ait-open-trade-popup .ait-paper-position-result {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+}
+
+.ait-open-trade-popup .ait-manual-close {
+  flex-shrink: 0 !important;
+}
+
+/* Small phones */
+@media (max-width: 480px) {
+  .ait-open-trade-popup {
+    top: 40% !important;
+    width: calc(100vw - 24px) !important;
+    max-height: 76vh !important;
+    padding: 14px !important;
+  }
+}
+/* IGtrade centered Open AI Trade modal */
+
+.ait-trade-modal-backdrop {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 999999 !important;
+  background: rgba(0, 0, 0, 0.78) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 12px !important;
+  box-sizing: border-box !important;
+}
+
+.ait-trade-modal-backdrop .ait-open-trade-popup {
+  position: relative !important;
+  width: 100% !important;
+  max-width: 520px !important;
+  max-height: 92dvh !important;
+  overflow-y: auto !important;
+  margin: 0 !important;
+  left: auto !important;
+  right: auto !important;
+  top: auto !important;
+  bottom: auto !important;
+  transform: none !important;
+  box-sizing: border-box !important;
+}
+
+.ait-open-trade-popup .ait-paper-position {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+
+.ait-open-trade-popup .ait-paper-position-details {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+}
+
+.ait-open-trade-popup .ait-paper-position-result {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+}
+
+.ait-open-trade-popup .ait-manual-close {
+  background: #e53945 !important;
+  color: #fff !important;
+  border: 1px solid #ff6570 !important;
+  padding: 12px 18px !important;
+  font-weight: 700 !important;
+  border-radius: 9px !important;
+}
+
+@media (max-width: 480px) {
+  .ait-trade-modal-backdrop {
+    padding: 10px !important;
+  }
+
+  .ait-trade-modal-backdrop .ait-open-trade-popup {
+    max-height: 94dvh !important;
+  }
+}
+
+.ait-trade-live-chart {
+  width: 100%;
+  min-width: 0;
+  margin-bottom: 16px;
+  box-sizing: border-box;
+}
+
+.ait-trade-live-chart .ait-tf {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 12px 0;
+}
+
+.ait-trade-live-chart .ait-chart {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+
+@media (max-width: 600px) {
+  .ait-trade-live-chart {
+    padding: 12px;
+  }
+
+  .ait-trade-live-chart .ait-chart {
+    min-height: 220px;
+  }
+}
+
+/* Open AI Trade - phone responsive live chart */
+
+.ait-trade-chart {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  margin: 12px 0;
+  padding: 11px;
+  overflow: hidden;
+  box-sizing: border-box;
+  border: 1px solid rgba(214, 173, 85, .22);
+  border-radius: 12px;
+  background: #0b1422;
+  isolation: isolate;
+}
+
+.ait-trade-chart-head,
+.ait-trade-chart-price {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+
+.ait-trade-chart-head b {
+  display: block;
+  color: #f0c66b;
+  font-size: 11px;
+  letter-spacing: .5px;
+}
+
+.ait-trade-chart-head small,
+.ait-trade-chart-price small {
+  display: block;
+  margin-top: 4px;
+  color: #8293aa;
+  font-size: 9px;
+}
+
+.ait-chart-live-dot {
+  flex-shrink: 0;
+  color: #35d69a;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.ait-trade-chart-price {
+  margin: 10px 0 5px;
+}
+
+.ait-trade-chart-price strong {
+  color: #fff;
+  font-size: clamp(15px, 4vw, 19px);
+  font-variant-numeric: tabular-nums;
+}
+
+.ait-trade-chart .ait-chart,
+.ait-trade-chart .ait-candle-chart,
+.ait-trade-chart svg {
+  max-width: 100%;
+}
+
+.ait-trade-chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.ait-trade-chart-watermark {
+  position: absolute;
+  z-index: 0;
+  top: 53%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: rgba(214, 173, 85, .075);
+  font-size: clamp(24px, 8vw, 42px);
+  font-weight: 900;
+  letter-spacing: 4px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.ait-trade-chart-wait {
+  min-height: 145px;
+  display: grid;
+  place-items: center;
+  color: #8293aa;
+  font-size: 11px;
+}
+
+.ait-open-trade-popup {
+  width: min(100%, 480px);
+  max-width: 100%;
+  max-height: 92dvh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+.ait-open-trade-popup *,
+.ait-paper-position {
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+@media (max-width: 600px) {
+  .ait-open-trade-popup {
+    width: calc(100vw - 20px);
+    max-height: 92dvh;
+    padding: 12px;
+    border-radius: 14px;
+  }
+
+  .ait-trade-chart {
+    padding: 9px;
+    margin: 9px 0;
+  }
+
+  .ait-trade-chart-watermark {
+    font-size: 27px;
+  }
+}
+
+/* IGTRADE - Compact Mobile Open Trade Popup */
+
+.ait-trade-modal-backdrop {
+  padding: 8px !important;
+  box-sizing: border-box;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.ait-open-trade-popup {
+  width: min(430px, calc(100vw - 16px)) !important;
+  max-width: calc(100vw - 16px) !important;
+  max-height: 88dvh !important;
+  padding: 12px !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  box-sizing: border-box !important;
+  border-radius: 14px !important;
+}
+
+.ait-open-trade-popup .ait-paper-position-details {
+  gap: 7px !important;
+  margin-top: 8px !important;
+}
+
+.ait-open-trade-popup .ait-paper-position-details > div {
+  padding: 6px !important;
+  min-width: 0 !important;
+}
+
+.ait-open-trade-popup .ait-paper-position-details small {
+  font-size: 9px !important;
+}
+
+.ait-open-trade-popup .ait-paper-position-details strong {
+  font-size: 11px !important;
+}
+
+.ait-open-trade-popup .ait-trade-chart {
+  margin: 7px 0 !important;
+  padding: 8px !important;
+}
+
+.ait-open-trade-popup .ait-trade-chart-price {
+  margin: 5px 0 !important;
+}
+
+.ait-open-trade-popup .ait-trade-chart svg {
+  max-height: 125px !important;
+}
+
+.ait-open-trade-popup .ait-trade-chart-wait {
+  min-height: 100px !important;
+}
+
+.ait-open-trade-popup .ait-paper-position-result {
+  position: sticky !important;
+  bottom: -12px !important;
+  z-index: 10 !important;
+  padding: 9px 0 8px !important;
+  background: #0b1422 !important;
+  border-top: 1px solid rgba(214,173,85,.2) !important;
+}
+
+.ait-open-trade-popup .ait-manual-close {
+  min-height: 38px !important;
+  font-size: 12px !important;
+}
+
+@media (max-width: 600px) {
+  .ait-open-trade-popup {
+    width: calc(100vw - 16px) !important;
+    max-height: 88dvh !important;
+    padding: 10px !important;
+  }
+
+  .ait-open-trade-popup .ait-trade-chart svg {
+    max-height: 110px !important;
+  }
+}
+
+/* Professional AI Scanner - Mobile Fixed Layout */
+
+.ait-scanner-panel {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.ait-scanner-panel .ait-panelhead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: nowrap;
+}
+
+.ait-scanner-panel .ait-panelhead h2 {
+  white-space: nowrap;
+  font-size: 17px;
+}
+
+.ait-scanner-tablewrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+.ait-scanner-tablewrap table {
+  width: 100%;
+  min-width: 760px !important;
+  table-layout: auto !important;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.ait-scanner-tablewrap th,
+.ait-scanner-tablewrap td {
+  white-space: nowrap !important;
+  word-break: keep-all !important;
+  overflow-wrap: normal !important;
+  padding: 11px 10px;
+  line-height: 1.4;
+}
+
+.ait-scanner-tablewrap td b,
+.ait-scanner-tablewrap td small {
+  white-space: nowrap !important;
+  word-break: keep-all !important;
+}
+
+.ait-scanner-tablewrap .ait-smallbtn {
+  white-space: nowrap;
+  min-width: 65px;
+}
+
+@media (max-width: 600px) {
+  .ait-scanner-panel {
+    padding: 10px !important;
+    border-radius: 12px;
+  }
+
+  .ait-scanner-panel .ait-panelhead {
+    margin-bottom: 12px;
+  }
+
+  .ait-scanner-panel .ait-panelhead h2 {
+    font-size: 15px;
+  }
+
+  .ait-scanner-panel .ait-panelhead select {
+    width: auto;
+    max-width: 115px;
+    min-width: 85px;
+    font-size: 11px;
+  }
+
+  .ait-scanner-tablewrap {
+    border-radius: 9px;
+  }
+
+  .ait-scanner-tablewrap table {
+    min-width: 760px !important;
+  }
+
+  .ait-scanner-tablewrap th,
+  .ait-scanner-tablewrap td {
+    padding: 9px 8px;
+    font-size: 10px !important;
+  }
+}
+

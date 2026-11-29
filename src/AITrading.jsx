@@ -621,7 +621,7 @@ function CandleChart({ data, e20, e50, bb, volume }) {
   const [drawings, setDrawings] = useState([]);
 
   if (!data || !data.length) {
-    return <div className="ait-empty">Candle data unavailable</div>;
+    return <div className="ait-empty">data volatile</div>;
   }
 
   const W = 900;
@@ -3174,6 +3174,7 @@ const aiMarkets = allowedAiSymbols
   () => Math.max(0, Number(fundingBalance) || 0)
 );
   const [positions, setPositions] = useState(() => load("ig-ai-positions", []));
+  const [activeTradePopupId, setActiveTradePopupId] = useState(null);
   const [journal, setJournal] = useState(() => load("ig-ai-journal", []));
   const [journalFilter, setJournalFilter] = useState("ALL");
 const [journalSearch, setJournalSearch] = useState("");
@@ -4008,10 +4009,14 @@ const nextUsage = {
 dailyTradeUsageRef.current = nextUsage;
 setDailyTradeUsage(nextUsage);
   const nextPositions = [p, ...positionsRef.current];
-
   positionsRef.current = nextPositions;
-  setPositions(nextPositions);
-  setCash(v => v - amt);
+setPositions(nextPositions);
+setActiveTradePopupId(p.id);
+if (!botOrder) {
+  setActiveTradePopupId(p.id);
+}
+
+setCash(v => v - amt);
 
   setJournal(v => [{
     id: Date.now(),
@@ -4070,7 +4075,9 @@ const close = useCallback(async (
 
   positionsRef.current = nextPositions;
   setPositions(nextPositions);
-
+setActiveTradePopupId(current =>
+  current === id ? null : current
+);
   setCash(v =>
     Number(v || 0) +
     Number(p.amount || 0) +
@@ -4970,7 +4977,7 @@ const resetPaperAccount = () => {
       )}
 
       {tab === "AI Scanner" && (
-        <section className="ait-panel">
+        <section className="ait-panel ait-scanner-panel">
           <div className="ait-panelhead">
             <div>
               <h2>Available scanner</h2>
@@ -4984,7 +4991,7 @@ const resetPaperAccount = () => {
             </select>
           </div>
 
-          <div className="ait-tablewrap">
+         <div className="ait-tablewrap ait-scanner-tablewrap">
             <table>
               <thead>
                 <tr>
@@ -5106,8 +5113,53 @@ const resetPaperAccount = () => {
         </div>
       )}
 
-      {tab === "Paper Trading" && (
-        <div className="ait-columns">
+     {tab === "Paper Trading" && (
+  <>
+
+<section className="ait-panel ait-trade-live-chart">
+
+  <div className="ait-panelhead">
+    <div>
+      <h2>
+        {asset?.name || sym} <span>{sym}</span>
+      </h2>
+
+      <b className={change >= 0 ? "ait-up" : "ait-down"}>
+        {price ? fmt(price, 6) : "Price unavailable"}
+        {price && ` ${change >= 0 ? "+" : ""}${fmt(change)}%`}
+      </b>
+    </div>
+
+    <b className={raw?.length >= 3 ? "ait-up" : "ait-down"}>
+      {raw?.length >= 3
+        ? "LIVE CANDLES"
+        : "WAITING FOR VOLATILE LIVE CANDLES"}
+    </b>
+  </div>
+
+  <div className="ait-tf">
+    {TF.map(t => (
+      <button
+        key={t}
+        className={timeframe === t ? "active" : ""}
+        onClick={() => onTimeframeChange(t)}
+      >
+        {t}
+      </button>
+    ))}
+  </div>
+
+  <CandleChart
+    data={raw?.length >= 3 ? data : []}
+    e20={raw?.length >= 3 ? e20 : null}
+    e50={raw?.length >= 3 ? e50 : null}
+    bb={raw?.length >= 3 ? bb : null}
+    volume={true}
+  />
+
+</section>
+
+    <div className="ait-columns">
           <section className="ait-panel">
             <div className="ait-panelhead">
   <h2>AI Trading</h2>
@@ -5180,11 +5232,15 @@ const resetPaperAccount = () => {
               IG & Blackrock broker connection, deposits orders are involved
             </p>
           </section>
+</div>
+         {activeTradePopupId && (
+  <div className="ait-trade-modal-backdrop">
+    <section className="ait-panel ait-open-trade-popup">
+  <h2>Open AI trade</h2>
 
-          <section className="ait-panel">
-            <h2>Open AI trade</h2>
-
-            {positions.length ? positions.map(p => {
+          {positions.length ? positions
+  .filter(p => !activeTradePopupId || p.id === activeTradePopupId)
+  .map(p => {
              const livePositionPrice = getPaperLivePrice(
   livePrices,
   p.symbol
@@ -5209,6 +5265,43 @@ const marketLogo =
   p.symbol.includes("TRX") ? "T" :
   p.symbol.includes("XAU") ? "Au" :
   p.symbol.slice(0, 2);
+
+const tradeRaw = getMarketCandles(liveCandles, p.symbol);
+
+const tradeChartData = tradeRaw
+  .map((c, i) => {
+    if (Array.isArray(c)) {
+      return {
+        time: c[0] ?? i,
+        open: Number(c[1]),
+        high: Number(c[2]),
+        low: Number(c[3]),
+        close: Number(c[4]),
+        volume: Number(c[5] || 0)
+      };
+    }
+
+    return {
+      time: c.time ?? i,
+      open: Number(c.open ?? c.o),
+      high: Number(c.high ?? c.h),
+      low: Number(c.low ?? c.l),
+      close: Number(c.close ?? c.c),
+      volume: Number(c.volume ?? c.v ?? 0)
+    };
+  })
+  .filter(c =>
+    [c.open, c.high, c.low, c.close].every(Number.isFinite) &&
+    c.low > 0 &&
+    c.high >= c.low
+  )
+  .slice(-45);
+
+const tradeCloses = tradeChartData.map(c => c.close);
+const tradeE20 = EMA(tradeCloses, 20);
+const tradeE50 = EMA(tradeCloses, 50);
+const tradeBB = BB(tradeCloses);
+
               return (
   <div className="ait-position ait-paper-position" key={p.id}>
 
@@ -5296,6 +5389,39 @@ const marketLogo =
 })()}
     </div>
 
+<div className="ait-trade-chart">
+  <div className="ait-trade-chart-head">
+    <div>
+      <b>{p.symbol} LIVE CHART</b>
+      <small>Live market movement</small>
+    </div>
+    <span className="ait-chart-live-dot">LIVE</span>
+  </div>
+
+  <div className="ait-trade-chart-price">
+    <strong>{fmt(px, 6)}</strong>
+    <small>{timeframe} · {tradeChartData.length} candles</small>
+  </div>
+
+  {tradeChartData.length >= 3 ? (
+    <CandleChart
+      data={tradeChartData}
+      e20={tradeE20}
+      e50={tradeE50}
+      bb={tradeBB}
+      volume={true}
+    />
+  ) : (
+    <div className="ait-trade-chart-wait">
+      Waiting for AI live candle data
+    </div>
+  )}
+
+  <div className="ait-trade-chart-watermark">
+    IGTRADE
+  </div>
+</div>
+
     <div className="ait-paper-position-result">
 
       <div>
@@ -5309,10 +5435,6 @@ const marketLogo =
   {demoPercent >= 0 ? "+" : ""}
   {fmt(demoPercent, 2)}%
 </small>
-
-  <small className="ait-up">
-    +{fmt(demoPercent, 2)}%
-  </small>
 </div>
 
       <span className={pl >= 0 ? "ait-up" : "ait-down"}>
@@ -5321,7 +5443,7 @@ const marketLogo =
       </span>
 
       <button
-        className="ait-smallbtn"
+       className="ait-smallbtn ait-manual-close"
        onClick={() =>
   close(
     p.id,
@@ -5342,10 +5464,12 @@ const marketLogo =
               <div className="ait-empty">
                 No open AI trade positions yet
               </div>
-            )}
-          </section>
-        </div>
-      )}
+                         )}
+    </section>
+  </div>
+)}
+  </>
+)}
 
       {tab === "Portfolio" && (
         <>
