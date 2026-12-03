@@ -2066,7 +2066,7 @@ const paginatedCryptoRanking = filteredCryptoRanking.slice(
   safeCryptoPage * cryptoPageSize
 );
 const [cryptoSparkline, setCryptoSparkline] = useState({});
-  const [selected, setSelected] = useState('BTC')
+  const [selected, setSelected] = useState('XAU')
   const [selectedAsset, setSelectedAsset] = useState('BTC');
   const [visitorCountry, setVisitorCountry] = useState('');
 const [localCurrency, setLocalCurrency] = useState('USD');
@@ -3894,8 +3894,8 @@ if (!stopped) {
 
 // Real-time Binance Kline data for individual crypto charts
 useEffect(() => {
+  if (import.meta.env.DEV) return;
   if (!cryptoMarkets.length) return;
-
   const symbols = cryptoMarkets.map(m => m.pair.toLowerCase());
 
   const ws = new WebSocket(
@@ -4492,7 +4492,10 @@ const estimatedBuyCrypto =
   buyCryptoMarketPrice > 0 && Number(buyCryptoAmount) > 0
     ? Number(buyCryptoAmount) / buyCryptoMarketPrice
     : null;
+
 useEffect(() => {
+  if (import.meta.env.DEV) return;
+
   let retryTimer;
   let closed = false;
 
@@ -6144,10 +6147,14 @@ if (!authSession && !isAdminRoute) {
   <div className="topbar-right">
   <div style={{ position: 'relative' }}>
 
-  <button
-    onClick={() => setNotificationOpen(!notificationOpen)}
+    <button
+    type="button"
+    onClick={() => setNotificationOpen(prev => !prev)}
     style={{
       position: 'relative',
+      zIndex: 100002,
+      touchAction: 'manipulation',
+      WebkitTapHighlightColor: 'transparent',
       background: '#20242d',
       color: '#fff',
       border: '1px solid #414754',
@@ -6180,23 +6187,29 @@ if (!authSession && !isAdminRoute) {
     )}
   </button>
 
-  {notificationOpen && (
-    <div style={{
-      position: 'absolute',
-      right: 0,
-      top: '48px',
-      width: '320px',
-      maxWidth: '85vw',
-      maxHeight: '420px',
+  
+{notificationOpen && (
+  <div
+    className="notification-popup"
+    style={{
+      position: 'fixed',
+      top: '90px',
+      right: '8px',
+      width: 'min(360px, calc(100vw - 16px))',
+      maxHeight: '65vh',
       overflowY: 'auto',
+      WebkitOverflowScrolling: 'touch',
+      overscrollBehavior: 'contain',
       background: '#171b24',
       color: '#fff',
       border: '1px solid #343b49',
-      borderRadius: '12px',
+      borderRadius: '14px',
       padding: '14px',
-      zIndex: 9999,
-      boxShadow: '0 10px 35px rgba(0,0,0,.4)'
-    }}>
+      zIndex: 100001,
+      boxSizing: 'border-box',
+      boxShadow: '0 10px 35px rgba(0,0,0,.55)'
+    }}
+  >
 
       <div style={{
         display: 'flex',
@@ -6227,8 +6240,10 @@ if (!authSession && !isAdminRoute) {
         notifications.map(n => (
           <div
             key={n.id}
-           onClick={() => {
+          onClick={() => {
   setSelectedNotification(n);
+  setNotificationOpen(false);
+
   if (!n.is_read) {
     markNotificationRead(n.id);
   }
@@ -6589,11 +6604,6 @@ if (!authSession && !isAdminRoute) {
   <div className="wallet-available">
     ● Available funds · ≈ {availableAmount.toFixed(8)} {selectedAsset}
   </div>
-
-  <div className="wallet-conversion">
-    ≈ {availableAmount.toFixed(8)} {selectedAsset}
-  </div>
-
   <div className="wallet-pnl">
     <span>Today's PNL</span>
 
@@ -6748,20 +6758,39 @@ const goldPoints = candles
 </td>
 
 <td>
-  <div className="gold-sparkline">
-    {goldPoints ? (
-      <svg className="ranking-sparkline" viewBox="0 0 100 32" preserveAspectRatio="none">
-        <polyline
-          points={goldPoints}
-          fill="none"
-          stroke={goldSevenDay == null || goldSevenDay >= 0 ? '#16c784' : '#ea3943'}
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </svg>
-    ) : '—'}
-  </div>
+  <div
+  className="gold-sparkline"
+  style={{
+    width: '45px',
+    maxWidth: '100%',
+    height: '14px',
+    overflow: 'hidden',
+    margin: '0 auto'
+  }}
+>
+  {goldPoints ? (
+    <svg
+      viewBox="0 0 100 32"
+      preserveAspectRatio="none"
+      style={{
+        display: 'block',
+        width: '45px',
+        height: '14px',
+        maxWidth: '100%',
+        overflow: 'hidden'
+      }}
+    >
+      <polyline
+        points={goldPoints}
+        fill="none"
+        stroke={goldSevenDay == null || goldSevenDay >= 0 ? '#16c784' : '#ea3943'}
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  ) : '—'}
+</div>
 </td>
 
 <td>
@@ -7265,6 +7294,12 @@ onTimeframeChange={setChartTimeframe}
     <Trading
       asset={asset}
       fundingBalance={fundingTotalUSDT}
+      supabaseClient={supabase}
+      userId={authSession?.user?.id}
+      userEmail={authSession?.user?.email || ''}
+      userCountry={visitorCountry}
+      language={language}
+      onFundingBalanceChange={setBalance}
       onPaperPnl={syncAiPaperPnlToFunding}
       markets={markets}
       livePrices={livePrices}

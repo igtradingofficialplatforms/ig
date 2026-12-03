@@ -1,5 +1,4 @@
 
-
 :root {
   --ait-bg: #080d17;
   --ait-panel: #101827;
@@ -21,7 +20,14 @@
   width: 100%;
   min-width: 0;
   color: var(--ait-text);
-  font-family: Inter, Manrope, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family:
+    Inter,
+    Manrope,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
   font-size: 13px;
   line-height: 1.55;
   padding: 5px 0 25px;
@@ -100,11 +106,12 @@
 }
 
 @keyframes aitStatusGlow {
-  0%, 100% {
+  0%,
+  100% {
     box-shadow: 0 0 0 rgba(32, 217, 154, 0);
   }
   50% {
-    box-shadow: 0 0 13px rgba(32, 217, 154, 0.10);
+    box-shadow: 0 0 13px rgba(32, 217, 154, 0.1);
   }
 }
 
@@ -137,7 +144,7 @@
 
 .ait-tabs button:hover {
   color: #ffffff;
-  background: rgba(255,255,255,0.045);
+  background: rgba(255, 255, 255, 0.045);
 }
 
 .ait-tabs button.active {
@@ -156,7 +163,7 @@
   border: 1px solid var(--ait-border);
   border-radius: var(--ait-radius);
   background: linear-gradient(145deg, #121d2d, #0e1725);
-  box-shadow: 0 8px 28px rgba(0,0,0,0.15);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.15);
 }
 
 .ait-panel h2 {
@@ -240,7 +247,9 @@
   justify-content: center;
   gap: 6px;
   overflow: hidden;
-  transition: border-color 0.2s, transform 0.2s;
+  transition:
+    border-color 0.2s,
+    transform 0.2s;
 }
 
 .ait-metric:hover {
@@ -313,7 +322,7 @@
 
 .ait-signal.wait {
   color: var(--ait-gold);
-  background: rgba(230, 189, 104, 0.10);
+  background: rgba(230, 189, 104, 0.1);
   border-color: rgba(230, 189, 104, 0.25);
 }
 
@@ -435,7 +444,7 @@
   flex-direction: column;
   gap: 5px;
   padding: 12px;
-  border: 1px solid rgba(148, 163, 184, 0.10);
+  border: 1px solid rgba(148, 163, 184, 0.1);
   border-radius: 9px;
   background: rgba(8, 15, 27, 0.48);
 }
@@ -492,7 +501,11 @@
   margin: 14px 0;
   border: 1px solid rgba(96, 165, 250, 0.18);
   border-radius: 10px;
-  background: linear-gradient(135deg, rgba(35, 70, 105, 0.18), rgba(15, 29, 46, 0.5));
+  background: linear-gradient(
+    135deg,
+    rgba(35, 70, 105, 0.18),
+    rgba(15, 29, 46, 0.5)
+  );
 }
 
 .ait-callout > b {
@@ -525,7 +538,7 @@
   padding: 6px 10px;
   border: 1px solid rgba(230, 189, 104, 0.25);
   border-radius: 6px;
-  background: rgba(230, 189, 104, 0.10);
+  background: rgba(230, 189, 104, 0.1);
   color: var(--ait-gold);
   font-size: 9px;
   font-weight: 900;
@@ -618,7 +631,9 @@
   background: #0b1421;
   color: #edf4ff;
   font-size: 12px;
-  transition: border-color 0.2s, box-shadow 0.2s;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
 }
 
 .ait-root input:focus,
@@ -649,7 +664,7 @@
   padding: 12px;
   border: 1px solid var(--ait-border);
   border-radius: 8px;
-  background: rgba(255,255,255,0.025);
+  background: rgba(255, 255, 255, 0.025);
 }
 
 /* Buttons */
@@ -1188,11 +1203,6 @@
   vertical-align: middle;
   box-shadow: 0 0 12px rgba(230, 189, 104, 0.25);
 }
-
-/* =====================================
-   COMPLETE MOBILE RESPONSIVE LAYOUT
-   ===================================== */
-
 .ait-root {
   width: 100%;
   max-width: 100%;
@@ -1210,7 +1220,6 @@
 /* Mobile Navigation - All 10 Tabs Visible */
 
 @media (max-width: 700px) {
-
   .ait-tabs {
     display: grid !important;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1611,7 +1620,6 @@
 /* Extra Small Phones */
 
 @media (max-width: 360px) {
-
   .ait-tabs {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1859,9 +1867,9 @@
 
 .ait-risk-analytics .ait-panel {
   padding: 18px;
-  border: 1px solid rgba(255,255,255,.09);
+  border: 1px solid rgba(255, 255, 255, 0.09);
   border-radius: 14px;
-  background: rgba(255,255,255,.025);
+  background: rgba(255, 255, 255, 0.025);
 }
 
 .ait-risk-analytics .ait-panelhead h2,
@@ -1894,7 +1902,7 @@
   justify-content: space-between;
   gap: 12px;
   padding: 12px 0;
-  border-bottom: 1px solid rgba(255,255,255,.07);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
 }
 
 .ait-risk-analytics .ait-metrics {
@@ -1905,9 +1913,9 @@
 
 .ait-risk-analytics .ait-metric {
   padding: 16px;
-  border: 1px solid rgba(255,255,255,.08);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 12px;
-  background: rgba(255,255,255,.035);
+  background: rgba(255, 255, 255, 0.035);
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -2013,7 +2021,7 @@
 
 .ait-risk-analytics .ait-row {
   color: #b8c8df;
-  border-bottom: 1px solid rgba(255,255,255,0.06);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
   padding: 12px 0;
 }
 
@@ -2162,8 +2170,8 @@
 
 .ait-market-live {
   color: #35d6a0;
-  background: rgba(53, 214, 160, .12);
-  border: 1px solid rgba(53, 214, 160, .3);
+  background: rgba(53, 214, 160, 0.12);
+  border: 1px solid rgba(53, 214, 160, 0.3);
   padding: 6px 10px;
   border-radius: 7px;
   font-size: 10px;
@@ -2177,8 +2185,8 @@
   gap: 12px;
   padding: 13px;
   border-radius: 12px;
-  background: rgba(255,255,255,.035);
-  border: 1px solid rgba(130,160,200,.14);
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(130, 160, 200, 0.14);
 }
 
 .ait-market-identity {
@@ -2311,11 +2319,7 @@
   width: 100%;
   min-height: 3px;
   border-radius: 4px 4px 0 0;
-  background: linear-gradient(
-    180deg,
-    #38c9b4,
-    #2877c7
-  );
+  background: linear-gradient(180deg, #38c9b4, #2877c7);
   transition: height 0.3s ease;
 }
 
@@ -2448,11 +2452,7 @@
   width: 100%;
   min-height: 3px;
   border-radius: 4px 4px 0 0;
-  background: linear-gradient(
-    180deg,
-    #38c9b4,
-    #2877c7
-  );
+  background: linear-gradient(180deg, #38c9b4, #2877c7);
   transition: height 0.3s ease;
 }
 
@@ -3173,7 +3173,7 @@
 
 .ait-correlation-table thead th {
   color: #aabbd0;
-  background: rgba(100, 130, 170, 0.10);
+  background: rgba(100, 130, 170, 0.1);
   font-weight: 700;
 }
 
@@ -3207,7 +3207,7 @@
 }
 
 .ait-corr-high {
-  background: rgba(34, 197, 94, 0.30);
+  background: rgba(34, 197, 94, 0.3);
   color: #86efac !important;
 }
 
@@ -3227,7 +3227,7 @@
 }
 
 .ait-corr-negative {
-  background: rgba(239, 68, 68, 0.30);
+  background: rgba(239, 68, 68, 0.3);
   color: #fca5a5 !important;
 }
 
@@ -3760,10 +3760,12 @@
 }
 /* Paper Trading Position Cards */
 
-
 .ait-paper-position {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 110px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
   align-items: center;
   gap: 20px;
   padding: 18px;
@@ -3778,7 +3780,17 @@
   flex: 1;
   min-width: 0;
 }
+.ait-paper-position > .ait-volatile-alert {
+  flex: 0 0 100%;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
 
+.ait-paper-position-main {
+  flex: 1 1 0;
+  min-width: 0;
+}
 .ait-paper-position-title {
   display: flex;
   align-items: center;
@@ -3876,10 +3888,6 @@
   }
 }
 
-/* ==================================
-   INSTITUTIONAL AI NAVIGATION
-================================== */
-
 .ait-navigation {
   display: flex;
   flex-wrap: wrap;
@@ -3924,7 +3932,7 @@
   font-weight: 600;
   text-align: left;
   cursor: pointer;
-  transition: .2s ease;
+  transition: 0.2s ease;
 }
 
 .ait-nav-item:hover {
@@ -3946,7 +3954,7 @@
 
 /* Tablet */
 
-@media(max-width: 900px) {
+@media (max-width: 900px) {
   .ait-navigation {
     gap: 12px;
   }
@@ -3958,7 +3966,7 @@
 
 /* Mobile */
 
-@media(max-width: 600px) {
+@media (max-width: 600px) {
   .ait-navigation {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -3987,7 +3995,6 @@
     margin-left: 5px;
   }
 }
-
 
 /* Advanced Pro Terminal additions */
 .ait-pro-terminal { display:flex; flex-direction:column; gap:16px; min-width:0; }
@@ -4113,13 +4120,185 @@
   background: #111b29;
   border-radius: 11px;
 }
-
-.ait-open-trade-popup .ait-paper-position-details {
+/* Advanced Pro Terminal additions */
+.ait-pro-terminal {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+.ait-pro-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 18px 20px;
+  border: 1px solid rgba(96, 165, 250, 0.2);
+  border-radius: 14px;
+  background: linear-gradient(
+    115deg,
+    rgba(96, 165, 250, 0.12),
+    rgba(32, 217, 154, 0.06),
+    rgba(230, 189, 104, 0.06)
+  );
+}
+.ait-pro-heading h2 {
+  margin: 4px 0;
+  color: #fff;
+  font-size: clamp(20px, 2.4vw, 28px);
+}
+.ait-pro-heading p,
+.ait-pro-heading .ait-kicker {
+  color: var(--ait-muted);
+  margin: 0;
+}
+.ait-kicker {
+  color: #60a5fa !important;
+  font-size: 9px;
+  letter-spacing: 2px;
+  font-weight: 900;
+}
+.ait-demo-chip,
+.ait-feed-pill {
+  border: 1px solid rgba(230, 189, 104, 0.3);
+  border-radius: 30px;
+  padding: 6px 10px;
+  color: #f5c451;
+  background: rgba(230, 189, 104, 0.08);
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.7px;
+}
+.ait-coin-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+}
+.ait-coin-card {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  align-items: center;
+  gap: 5px 9px;
+  text-align: left;
+  padding: 10px;
+  min-width: 0;
+  border: 1px solid var(--ait-border);
+  border-radius: 10px;
+  color: var(--ait-text);
+  background: #0b1422;
+}
+.ait-coin-card.selected {
+  border-color: #60a5fa;
+  background: rgba(96, 165, 250, 0.09);
+}
+.ait-coin-card > strong,
+.ait-coin-card > em {
+  grid-column: 2;
+  font-size: 11px;
+  font-style: normal;
+}
+.ait-coin-card > span:nth-child(2) {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.ait-coin-card small {
+  color: var(--ait-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 9px;
+}
+.ait-coin-mark {
+  display: inline-flex;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: #07111d;
+  background: var(--coin-color, #60a5fa);
+  font-size: 14px;
+  font-weight: 950;
+  box-shadow: 0 0 16px
+    color-mix(in srgb, var(--coin-color, #60a5fa) 24%, transparent);
+}
+.ait-layout-switch,
+.ait-depth-toolbar {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.ait-layout-switch button,
+.ait-depth-toolbar button {
+  padding: 6px 9px;
+  border: 1px solid var(--ait-border);
+  border-radius: 7px;
+  background: #0a1320;
+  color: var(--ait-muted);
+  font-size: 10px;
+}
+.ait-layout-switch button.active,
+.ait-depth-toolbar button.active {
+  color: #fff;
+  border-color: #60a5fa;
+  background: rgba(96, 165, 250, 0.15);
+}
+.ait-multi-chart {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.ait-multi-chart.layout-1 {
+  grid-template-columns: minmax(0, 1fr);
+}
+.ait-multi-chart.layout-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.ait-mini-chart {
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--ait-border);
+  border-radius: 10px;
+  background: #0a1320;
+}
+.ait-mini-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.ait-mini-head > span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ait-mini-head .ait-coin-mark {
+  width: 24px;
+  height: 24px;
+  flex-basis: 24px;
+  font-size: 11px;
+}
+.ait-mini-head small {
+  font-size: 8px;
+}
+.ait-mini-chart svg {
+  display: block;
+  width: 100%;
+  height: 90px;
+  margin: 7px 0;
+}
+.ait-mini-chart > strong {
+  color: #fff;
+  font-size: 12px;
+}
+.ait-pro-columns {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
 }
-
 .ait-open-trade-popup .ait-paper-position-details > div {
   display: flex;
   justify-content: space-between;
@@ -4918,3 +5097,4048 @@
   }
 }
 
+.ait-depth-head,
+.ait-depth-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.ait-depth-head {
+  color: var(--ait-muted);
+  font-size: 9px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--ait-border);
+}
+.ait-depth-row {
+  min-height: 28px;
+  align-items: center;
+}
+.ait-depth-row > div {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  overflow: hidden;
+  padding: 4px 6px;
+  font-size: 10px;
+}
+.ait-depth-row i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  opacity: 0.14;
+  pointer-events: none;
+}
+.ait-depth-row .bid i {
+  background: #20d99a;
+}
+.ait-depth-row .ask i {
+  background: #ff6475;
+}
+.ait-depth-row .bid b {
+  color: #20d99a;
+}
+.ait-depth-row .ask b {
+  color: #ff6475;
+}
+.ait-model-signal {
+  display: inline-flex;
+  padding: 9px 18px;
+  border-radius: 9px;
+  font-size: 23px;
+  font-weight: 950;
+  margin: 8px 0 12px;
+  background: rgba(148, 163, 184, 0.1);
+}
+.ait-model-signal.ait-up {
+  color: #20d99a;
+  background: rgba(32, 217, 154, 0.12);
+}
+.ait-model-signal.ait-down {
+  color: #ff6475;
+  background: rgba(255, 100, 117, 0.12);
+}
+.ait-model-signal.ait-warning {
+  color: #f5c451;
+  background: rgba(245, 196, 81, 0.12);
+}
+.ait-warning {
+  color: #f5c451 !important;
+}
+.ait-pro-note,
+.ait-disclaimer {
+  color: var(--ait-muted);
+  font-size: 10px;
+  line-height: 1.6;
+  margin: 10px 0 0;
+}
+.ait-integration-row,
+.ait-execution-grid > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--ait-border);
+  font-size: 11px;
+}
+.ait-integration-row span,
+.ait-execution-grid span {
+  color: var(--ait-muted);
+  text-align: right;
+}
+.ait-notify-state {
+  padding: 5px 9px;
+  border-radius: 20px;
+  background: rgba(245, 196, 81, 0.1);
+  color: #f5c451;
+  font-size: 10px;
+}
+.ait-notify-state.good {
+  background: rgba(32, 217, 154, 0.12);
+  color: #20d99a;
+}
+.ait-execution-panel {
+  border-color: rgba(255, 100, 117, 0.22);
+}
+.ait-execution-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+.ait-execution-grid > div {
+  flex-direction: column;
+  border: 1px solid var(--ait-border);
+  border-radius: 9px;
+  padding: 11px;
+}
+.ait-execution-grid span {
+  text-align: left;
+}
+.ait-drawing-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 8px 0;
+}
+.ait-drawing-toolbar > span {
+  color: var(--ait-muted);
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  margin-right: 5px;
+}
+.ait-drawing-toolbar button {
+  border: 1px solid var(--ait-border);
+  border-radius: 6px;
+  background: #0b1422;
+  color: var(--ait-muted);
+  padding: 6px 9px;
+  font-size: 10px;
+}
+.ait-drawing-toolbar button.active {
+  color: #f5c451;
+  border-color: #f5c451;
+  background: rgba(245, 196, 81, 0.1);
+}
+.ait-drawing-toolbar small {
+  color: #f5c451;
+  font-size: 10px;
+}
+@media (max-width: 900px) {
+  .ait-coin-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ait-execution-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .ait-pro-columns,
+  .ait-multi-chart,
+  .ait-multi-chart.layout-2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ait-coin-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .ait-coin-card {
+    padding: 8px;
+    grid-template-columns: 28px minmax(0, 1fr);
+    font-size: 10px;
+  }
+  .ait-coin-mark {
+    width: 26px;
+    height: 26px;
+    flex-basis: 26px;
+    font-size: 12px;
+  }
+  .ait-pro-heading {
+    padding: 13px;
+  }
+  .ait-execution-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ait-integration-row {
+    flex-direction: column;
+    gap: 3px;
+  }
+  .ait-integration-row span {
+    text-align: left;
+  }
+}
+
+/* IGtrade - Compact Professional AI Navigation */
+@media (max-width: 600px) {
+  .ait-navigation {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+    padding: 10px !important;
+    margin: 8px 0 14px !important;
+    border-radius: 14px !important;
+    box-sizing: border-box !important;
+  }
+
+  .ait-nav-group {
+    min-width: 0 !important;
+    width: 100% !important;
+    padding: 9px !important;
+    border: 1px solid #292a32 !important;
+    border-radius: 10px !important;
+    background: #15151b !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Portfolio full width */
+  .ait-nav-group:nth-child(3) {
+    grid-column: 1 / -1 !important;
+  }
+
+  .ait-nav-heading {
+    font-size: 8px !important;
+    letter-spacing: 1px !important;
+    margin: 0 0 7px 3px !important;
+  }
+
+  /* Two-column menu items */
+  .ait-nav-items {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 5px !important;
+  }
+
+  .ait-nav-item {
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 36px !important;
+    padding: 7px 6px !important;
+    gap: 6px !important;
+    border-radius: 7px !important;
+    font-size: 10px !important;
+    line-height: 1.3 !important;
+    box-sizing: border-box !important;
+  }
+
+  .ait-nav-icon {
+    flex: 0 0 15px !important;
+    width: 15px !important;
+    font-size: 13px !important;
+  }
+
+  .ait-nav-item span:last-child {
+    min-width: 0 !important;
+    overflow-wrap: anywhere !important;
+  }
+}
+
+/* IGtrade - Mobile AI Navigation Text Fix */
+@media (max-width: 600px) {
+  .ait-navigation {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 9px !important;
+    padding: 9px !important;
+    margin: 8px 0 14px !important;
+    border-radius: 13px !important;
+    box-sizing: border-box !important;
+  }
+
+  .ait-nav-group {
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    padding: 10px !important;
+    border: 1px solid #292a32 !important;
+    border-radius: 10px !important;
+    background: #15151b !important;
+    box-sizing: border-box !important;
+  }
+
+  .ait-nav-heading {
+    font-size: 9px !important;
+    letter-spacing: 1.2px !important;
+    margin: 0 0 8px 3px !important;
+  }
+
+  .ait-nav-items {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+  }
+
+  .ait-nav-item {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 42px !important;
+    padding: 9px 10px !important;
+    gap: 8px !important;
+    border-radius: 8px !important;
+    font-size: 11px !important;
+    line-height: 1.35 !important;
+    text-align: left !important;
+    white-space: normal !important;
+    word-break: normal !important;
+    overflow-wrap: normal !important;
+    box-sizing: border-box !important;
+  }
+
+  .ait-nav-icon {
+    flex: 0 0 17px !important;
+    width: 17px !important;
+    font-size: 14px !important;
+  }
+
+  .ait-nav-item span:last-child {
+    flex: 1 !important;
+    min-width: 0 !important;
+    word-break: normal !important;
+    overflow-wrap: normal !important;
+    white-space: normal !important;
+  }
+}
+
+/* Mobile Full Page AI Navigation */
+.ait-mobile-back {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .ait-navigation.ait-mobile-menu-hidden {
+    display: none !important;
+  }
+
+  .ait-mobile-page-hidden {
+    display: none !important;
+  }
+
+  .ait-mobile-back {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    width: 100%;
+    min-height: 42px;
+    padding: 10px 14px;
+    margin: 0 0 12px;
+    border: 1px solid #51432c;
+    border-radius: 9px;
+    background: #1c1b1b;
+    color: #e7c77e;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+}
+
+/* Mobile AI Scanner - readable horizontal table */
+@media (max-width: 600px) {
+  .ait-tablewrap {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .ait-tablewrap table {
+    width: 720px !important;
+    min-width: 720px !important;
+    table-layout: auto !important;
+    border-collapse: collapse !important;
+  }
+
+  .ait-tablewrap th,
+  .ait-tablewrap td {
+    padding: 10px 9px !important;
+    font-size: 11px !important;
+    line-height: 1.4 !important;
+    white-space: nowrap !important;
+    overflow-wrap: normal !important;
+    word-break: normal !important;
+    overflow: visible !important;
+  }
+
+  .ait-tablewrap th {
+    font-size: 10px !important;
+  }
+
+  .ait-tablewrap td b {
+    font-size: 11px !important;
+  }
+
+  .ait-tablewrap td small {
+    display: block;
+    font-size: 9px !important;
+  }
+}
+
+/* Mobile - Portfolio Correlation Matrix Fixed Width */
+@media (max-width: 600px) {
+  .ait-correlation-panel {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+  }
+
+  .ait-correlation-scroll {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+    box-sizing: border-box !important;
+  }
+
+  .ait-correlation-table {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    table-layout: fixed !important;
+    border-collapse: collapse !important;
+  }
+
+  .ait-correlation-table th,
+  .ait-correlation-table td {
+    padding: 10px 4px !important;
+    font-size: 10px !important;
+    text-align: center !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    word-break: normal !important;
+    box-sizing: border-box !important;
+  }
+
+  .ait-correlation-table th:first-child {
+    width: 42% !important;
+  }
+
+  .ait-correlation-table th:not(:first-child),
+  .ait-correlation-table td {
+    width: 29% !important;
+  }
+
+  .ait-correlation-table tbody th {
+    min-width: 0 !important;
+    text-align: left !important;
+  }
+
+  .ait-correlation-table tbody th span {
+    font-size: 10px !important;
+    overflow-wrap: anywhere !important;
+  }
+
+  .ait-correlation-table tbody th small {
+    font-size: 9px !important;
+  }
+
+  .ait-correlation-table td {
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    font-variant-numeric: tabular-nums !important;
+  }
+}
+/* AI Trade Details Screen */
+.ait-trade-detail-screen {
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.ait-trade-detail-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 14px 0;
+  min-width: 0;
+}
+
+.ait-trade-detail-heading h2 {
+  margin: 0;
+  font-size: 20px;
+  overflow-wrap: anywhere;
+}
+
+.ait-trade-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+}
+
+.ait-trade-detail-grid > div {
+  min-width: 0;
+  padding: 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  box-sizing: border-box;
+}
+
+.ait-trade-detail-grid small,
+.ait-trade-detail-pnl small {
+  font-size: 11px;
+  opacity: 0.7;
+}
+
+.ait-trade-detail-grid strong {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.ait-trade-detail-pnl {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  margin: 14px 0;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.ait-trade-detail-pnl > strong {
+  font-size: 25px;
+  overflow-wrap: anywhere;
+}
+
+.ait-trade-detail-pnl > b {
+  font-size: 15px;
+}
+
+.ait-trade-detail-screen .ait-primary {
+  width: 100%;
+  margin-top: 8px;
+}
+
+@media (max-width: 600px) {
+  .ait-trade-detail-screen {
+    padding: 12px;
+  }
+
+  .ait-trade-detail-grid {
+    gap: 8px;
+  }
+
+  .ait-trade-detail-grid > div {
+    padding: 10px;
+  }
+
+  .ait-trade-detail-grid strong {
+    font-size: 13px;
+  }
+
+  .ait-trade-detail-heading h2 {
+    font-size: 18px;
+  }
+}
+/* Full screen Trade Details */
+.ait-trade-detail-overlay {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 999999 !important;
+  width: 100vw !important;
+  height: 100dvh !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 20px !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  box-sizing: border-box !important;
+  border-radius: 0 !important;
+  background: #0b1019 !important;
+}
+
+@media (max-width: 600px) {
+  .ait-trade-detail-overlay {
+    padding: 14px !important;
+  }
+}
+/* AI Trade Details Full Screen Popup */
+.ait-trade-detail-overlay {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 999999 !important;
+
+  width: 100% !important;
+  max-width: 100% !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+
+  margin: 0 !important;
+  padding: 18px 14px calc(24px + env(safe-area-inset-bottom)) !important;
+
+  box-sizing: border-box !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+
+  background: #0b1018 !important;
+  border-radius: 0 !important;
+  overscroll-behavior: contain;
+}
+
+.ait-trade-detail-overlay .ait-trade-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.ait-trade-detail-overlay .ait-trade-detail-grid > div {
+  min-width: 0;
+  padding: 12px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.ait-trade-detail-overlay .ait-trade-detail-grid strong {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.ait-trade-detail-overlay .ait-trade-detail-pnl {
+  margin: 16px 0;
+}
+
+@media (max-width: 600px) {
+  .ait-trade-detail-overlay {
+    padding: 14px 12px calc(20px + env(safe-area-inset-bottom)) !important;
+  }
+
+  .ait-trade-detail-overlay .ait-panelhead {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+}
+/* IG INSTITUTIONAL TRADE DETAILS */
+
+.ait-trade-detail-overlay {
+  background: #0b1018 !important;
+  color: #f4f7fb !important;
+  width: 100% !important;
+  height: 100dvh !important;
+  overflow-y: auto !important;
+  padding: 18px 14px calc(30px + env(safe-area-inset-bottom)) !important;
+  box-sizing: border-box !important;
+}
+
+.ait-trade-detail-overlay .ait-panelhead {
+  position: sticky;
+  top: -18px;
+  z-index: 30;
+  background: #0b1018;
+  padding: 12px 0;
+  border-bottom: 1px solid #293545;
+}
+
+.ait-trade-detail-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 18px 0;
+}
+
+.ait-detail-live-chart {
+  background: #111b28;
+  border: 1px solid #263648;
+  border-radius: 16px;
+  padding: 14px;
+  margin: 14px 0 20px;
+  overflow: hidden;
+}
+
+.ait-detail-chart-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.ait-detail-chart-head div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.ait-detail-chart-head small {
+  color: #91a2b6;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.ait-detail-chart-head strong {
+  color: #ffffff;
+  font-size: 17px;
+}
+
+.ait-detail-live-status {
+  color: #31d69a;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.ait-detail-chart-loading {
+  height: 180px;
+  display: grid;
+  place-items: center;
+  color: #91a2b6;
+  font-size: 12px;
+}
+
+.ait-trade-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 11px;
+}
+
+.ait-trade-detail-grid > div {
+  background: #111b28;
+  border: 1px solid #263648;
+  border-radius: 12px;
+  padding: 14px;
+}
+
+.ait-trade-detail-grid small {
+  color: #94a6ba;
+  display: block;
+  margin-bottom: 8px;
+  font-size: 11px;
+}
+
+.ait-trade-detail-grid strong {
+  color: #f5f7fb;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.ait-trade-detail-grid .ait-up {
+  color: #31d69a !important;
+}
+
+.ait-trade-detail-grid .ait-down {
+  color: #ff6476 !important;
+}
+
+.ait-trade-detail-pnl {
+  background: #111b28;
+  border: 1px solid #263648;
+  border-radius: 14px;
+  padding: 18px;
+  margin: 18px 0;
+}
+
+.ait-trade-detail-pnl .ait-up {
+  color: #31d69a !important;
+}
+
+.ait-trade-detail-pnl .ait-down {
+  color: #ff6476 !important;
+}
+
+.ait-trade-detail-overlay .ait-primary {
+  width: 100%;
+  min-height: 50px;
+  border-radius: 12px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+@media (max-width: 600px) {
+  .ait-trade-detail-overlay {
+    padding: 12px 12px calc(24px + env(safe-area-inset-bottom)) !important;
+  }
+
+  .ait-detail-live-chart {
+    padding: 11px;
+  }
+
+  .ait-trade-detail-grid > div {
+    padding: 12px;
+  }
+}
+
+.ait-coin-mark {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #172333;
+  border: 1px solid var(--coin-color);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--coin-color) 25%, transparent);
+}
+
+.ait-coin-mark img {
+  width: 27px;
+  height: 27px;
+  object-fit: contain;
+}
+
+.ait-coin-fallback {
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  color: var(--coin-color);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: -0.4px;
+}
+.ait-detail-asset-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.ait-detail-asset-info .ait-coin-mark {
+  width: 46px;
+  height: 46px;
+  min-width: 46px;
+  flex: 0 0 46px;
+}
+
+.ait-detail-asset-info h2 {
+  margin: 0;
+  color: #fff;
+}
+
+.ait-detail-asset-info small {
+  display: block;
+  margin-top: 4px;
+  color: #91a2b6;
+  font-size: 10px;
+}
+
+/* ===== IGTRADE AI LIVE POSITION DESIGN ===== */
+
+.ait-trade-detail-screen {
+  background: #080d18;
+  color: #f1f5f9;
+  min-height: 100vh;
+  padding: 18px;
+}
+
+.ait-detail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.ait-detail-title {
+  font-size: 23px;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.ait-active-badge {
+  background: rgba(34, 197, 94, 0.13);
+  border: 1px solid rgba(34, 197, 94, 0.35);
+  color: #4ade80;
+  padding: 7px 13px;
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.ait-live-pnl-card {
+  background: linear-gradient(135deg, #111e30, #101827);
+  border: 1px solid #26374e;
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 16px;
+}
+
+.ait-live-pnl-card small {
+  color: #94a3b8;
+}
+
+.ait-live-pnl-value {
+  font-size: clamp(30px, 6vw, 46px);
+  font-weight: 900;
+  margin: 10px 0;
+}
+
+.ait-live-pnl-value.positive {
+  color: #22c55e;
+}
+
+.ait-live-pnl-value.negative {
+  color: #ef4444;
+}
+
+.ait-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 15px 0;
+}
+
+.ait-detail-item {
+  background: #111b2b;
+  border: 1px solid #243449;
+  border-radius: 12px;
+  padding: 13px;
+  min-width: 0;
+}
+
+.ait-detail-item small {
+  display: block;
+  color: #94a3b8;
+  font-size: 11px;
+  margin-bottom: 7px;
+}
+
+.ait-detail-item strong {
+  color: #f8fafc;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.ait-detail-section {
+  background: #0e1726;
+  border: 1px solid #26364b;
+  border-radius: 15px;
+  padding: 16px;
+  margin: 15px 0;
+}
+
+.ait-detail-section h3 {
+  margin: 0 0 14px;
+  font-size: 16px;
+  color: #e2e8f0;
+}
+
+.ait-close-position-btn {
+  width: 100%;
+  min-height: 52px;
+  background: #dc2626;
+  color: white;
+  border: 0;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 900;
+  cursor: pointer;
+  margin-top: 14px;
+}
+
+.ait-close-position-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.ait-confirm-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  background: rgba(0, 0, 0, 0.78);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.ait-confirm-box {
+  width: 100%;
+  max-width: 420px;
+  background: #111b2b;
+  border: 1px solid #334155;
+  border-radius: 18px;
+  padding: 22px;
+  color: white;
+}
+
+.ait-confirm-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.ait-confirm-actions button {
+  flex: 1;
+  min-height: 45px;
+  border-radius: 10px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.ait-confirm-cancel {
+  background: #263449;
+  color: white;
+  border: 1px solid #475569;
+}
+
+.ait-confirm-submit {
+  background: #dc2626;
+  color: white;
+  border: 0;
+}
+
+@media (max-width: 600px) {
+  .ait-trade-detail-screen {
+    padding: 10px;
+  }
+
+  .ait-detail-title {
+    font-size: 19px;
+  }
+
+  .ait-detail-grid {
+    gap: 8px;
+  }
+
+  .ait-detail-item {
+    padding: 11px;
+  }
+
+  .ait-detail-item strong {
+    font-size: 13px;
+  }
+
+  .ait-live-pnl-card {
+    padding: 15px;
+  }
+}
+
+.ait-trade-report-screen {
+  min-height: 100vh;
+  padding: 18px;
+  overflow-y: auto;
+}
+
+.ait-detail-section {
+  background: #0e1726;
+  border: 1px solid #26364b;
+  border-radius: 15px;
+  padding: 16px;
+  margin: 15px 0;
+}
+
+.ait-detail-section h3 {
+  color: #e2e8f0;
+  font-size: 16px;
+  margin: 0 0 14px;
+}
+
+.ait-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.ait-detail-item {
+  background: #111b2b;
+  border: 1px solid #243449;
+  border-radius: 12px;
+  padding: 13px;
+  min-width: 0;
+}
+
+.ait-detail-item small {
+  display: block;
+  color: #94a3b8;
+  font-size: 11px;
+  margin-bottom: 7px;
+}
+
+.ait-detail-item strong {
+  color: #f8fafc;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  .ait-trade-report-screen {
+    padding: 10px;
+  }
+
+  .ait-detail-grid {
+    gap: 8px;
+  }
+
+  .ait-detail-item {
+    padding: 10px;
+  }
+}
+.ait-mobile-panel {
+  background: #111827;
+  color: #f8fafc;
+  border: 1px solid #29364a;
+  border-radius: 16px;
+  padding: 16px;
+  gap: 10px;
+}
+
+.ait-mobile-panel .ait-panelhead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ait-mobile-panel .ait-panelhead h2 {
+  color: #f8fafc;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.ait-mobile-panel .ait-cash {
+  background: linear-gradient(120deg, #123d32, #172d43);
+  border: 1px solid #237b5b;
+  border-radius: 12px;
+  padding: 13px;
+  color: #a7f3d0;
+}
+
+.ait-mobile-panel .ait-cash b {
+  color: #ffffff;
+  font-size: 21px;
+}
+
+.ait-mobile-panel label {
+  color: #aebed2;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: -5px;
+}
+
+.ait-mobile-panel input,
+.ait-mobile-panel select {
+  width: 100%;
+  min-height: 38px;
+  box-sizing: border-box;
+  background: #202c3d;
+  color: #ffffff;
+  border: 1px solid #3b4b61;
+  border-radius: 9px;
+  padding: 8px 10px;
+  font-size: 14px;
+}
+
+.ait-mobile-panel .ait-row {
+  background: #1b2738;
+  border: 1px solid #293b52;
+  border-radius: 9px;
+  padding: 9px 10px;
+  margin: 0;
+  min-width: 0;
+}
+
+.ait-mobile-panel .ait-row span {
+  color: #aebed2;
+  font-size: 12px;
+}
+
+.ait-mobile-panel .ait-row b {
+  color: #ffffff;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.ait-mobile-panel .ait-side {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+}
+
+.ait-mobile-panel .ait-side button {
+  min-height: 42px;
+  border-radius: 9px;
+  font-weight: 800;
+  border: 1px solid transparent;
+}
+
+.ait-mobile-panel .ait-side .buy {
+  background: #153b2e;
+  color: #50e0a0;
+  border-color: #247b55;
+}
+
+.ait-mobile-panel .ait-side .buy.active {
+  background: #16a36a;
+  color: #ffffff;
+}
+
+.ait-mobile-panel .ait-side .sell {
+  background: #421f2b;
+  color: #ff8794;
+  border-color: #913b4b;
+}
+
+.ait-mobile-panel .ait-side .sell.active {
+  background: #d94355;
+  color: #ffffff;
+}
+
+.ait-mobile-panel .ait-primary {
+  width: 100%;
+  min-height: 46px;
+  background: linear-gradient(100deg, #087f55, #16a36a);
+  color: #ffffff;
+  border: 0;
+  border-radius: 11px;
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: 0.3px;
+  box-shadow: 0 5px 16px #087f5540;
+}
+
+.ait-mobile-panel .ait-primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.ait-mobile-panel .ait-disclaimer {
+  color: #8392a8;
+  font-size: 10px;
+  text-align: center;
+  margin: 2px 0;
+}
+
+/* PHONE COMPACT LAYOUT */
+
+@media (max-width: 600px) {
+  .ait-mobile-screen {
+    display: block !important;
+    width: 100%;
+    padding: 5px;
+    box-sizing: border-box;
+  }
+
+  .ait-mobile-panel {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 10px;
+    gap: 7px;
+    border-radius: 12px;
+  }
+
+  .ait-mobile-panel .ait-panelhead h2 {
+    font-size: 14px;
+  }
+
+  .ait-mobile-panel .ait-cash {
+    padding: 9px;
+  }
+
+  .ait-mobile-panel .ait-cash b {
+    font-size: 18px;
+  }
+
+  .ait-mobile-panel .ait-row {
+    display: inline-flex;
+    width: calc(50% - 5px);
+    min-height: 40px;
+    box-sizing: border-box;
+    vertical-align: top;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+    padding: 6px 8px;
+    margin: 2px 1px;
+  }
+
+  .ait-mobile-panel .ait-row span {
+    font-size: 10px;
+  }
+
+  .ait-mobile-panel .ait-row b {
+    font-size: 12px;
+  }
+
+  .ait-mobile-panel label {
+    font-size: 11px;
+  }
+
+  .ait-mobile-panel input,
+  .ait-mobile-panel select {
+    min-height: 35px;
+    font-size: 13px;
+  }
+
+  .ait-mobile-panel .ait-primary {
+    min-height: 43px;
+    font-size: 13px;
+  }
+
+  .ait-mobile-panel .ait-disclaimer {
+    display: none;
+  }
+}
+
+/* Hide withdrawal activity on phones only */
+@media (max-width: 600px) {
+  .withdraw-activity {
+    display: none !important;
+  }
+}
+
+/* IGTRADE - COMPACT MOBILE AI TRADING SCREEN */
+@media (max-width: 600px) {
+  .ait-root:has(.ait-mobile-screen) {
+    padding: 5px !important;
+    margin: 0 !important;
+  }
+
+  .ait-root:has(.ait-mobile-screen) > .ait-head,
+  .ait-root:has(.ait-mobile-screen) > .ait-navigation,
+  .ait-root:has(.ait-mobile-screen) .ait-mobile-back {
+    display: none !important;
+  }
+
+  .ait-root:has(.ait-mobile-screen) .ait-mobile-page {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .ait-mobile-screen {
+    display: block !important;
+    margin: 0 !important;
+  }
+
+  .ait-mobile-panel {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    gap: 5px 7px !important;
+    padding: 9px !important;
+    margin: 0 !important;
+    border-radius: 10px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .ait-mobile-panel > .ait-panelhead,
+  .ait-mobile-panel > .ait-cash,
+  .ait-mobile-panel > .ait-side,
+  .ait-mobile-panel > .ait-divider,
+  .ait-mobile-panel > .ait-primary,
+  .ait-mobile-panel > .ait-disclaimer {
+    grid-column: 1 / -1 !important;
+  }
+
+  .ait-mobile-panel > .ait-panelhead {
+    margin: 0 !important;
+    padding: 3px 0 !important;
+    min-height: 28px !important;
+  }
+
+  .ait-mobile-panel h2 {
+    font-size: 14px !important;
+    margin: 0 !important;
+  }
+
+  .ait-mobile-panel label {
+    font-size: 11px !important;
+    align-self: center !important;
+    margin: 0 !important;
+  }
+
+  .ait-mobile-panel select,
+  .ait-mobile-panel input {
+    width: 100% !important;
+    min-width: 0 !important;
+    height: 34px !important;
+    padding: 5px 7px !important;
+    font-size: 12px !important;
+    box-sizing: border-box !important;
+  }
+
+  .ait-mobile-panel .ait-cash {
+    padding: 6px 8px !important;
+    margin: 0 !important;
+    font-size: 12px !important;
+  }
+
+  .ait-mobile-panel .ait-row {
+    padding: 4px 6px !important;
+    margin: 0 !important;
+    min-height: 29px !important;
+    font-size: 11px !important;
+    border-radius: 5px !important;
+    background: rgba(120, 130, 150, 0.08) !important;
+  }
+
+  .ait-mobile-panel .ait-row span {
+    font-size: 10px !important;
+  }
+
+  .ait-mobile-panel .ait-row b {
+    font-size: 11px !important;
+  }
+
+  .ait-mobile-panel .ait-side {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 6px !important;
+    margin: 0 !important;
+  }
+
+  .ait-mobile-panel .ait-side button {
+    min-height: 35px !important;
+    padding: 6px !important;
+    font-size: 11px !important;
+  }
+
+  .ait-mobile-panel .ait-divider {
+    margin: 2px 0 !important;
+  }
+
+  .ait-mobile-panel .ait-primary {
+    min-height: 40px !important;
+    margin: 3px 0 0 !important;
+    font-size: 12px !important;
+    font-weight: 800 !important;
+  }
+
+  .ait-mobile-panel .ait-disclaimer {
+    font-size: 9px !important;
+    margin: 0 !important;
+    text-align: center !important;
+  }
+}
+
+/* IGTRADE - PROFESSIONAL MOBILE AI TRADING */
+@media screen and (max-width: 600px) {
+  .ait-root:has(.ait-mobile-screen) .ait-mobile-panel {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 7px !important;
+    width: 100% !important;
+    padding: 10px !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+    border: 1px solid rgba(212, 175, 55, 0.25) !important;
+    border-radius: 12px !important;
+    background: #10141c !important;
+  }
+
+  .ait-mobile-heading {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    margin: 0 !important;
+    padding: 2px 0 7px !important;
+    border-bottom: 1px solid #29313d !important;
+  }
+
+  .ait-mobile-heading h2,
+  .ait-mobile-section-title h2 {
+    margin: 0 !important;
+    font-size: 13px !important;
+    font-weight: 900 !important;
+    letter-spacing: 0.5px !important;
+  }
+
+  .ait-mobile-heading span {
+    font-size: 10px !important;
+  }
+
+  .ait-market-field {
+    display: grid !important;
+    grid-template-columns: 92px minmax(0, 1fr) !important;
+    align-items: center !important;
+    gap: 7px !important;
+  }
+
+  .ait-mobile-panel label {
+    margin: 0 !important;
+    font-size: 10px !important;
+    font-weight: 700 !important;
+    color: #aeb8c7 !important;
+  }
+
+  .ait-market-field select,
+  .ait-field input {
+    width: 100% !important;
+    min-width: 0 !important;
+    height: 34px !important;
+    padding: 5px 8px !important;
+    border: 1px solid #343e4d !important;
+    border-radius: 7px !important;
+    background: #171e29 !important;
+    color: #ffffff !important;
+    font-size: 12px !important;
+    box-sizing: border-box !important;
+  }
+
+  .ait-mobile-price {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    min-height: 43px !important;
+    padding: 7px 10px !important;
+    margin: 0 !important;
+    border: 1px solid rgba(212, 175, 55, 0.25) !important;
+    border-radius: 8px !important;
+    background: rgba(212, 175, 55, 0.07) !important;
+  }
+
+  .ait-mobile-price span {
+    color: #aeb8c7 !important;
+    font-size: 10px !important;
+  }
+
+  .ait-mobile-price b {
+    color: #e8c45b !important;
+    font-size: 17px !important;
+    font-weight: 900 !important;
+  }
+
+  .ait-mobile-section-title {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 5px !important;
+    margin: 2px 0 0 !important;
+  }
+
+  .ait-mobile-section-title > b {
+    font-size: 9px !important;
+    font-weight: 800 !important;
+    text-align: right !important;
+  }
+
+  .ait-setup-title span {
+    color: #8995a5 !important;
+    font-size: 9px !important;
+  }
+
+  .ait-analysis-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 5px !important;
+  }
+
+  .ait-info-card {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    gap: 4px !important;
+    min-width: 0 !important;
+    min-height: 31px !important;
+    padding: 5px 7px !important;
+    border: 1px solid #293340 !important;
+    border-radius: 6px !important;
+    background: #171e29 !important;
+  }
+
+  .ait-info-card span {
+    color: #9ca9ba !important;
+    font-size: 9px !important;
+  }
+
+  .ait-info-card b {
+    color: #f1f5f9 !important;
+    font-size: 10px !important;
+    font-weight: 800 !important;
+    text-align: right !important;
+  }
+
+  .ait-info-wide {
+    grid-column: 1 / -1 !important;
+  }
+
+  .ait-mobile-divider {
+    width: 100% !important;
+    height: 1px !important;
+    margin: 2px 0 !important;
+    background: #303947 !important;
+  }
+
+  .ait-mobile-label {
+    margin: 0 !important;
+  }
+
+  .ait-mobile-side {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 7px !important;
+    margin: 0 !important;
+  }
+
+  .ait-mobile-side button {
+    min-width: 0 !important;
+    min-height: 36px !important;
+    padding: 6px !important;
+    border-radius: 7px !important;
+    font-size: 11px !important;
+    font-weight: 900 !important;
+  }
+
+  .ait-input-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 7px !important;
+  }
+
+  .ait-field {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 4px !important;
+    min-width: 0 !important;
+  }
+
+  .ait-field:last-child {
+    grid-column: 1 / -1 !important;
+  }
+
+  .ait-summary-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 5px !important;
+  }
+
+  .ait-summary-grid .ait-row {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: center !important;
+    gap: 3px !important;
+    min-width: 0 !important;
+    min-height: 38px !important;
+    padding: 5px 7px !important;
+    margin: 0 !important;
+    border: 1px solid #293340 !important;
+    border-radius: 6px !important;
+    background: #171e29 !important;
+  }
+
+  .ait-summary-grid .ait-row span {
+    color: #9ca9ba !important;
+    font-size: 9px !important;
+  }
+
+  .ait-summary-grid .ait-row b {
+    font-size: 10px !important;
+    font-weight: 800 !important;
+    overflow-wrap: anywhere !important;
+  }
+
+  .ait-summary-grid .ait-funding-row {
+    grid-column: 1 / -1 !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+  }
+
+  .ait-summary-grid .ait-funding-row b {
+    color: #16c784 !important;
+    font-size: 13px !important;
+  }
+
+  .ait-mobile-primary {
+    width: 100% !important;
+    min-height: 42px !important;
+    margin: 2px 0 0 !important;
+    border-radius: 8px !important;
+    font-size: 12px !important;
+    font-weight: 900 !important;
+    letter-spacing: 0.4px !important;
+  }
+
+  .ait-mobile-disclaimer {
+    margin: 0 !important;
+    text-align: center !important;
+    font-size: 9px !important;
+    color: #788596 !important;
+  }
+}
+
+/* IGTRADE - MOBILE TRADE SETUP ALIGNMENT FIX */
+@media screen and (max-width: 600px) {
+  .ait-mobile-panel .ait-setup-title {
+    margin: 3px 0 2px !important;
+    padding: 0 !important;
+  }
+
+  .ait-mobile-panel .ait-mobile-label {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .ait-mobile-panel .ait-mobile-side {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    width: 100% !important;
+    margin: 0 !important;
+  }
+
+  .ait-mobile-panel .ait-mobile-side button {
+    width: 100% !important;
+    height: 38px !important;
+    min-height: 38px !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  .ait-mobile-panel .ait-input-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    width: 100% !important;
+    margin: 2px 0 !important;
+    align-items: start !important;
+  }
+
+  .ait-mobile-panel .ait-input-grid .ait-field {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 5px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+  }
+
+  .ait-mobile-panel .ait-input-grid .ait-field:first-child {
+    grid-column: 1 / -1 !important;
+  }
+
+  .ait-mobile-panel .ait-input-grid .ait-field:last-child {
+    grid-column: auto !important;
+  }
+
+  .ait-mobile-panel .ait-input-grid .ait-field input {
+    width: 100% !important;
+    height: 36px !important;
+    min-height: 36px !important;
+    margin: 0 !important;
+    padding: 6px 9px !important;
+    box-sizing: border-box !important;
+    font-size: 12px !important;
+  }
+
+  .ait-mobile-panel .ait-summary-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+    width: 100% !important;
+    margin: 2px 0 !important;
+    align-items: stretch !important;
+  }
+
+  .ait-mobile-panel .ait-summary-grid .ait-row {
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    gap: 5px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 38px !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 7px 8px !important;
+    box-sizing: border-box !important;
+    border: 1px solid #303b49 !important;
+    border-radius: 7px !important;
+    background: #171e29 !important;
+  }
+
+  .ait-mobile-panel .ait-summary-grid .ait-row span {
+    font-size: 9px !important;
+    line-height: 1.2 !important;
+    white-space: normal !important;
+  }
+
+  .ait-mobile-panel .ait-summary-grid .ait-row b {
+    font-size: 10px !important;
+    line-height: 1.2 !important;
+    text-align: right !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+  }
+
+  .ait-mobile-panel .ait-summary-grid .ait-funding-row {
+    grid-column: 1 / -1 !important;
+    min-height: 40px !important;
+  }
+
+  .ait-mobile-panel .ait-mobile-primary {
+    width: 100% !important;
+    height: 42px !important;
+    min-height: 42px !important;
+    margin: 2px 0 0 !important;
+  }
+
+  .ait-mobile-panel .ait-mobile-disclaimer {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+}
+
+.ait-trade-detail-overlay {
+  width: min(100%, 520px);
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 10px;
+  box-sizing: border-box;
+  overflow-x: hidden;
+}
+
+.ait-floating-panel,
+.ait-management-panel {
+  padding: 10px !important;
+  margin-top: 8px;
+  border-radius: 12px;
+}
+
+.ait-compact-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.ait-compact-grid > div {
+  min-width: 0;
+  padding: 7px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.04);
+  overflow: hidden;
+}
+
+.ait-compact-grid small {
+  display: block;
+  font-size: 10px;
+  color: #9ca3af;
+  margin-bottom: 4px;
+}
+
+.ait-compact-grid strong {
+  display: block;
+  font-size: 12px;
+  color: #f3f4f6;
+  overflow-wrap: anywhere;
+}
+
+.ait-floating-panel .ait-panelhead h2,
+.ait-management-panel h2 {
+  font-size: 14px;
+  margin: 0;
+}
+
+.ait-management-panel .ait-primary {
+  width: 100%;
+  min-height: 38px;
+  margin-top: 8px;
+  font-size: 13px;
+}
+
+.ait-trade-detail-overlay {
+  max-height: 100dvh;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+@media (max-width: 480px) {
+  .ait-trade-detail-overlay {
+    padding: 7px;
+  }
+
+  .ait-compact-grid {
+    gap: 6px;
+  }
+
+  .ait-compact-grid > div {
+    padding: 6px;
+  }
+
+  .ait-compact-grid strong {
+    font-size: 11px;
+  }
+}
+@media (max-width: 600px) {
+  .ait-trade-detail-overlay {
+    width: 100%;
+    max-width: 100%;
+    padding: 6px;
+    box-sizing: border-box;
+  }
+
+  .ait-detail-live-chart {
+    margin: 5px 0;
+    padding: 5px;
+    max-height: 175px;
+    overflow: hidden;
+  }
+
+  .ait-floating-panel,
+  .ait-management-panel {
+    padding: 7px !important;
+    margin-top: 5px;
+  }
+
+  .ait-compact-grid {
+    gap: 5px;
+  }
+
+  .ait-compact-grid > div {
+    padding: 5px;
+  }
+
+  .ait-compact-grid small {
+    font-size: 9px;
+    margin-bottom: 2px;
+  }
+
+  .ait-compact-grid strong {
+    font-size: 10px;
+  }
+
+  .ait-management-panel .ait-primary {
+    min-height: 34px;
+    margin-top: 5px;
+  }
+}
+
+@media (max-width: 600px) {
+  .ait-trade-detail-overlay {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100dvh;
+    max-height: 100dvh;
+    max-width: 100vw;
+    margin: 0;
+    padding: 5px;
+    box-sizing: border-box;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  .ait-trade-detail-overlay .ait-panelhead {
+    margin-bottom: 4px;
+  }
+
+  .ait-trade-detail-heading {
+    margin: 4px 0;
+    padding: 4px 0;
+  }
+
+  .ait-detail-live-chart {
+    margin: 3px 0 !important;
+    padding: 3px !important;
+    max-height: 125px !important;
+    overflow: hidden;
+  }
+
+  .ait-detail-live-chart canvas,
+  .ait-detail-live-chart svg {
+    max-height: 100px !important;
+  }
+
+  .ait-floating-panel,
+  .ait-management-panel {
+    padding: 6px !important;
+    margin: 4px 0 !important;
+  }
+
+  .ait-compact-grid {
+    gap: 4px !important;
+  }
+
+  .ait-compact-grid > div {
+    padding: 4px !important;
+  }
+
+  .ait-compact-grid small {
+    font-size: 9px !important;
+    margin-bottom: 1px !important;
+  }
+
+  .ait-compact-grid strong {
+    font-size: 10px !important;
+    line-height: 1.2 !important;
+  }
+
+  .ait-floating-panel h2,
+  .ait-management-panel h2 {
+    font-size: 12px !important;
+  }
+
+  .ait-management-panel .ait-primary {
+    min-height: 32px !important;
+    margin-top: 4px !important;
+    font-size: 12px !important;
+  }
+}
+
+/* Compact chart header and OHLC on mobile */
+@media (max-width: 600px) {
+  .ait-detail-chart-head {
+    padding: 2px 5px !important;
+    margin: 0 !important;
+    min-height: 22px !important;
+    gap: 4px !important;
+  }
+
+  .ait-detail-chart-head small,
+  .ait-detail-chart-head strong,
+  .ait-detail-live-status {
+    font-size: 9px !important;
+    line-height: 1.1 !important;
+  }
+
+  .ait-detail-live-chart {
+    padding: 2px !important;
+    margin: 2px 0 !important;
+  }
+
+  /* Trade Management smaller */
+  .ait-management-panel {
+    padding: 5px !important;
+    margin: 3px 0 !important;
+    gap: 3px !important;
+  }
+
+  .ait-management-panel .ait-panelhead {
+    margin: 0 !important;
+    min-height: 20px !important;
+  }
+
+  .ait-management-panel .ait-primary {
+    min-height: 27px !important;
+    height: 27px !important;
+    padding: 3px 8px !important;
+    margin: 3px 0 0 !important;
+    font-size: 11px !important;
+  }
+
+  /* All detail numbers */
+  .ait-compact-grid strong {
+    color: #e5e7eb !important;
+    font-size: 10px !important;
+    font-weight: 700 !important;
+  }
+
+  .ait-compact-grid small {
+    font-size: 8px !important;
+    color: #9ca3af !important;
+  }
+
+  .ait-floating-panel .ait-panelhead b {
+    font-size: 13px !important;
+  }
+
+  .ait-up {
+    color: #16c784 !important;
+  }
+
+  .ait-down {
+    color: #ea3943 !important;
+  }
+}
+
+.ait-close-modal {
+  width: min(100% - 24px, 390px);
+  padding: 16px !important;
+  border-radius: 14px;
+}
+
+.ait-close-modal h2 {
+  text-align: center;
+  font-size: 19px;
+  margin: 0 0 12px;
+  color: #f8fafc;
+}
+
+.ait-close-warning {
+  color: #ff3548 !important;
+  background: rgba(255, 53, 72, 0.10);
+  border: 1px solid rgba(255, 53, 72, 0.4);
+  border-radius: 7px;
+  padding: 9px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin-bottom: 14px;
+}
+
+.ait-close-details h3 {
+  color: #f8fafc;
+  font-size: 14px;
+  margin: 0 0 8px;
+}
+
+.ait-close-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  margin-bottom: 6px;
+  border-radius: 7px;
+  background: rgba(255,255,255,0.045);
+  font-size: 13px;
+}
+
+.ait-close-row span {
+  color: #9ca3af;
+}
+
+.ait-close-row strong {
+  color: #f8fafc;
+  text-align: right;
+}
+
+.ait-close-row strong.ait-up {
+  color: #16c784;
+}
+
+.ait-close-row strong.ait-down {
+  color: #ea3943;
+}
+
+.ait-close-modal .ait-confirm-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.ait-close-modal .ait-confirm-actions button {
+  flex: 1;
+  min-height: 42px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.ait-close-red-button {
+  background: #e53945 !important;
+  color: #ffffff !important;
+  border: 1px solid #e53945 !important;
+}
+
+.ait-close-red-button:hover {
+  background: #c62836 !important;
+}
+
+@media (max-width: 600px) {
+  .ait-close-modal {
+    padding: 12px !important;
+  }
+
+  .ait-close-row {
+    padding: 8px;
+    font-size: 12px;
+  }
+
+  .ait-close-modal .ait-confirm-actions button {
+    min-height: 38px;
+  }
+}
+
+/* =========================================
+   IGTRADE AI ENTRY PAGE - RESPONSIVE DESIGN
+   ========================================= */
+
+.ait-ai-entry-page {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 12px;
+  box-sizing: border-box;
+  color: #e8eef8;
+}
+
+.ait-ai-entry-page * {
+  box-sizing: border-box;
+}
+
+.ait-ai-entry-page .ait-panel {
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 12px;
+  min-width: 0;
+}
+
+.ait-ai-entry-page h1,
+.ait-ai-entry-page h2,
+.ait-ai-entry-page h3 {
+  line-height: 1.25;
+  margin-top: 0;
+}
+
+.ait-ai-entry-page label,
+.ait-ai-entry-page span {
+  line-height: 1.4;
+}
+
+.ait-ai-entry-page input,
+.ait-ai-entry-page select {
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  font-size: 16px;
+  border-radius: 9px;
+}
+
+.ait-ai-entry-page button {
+  min-height: 44px;
+  font-size: 15px;
+  font-weight: 750;
+  border-radius: 9px;
+}
+
+.ait-ai-entry-page .ait-analysis-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.ait-ai-entry-page .ait-info-card {
+  min-width: 0;
+  padding: 12px;
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+
+.ait-ai-entry-page .ait-input-grid,
+.ait-ai-entry-page .ait-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.ait-ai-entry-page .ait-mobile-primary {
+  width: 100%;
+  min-height: 52px;
+  font-size: 16px;
+  margin-top: 12px;
+}
+
+.ait-ai-entry-page .ait-mobile-back {
+  min-height: 42px;
+  padding: 8px 14px;
+  margin-bottom: 12px;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .ait-ai-entry-page {
+    max-width: 100%;
+    padding: 10px;
+  }
+
+  .ait-ai-entry-page .ait-analysis-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .ait-ai-entry-page {
+    padding: 8px;
+  }
+
+  .ait-ai-entry-page .ait-panel {
+    padding: 12px;
+    margin-bottom: 9px;
+    border-radius: 12px;
+  }
+
+  .ait-ai-entry-page h1 {
+    font-size: 21px;
+  }
+
+  .ait-ai-entry-page h2 {
+    font-size: 17px;
+  }
+
+  .ait-ai-entry-page label,
+  .ait-ai-entry-page .ait-info-card span {
+    font-size: 13px;
+  }
+
+  .ait-ai-entry-page .ait-info-card {
+    padding: 9px;
+  }
+
+  .ait-ai-entry-page .ait-info-card b {
+    font-size: 15px;
+  }
+
+  .ait-ai-entry-page .ait-analysis-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+  }
+
+  .ait-ai-entry-page .ait-input-grid,
+  .ait-ai-entry-page .ait-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .ait-ai-entry-page input,
+  .ait-ai-entry-page select {
+    min-height: 45px;
+    font-size: 16px;
+  }
+
+  .ait-ai-entry-page button {
+    min-height: 46px;
+  }
+
+  .ait-ai-entry-page .ait-mobile-primary {
+    min-height: 52px;
+    font-size: 15px;
+  }
+}
+
+/* Very narrow phones */
+@media (max-width: 360px) {
+  .ait-ai-entry-page {
+    padding: 6px;
+  }
+
+  .ait-ai-entry-page .ait-panel {
+    padding: 9px;
+  }
+
+  .ait-ai-entry-page .ait-info-card {
+    padding: 7px;
+  }
+
+  .ait-ai-entry-page .ait-info-card b {
+    font-size: 14px;
+  }
+}
+
+/* =====================================
+   AI TRADE ENTRY - SINGLE COMPACT PANEL
+   ===================================== */
+
+.ait-trade-entry {
+  width: 100%;
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 14px;
+  border: 1px solid rgba(130, 160, 200, 0.25);
+  border-radius: 15px;
+  background: var(--panel, #111d2d);
+  color: var(--text, #f1f5f9);
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.ait-trade-entry * {
+  box-sizing: border-box;
+}
+
+/* Remove separate inner card boxes */
+.ait-trade-entry > section,
+.ait-trade-entry section.ait-panel {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  padding: 8px 2px !important;
+  margin: 0 !important;
+}
+
+/* Compact headings */
+.ait-trade-entry h1 {
+  font-size: 21px !important;
+  margin: 4px 0 8px !important;
+}
+
+.ait-trade-entry h2 {
+  font-size: 16px !important;
+  margin: 5px 0 8px !important;
+}
+
+.ait-trade-entry h3 {
+  font-size: 14px !important;
+  margin: 4px 0 !important;
+}
+
+/* Compact text */
+.ait-trade-entry p,
+.ait-trade-entry label,
+.ait-trade-entry span {
+  line-height: 1.35;
+}
+
+.ait-trade-entry label {
+  font-size: 12px;
+  font-weight: 650;
+}
+
+/* Inputs */
+.ait-trade-entry input,
+.ait-trade-entry select {
+  width: 100%;
+  min-width: 0;
+  min-height: 38px;
+  padding: 7px 10px;
+  font-size: 16px;
+  border-radius: 8px;
+}
+
+/* Buttons */
+.ait-trade-entry button {
+  min-height: 38px;
+  padding: 7px 12px;
+  font-size: 13px;
+  border-radius: 8px;
+}
+
+/* Compact data grids */
+.ait-trade-entry .ait-analysis-grid,
+.ait-trade-entry .ait-input-grid,
+.ait-trade-entry .ait-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+/* Smaller information cells */
+.ait-trade-entry .ait-info-card {
+  padding: 7px !important;
+  min-width: 0;
+  border-radius: 7px;
+  overflow-wrap: anywhere;
+}
+
+.ait-trade-entry table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.ait-trade-entry th,
+.ait-trade-entry td {
+  padding: 5px 6px;
+  text-align: left;
+}
+
+/* Main confirm button */
+.ait-trade-entry .ait-primary,
+.ait-trade-entry .ait-mobile-primary {
+  width: 100%;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 750;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .ait-trade-entry {
+    width: calc(100% - 12px);
+    margin: 6px auto;
+    padding: 9px;
+    border-radius: 11px;
+  }
+
+  .ait-trade-entry > section,
+  .ait-trade-entry section.ait-panel {
+    padding: 5px 1px !important;
+  }
+
+  .ait-trade-entry h1 {
+    font-size: 19px !important;
+  }
+
+  .ait-trade-entry h2 {
+    font-size: 15px !important;
+  }
+
+  .ait-trade-entry h3 {
+    font-size: 13px !important;
+  }
+
+  .ait-trade-entry .ait-analysis-grid,
+  .ait-trade-entry .ait-input-grid,
+  .ait-trade-entry .ait-summary-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+  }
+
+  .ait-trade-entry .ait-info-card {
+    padding: 5px !important;
+  }
+
+  .ait-trade-entry input,
+  .ait-trade-entry select {
+    min-height: 37px;
+    font-size: 16px;
+  }
+
+  .ait-trade-entry button {
+    min-height: 40px;
+    padding: 6px 8px;
+  }
+
+  .ait-trade-entry .ait-primary,
+  .ait-trade-entry .ait-mobile-primary {
+    min-height: 44px;
+  }
+}
+
+/* Very narrow phones */
+@media (max-width: 370px) {
+  .ait-trade-entry {
+    padding: 7px;
+  }
+
+  .ait-trade-entry .ait-analysis-grid,
+  .ait-trade-entry .ait-input-grid,
+  .ait-trade-entry .ait-summary-grid {
+    gap: 4px;
+  }
+
+  .ait-trade-entry label {
+    font-size: 11px;
+  }
+}
+
+/* =========================================
+   AI TRADE ENTRY - SINGLE OUTER CARD
+   ========================================= */
+
+.ait-ai-entry-page {
+  width: 100%;
+  max-width: 1100px;
+  margin: 12px auto;
+  padding: 18px;
+  box-sizing: border-box;
+
+  background: linear-gradient(145deg, #101b2b, #0b1320) !important;
+  border: 1px solid rgba(80, 150, 220, 0.28) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.28) !important;
+}
+
+.ait-ai-entry-page,
+.ait-ai-entry-page * {
+  box-sizing: border-box;
+}
+
+/* Remove all inner card backgrounds and borders */
+.ait-ai-entry-page .ait-panel {
+  width: 100%;
+  min-width: 0;
+  margin: 0 !important;
+  padding: 12px 4px !important;
+
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Subtle separators between sections */
+.ait-ai-entry-page .ait-panel + .ait-panel {
+  border-top: 1px solid rgba(148, 163, 184, 0.18) !important;
+}
+
+/* Compact headings */
+.ait-ai-entry-page h2 {
+  margin: 0 0 9px;
+  font-size: 16px;
+  line-height: 1.3;
+}
+
+.ait-ai-entry-page h3 {
+  margin: 10px 0 7px;
+  font-size: 13px;
+}
+
+/* Compact rows */
+.ait-ai-entry-page .ait-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+  padding: 5px 0;
+  font-size: 12px;
+}
+
+.ait-ai-entry-page .ait-row span {
+  color: #aab8ca;
+}
+
+.ait-ai-entry-page .ait-row b {
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+/* Inputs */
+.ait-ai-entry-page input,
+.ait-ai-entry-page select {
+  width: 100%;
+  min-width: 0;
+  min-height: 40px;
+  margin: 4px 0 9px;
+  padding: 8px 10px;
+  font-size: 16px;
+  border-radius: 8px;
+}
+
+/* BUY / SELL */
+.ait-ai-entry-page .ait-side {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 6px 0 10px;
+}
+
+.ait-ai-entry-page .ait-side button {
+  min-width: 0;
+  min-height: 40px;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+/* Signal colors */
+.ait-ai-entry-page .ait-up,
+.ait-ai-entry-page .ait-value-green {
+  color: #22c55e !important;
+}
+
+.ait-ai-entry-page .ait-down,
+.ait-ai-entry-page .ait-value-red {
+  color: #ef4444 !important;
+}
+
+.ait-ai-entry-page .ait-value-orange {
+  color: #f59e0b !important;
+}
+
+.ait-ai-entry-page .ait-disclaimer {
+  margin: 7px 0;
+  font-size: 10px;
+  line-height: 1.45;
+}
+
+/* Confirm button */
+.ait-ai-entry-page .ait-primary {
+  width: 100%;
+  min-height: 46px;
+  margin-top: 8px !important;
+  font-size: 14px;
+  font-weight: 850;
+}
+
+/* Back button */
+.ait-ai-entry-page .ait-mobile-back {
+  min-height: 36px;
+  margin: 0;
+  padding: 6px 12px;
+  font-size: 12px;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .ait-ai-entry-page {
+    width: calc(100% - 12px);
+    margin: 6px auto;
+    padding: 10px !important;
+    border-radius: 12px !important;
+  }
+
+  .ait-ai-entry-page .ait-panel {
+    padding: 8px 2px !important;
+  }
+
+  .ait-ai-entry-page h2 {
+    font-size: 14px;
+  }
+
+  .ait-ai-entry-page h3 {
+    font-size: 12px;
+  }
+
+  .ait-ai-entry-page .ait-row {
+    padding: 4px 0;
+    font-size: 11px;
+  }
+
+  .ait-ai-entry-page label {
+    font-size: 12px;
+  }
+
+  .ait-ai-entry-page input,
+  .ait-ai-entry-page select {
+    min-height: 38px;
+    margin-bottom: 7px;
+    font-size: 16px;
+  }
+
+  .ait-ai-entry-page .ait-side button {
+    min-height: 38px;
+    font-size: 12px;
+  }
+
+  .ait-ai-entry-page .ait-disclaimer {
+    font-size: 9px;
+  }
+}
+
+@media (max-width: 360px) {
+  .ait-ai-entry-page {
+    padding: 7px !important;
+  }
+
+  .ait-ai-entry-page .ait-row {
+    font-size: 10px;
+  }
+}
+
+/* AI TRADE ENTRY - COMPACT HEADER AND CONTROLS */
+
+/* Header: title left, AI ONLINE right */
+.ait-ai-entry-page .ait-trade-live-chart > div {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-wrap: nowrap !important;
+  gap: 8px !important;
+  width: 100%;
+}
+
+.ait-ai-entry-page .ait-trade-live-chart > div > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: 1;
+  min-width: 0;
+  gap: 8px;
+}
+
+.ait-ai-entry-page .ait-trade-live-chart h2 {
+  margin: 0 !important;
+  font-size: 16px !important;
+  white-space: nowrap;
+}
+
+.ait-ai-entry-page .ait-trade-live-chart .ait-up {
+  margin: 0 !important;
+  font-size: 11px !important;
+  white-space: nowrap;
+}
+
+/* Compact headings */
+.ait-ai-entry-page h2 {
+  font-size: 14px !important;
+}
+
+.ait-ai-entry-page h3 {
+  font-size: 12px !important;
+  margin: 7px 0 5px !important;
+}
+
+/* Compact labels */
+.ait-ai-entry-page label {
+  font-size: 11px !important;
+  margin-bottom: 4px !important;
+}
+
+/* Compact input and select boxes */
+.ait-ai-entry-page input,
+.ait-ai-entry-page select {
+  min-height: 34px !important;
+  height: 34px;
+  padding: 5px 8px !important;
+  margin: 3px 0 6px !important;
+  font-size: 14px !important;
+}
+
+/* BUY / SELL buttons */
+.ait-ai-entry-page .ait-side button {
+  min-height: 34px !important;
+  height: 34px;
+  padding: 5px 8px !important;
+  font-size: 11px !important;
+}
+
+/* Funding and quantity */
+.ait-ai-entry-page .ait-row {
+  font-size: 12px !important;
+}
+
+/* Confirm button */
+.ait-ai-entry-page .ait-primary {
+  min-height: 38px !important;
+  height: 38px;
+  padding: 6px 10px !important;
+  font-size: 12px !important;
+  font-weight: 800;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .ait-ai-entry-page .ait-trade-live-chart h2 {
+    font-size: 14px !important;
+  }
+
+  .ait-ai-entry-page .ait-trade-live-chart .ait-up {
+    font-size: 10px !important;
+  }
+
+  .ait-ai-entry-page .ait-mobile-back {
+    font-size: 10px !important;
+    padding: 5px 7px !important;
+    white-space: nowrap;
+  }
+
+  .ait-ai-entry-page h2 {
+    font-size: 13px !important;
+  }
+
+  .ait-ai-entry-page h3 {
+    font-size: 11px !important;
+  }
+
+  .ait-ai-entry-page label {
+    font-size: 10px !important;
+  }
+
+  .ait-ai-entry-page input,
+  .ait-ai-entry-page select {
+    min-height: 32px !important;
+    height: 32px;
+    font-size: 14px !important;
+  }
+
+  .ait-ai-entry-page .ait-side button {
+    min-height: 32px !important;
+    height: 32px;
+    font-size: 10px !important;
+  }
+
+  .ait-ai-entry-page .ait-primary {
+    min-height: 36px !important;
+    height: 36px;
+    font-size: 11px !important;
+  }
+}
+
+/* AI TRADE ENTRY HEADER FIX */
+
+.ait-ai-entry-page .ait-trade-live-chart {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 8px !important;
+}
+
+.ait-ai-entry-page .ait-entry-heading {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-wrap: nowrap !important;
+  width: 100%;
+  gap: 8px;
+}
+
+.ait-ai-entry-page .ait-entry-heading h2 {
+  margin: 0 !important;
+  font-size: 16px !important;
+  white-space: nowrap;
+}
+
+.ait-ai-entry-page .ait-entry-heading .ait-up {
+  margin: 0 !important;
+  font-size: 11px !important;
+  white-space: nowrap;
+}
+
+.ait-ai-entry-page .ait-mobile-back {
+  align-self: flex-start;
+  min-height: 28px !important;
+  height: 28px !important;
+  padding: 4px 9px !important;
+  font-size: 10px !important;
+}
+
+@media (max-width: 600px) {
+  .ait-ai-entry-page .ait-entry-heading h2 {
+    font-size: 14px !important;
+  }
+
+  .ait-ai-entry-page .ait-entry-heading .ait-up {
+    font-size: 10px !important;
+  }
+}
+/* Compact Trade Parameters */
+.ait-ai-entry-page .ait-panel label {
+  font-size: 11px !important;
+}
+
+.ait-ai-entry-page .ait-panel input {
+  font-size: 13px !important;
+  min-height: 32px !important;
+  height: 32px !important;
+}
+
+.ait-ai-entry-page .ait-value-green {
+  color: #22c55e !important;
+}
+
+.ait-ai-entry-page .ait-value-red {
+  color: #ef4444 !important;
+}
+
+.ait-ai-entry-page .ait-value-orange {
+  color: #f59e0b !important;
+}
+/* TRADE SETUP COMPACT DESIGN */
+
+.ait-ai-entry-page .ait-panelhead .ait-paper {
+  color: #22c55e !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  white-space: nowrap;
+}
+
+.ait-ai-entry-page .ait-panel label {
+  font-size: 11px !important;
+  margin-bottom: 4px !important;
+}
+
+.ait-ai-entry-page .ait-panel select,
+.ait-ai-entry-page .ait-panel input {
+  font-size: 12px !important;
+  min-height: 32px !important;
+  height: 32px !important;
+}
+
+.ait-ai-entry-page .ait-panel select option {
+  font-size: 12px !important;
+}
+
+.ait-ai-entry-page .ait-side button {
+  font-size: 11px !important;
+}
+
+/* =====================================
+   TRADE DETAILS — COMPACT PROFESSIONAL UI
+===================================== */
+
+/* Compact BTC / SELL heading */
+.ait-trade-detail-overlay .ait-detail-heading-compact {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  margin: 3px 0 !important;
+  padding: 3px 0 !important;
+  min-height: 32px !important;
+}
+
+.ait-detail-heading-compact .ait-detail-asset-info {
+  display: flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+  min-width: 0;
+}
+
+.ait-detail-heading-compact .ait-detail-asset-info h2 {
+  font-size: 15px !important;
+  line-height: 1.2 !important;
+  margin: 0 !important;
+}
+
+.ait-detail-heading-compact > b {
+  font-size: 10px !important;
+  padding: 4px 7px !important;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+/* Compact OHLCV information */
+.ait-trade-detail-overlay .ait-chart-ohlc {
+  display: grid !important;
+  grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+  gap: 4px !important;
+  width: 100%;
+  min-width: 0;
+}
+
+.ait-trade-detail-overlay .ait-chart-ohlc > div {
+  min-width: 0;
+  padding: 5px 3px !important;
+  border-radius: 6px;
+  background: rgba(255,255,255,0.045);
+  overflow: hidden;
+}
+
+.ait-trade-detail-overlay .ait-chart-ohlc small {
+  display: block;
+  font-size: 8px !important;
+  line-height: 1.2 !important;
+  color: #94a3b8 !important;
+  margin-bottom: 3px !important;
+  white-space: nowrap;
+}
+
+.ait-trade-detail-overlay .ait-chart-ohlc strong {
+  display: block;
+  font-size: 10px !important;
+  line-height: 1.25 !important;
+  font-weight: 700 !important;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* TIME, OPEN, CLOSE and VOLUME */
+.ait-trade-detail-overlay .ait-chart-ohlc > div:nth-child(1) strong,
+.ait-trade-detail-overlay .ait-chart-ohlc > div:nth-child(2) strong,
+.ait-trade-detail-overlay .ait-chart-ohlc > div:nth-child(5) strong,
+.ait-trade-detail-overlay .ait-chart-ohlc > div:nth-child(6) strong {
+  color: #60a5fa !important;
+}
+
+/* Smaller Floating P/L card */
+.ait-trade-detail-overlay .ait-floating-panel-compact {
+  padding: 7px !important;
+  margin: 5px 0 !important;
+  border-radius: 10px !important;
+  gap: 5px !important;
+}
+
+.ait-floating-panel-compact .ait-panelhead {
+  margin: 0 0 5px !important;
+  min-height: 22px !important;
+}
+
+.ait-floating-panel-compact .ait-panelhead h2 {
+  font-size: 12px !important;
+  margin: 0 !important;
+}
+
+.ait-floating-panel-compact .ait-panelhead b {
+  font-size: 13px !important;
+  font-weight: 800 !important;
+}
+
+/* Compact close position button and helper text */
+.ait-trade-detail-overlay .ait-detail-close-actions {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px !important;
+  margin: 7px 0 10px !important;
+}
+
+.ait-detail-close-actions .ait-close-red-button {
+  width: auto !important;
+  min-width: 145px !important;
+  min-height: 32px !important;
+  height: 32px !important;
+  padding: 5px 16px !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+}
+
+.ait-detail-close-actions small {
+  display: block;
+  color: #f87171 !important;
+  font-size: 10px !important;
+  line-height: 1.3 !important;
+  text-align: center;
+}
+
+/* Mobile adjustments */
+@media (max-width: 600px) {
+  .ait-trade-detail-overlay .ait-detail-heading-compact {
+    min-height: 27px !important;
+    margin: 2px 0 !important;
+    padding: 2px 0 !important;
+  }
+
+  .ait-detail-heading-compact .ait-detail-asset-info h2 {
+    font-size: 13px !important;
+  }
+
+  .ait-detail-heading-compact > b {
+    font-size: 9px !important;
+    padding: 3px 6px !important;
+  }
+
+  .ait-trade-detail-overlay .ait-chart-ohlc {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 4px !important;
+  }
+
+  .ait-trade-detail-overlay .ait-chart-ohlc > div {
+    padding: 4px !important;
+  }
+
+  .ait-trade-detail-overlay .ait-chart-ohlc small {
+    font-size: 8px !important;
+  }
+
+  .ait-trade-detail-overlay .ait-chart-ohlc strong {
+    font-size: 10px !important;
+  }
+
+  .ait-trade-detail-overlay .ait-floating-panel-compact {
+    padding: 6px !important;
+    margin: 4px 0 !important;
+  }
+
+  .ait-floating-panel-compact .ait-panelhead h2 {
+    font-size: 11px !important;
+  }
+
+  .ait-floating-panel-compact .ait-panelhead b {
+    font-size: 12px !important;
+  }
+
+  .ait-detail-close-actions .ait-close-red-button {
+    min-width: 135px !important;
+    min-height: 29px !important;
+    height: 29px !important;
+    font-size: 10px !important;
+  }
+
+  .ait-detail-close-actions small {
+    font-size: 9px !important;
+  }
+}
+/* ================================
+   TRADE CLOSED REPORT
+================================ */
+
+.ait-closed-report-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(3, 7, 18, 0.88);
+  backdrop-filter: blur(8px);
+  overflow-y: auto;
+}
+
+.ait-closed-report {
+  width: min(760px, 100%);
+  max-height: 92vh;
+  overflow-y: auto;
+  padding: 25px;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 18px;
+  background: #101827;
+  color: #e5edf8;
+  box-shadow: 0 25px 90px rgba(0, 0, 0, 0.55);
+}
+
+.ait-closed-report-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+.ait-closed-report-kicker {
+  color: #94a3b8;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.ait-closed-report-header h2 {
+  margin: 6px 0 0;
+  color: #f8fafc;
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.ait-closed-report-x {
+  width: 36px;
+  height: 36px;
+  border: 1px solid #334155;
+  border-radius: 9px;
+  background: #1e293b;
+  color: #cbd5e1;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.ait-closed-report-result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 23px 10px;
+  margin: 18px 0;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 13px;
+  background: rgba(30, 41, 59, 0.55);
+}
+
+.ait-closed-report-result small {
+  color: #94a3b8;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.ait-closed-report-result strong {
+  font-size: clamp(30px, 6vw, 42px);
+  font-weight: 900;
+}
+
+.ait-closed-report-result span {
+  color: #94a3b8;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.ait-closed-report-section {
+  margin-top: 19px;
+}
+
+.ait-closed-report-section h3 {
+  margin: 0 0 11px;
+  color: #93c5fd;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 1.2px;
+}
+
+.ait-closed-report-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.ait-closed-report-grid > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  padding: 11px 12px;
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  border-radius: 9px;
+  background: rgba(30, 41, 59, 0.48);
+}
+
+.ait-closed-report-grid small {
+  color: #94a3b8;
+  font-size: 10px;
+}
+
+.ait-closed-report-grid strong {
+  overflow-wrap: anywhere;
+  color: #e2e8f0;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.ait-closed-report-success {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 20px;
+  padding: 14px;
+  border: 1px solid rgba(34, 197, 94, 0.28);
+  border-radius: 10px;
+  background: rgba(22, 101, 52, 0.13);
+}
+
+.ait-closed-report-success strong {
+  color: #4ade80;
+  font-size: 14px;
+}
+
+.ait-closed-report-success span {
+  color: #a7b6c9;
+  font-size: 11px;
+}
+
+.ait-closed-report-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.ait-closed-report-actions button {
+  flex: 1;
+  min-height: 43px;
+  border: 0;
+  border-radius: 9px;
+  background: #16a34a;
+  color: white;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+}
+
+.ait-closed-report-actions .ait-closed-report-dismiss {
+  border: 1px solid #475569;
+  background: #1e293b;
+  color: #cbd5e1;
+}
+
+@media (max-width: 600px) {
+  .ait-closed-report-overlay {
+    padding: 9px;
+    align-items: flex-start;
+  }
+
+  .ait-closed-report {
+    max-height: 96vh;
+    padding: 16px;
+    border-radius: 13px;
+  }
+
+  .ait-closed-report-grid {
+    gap: 7px;
+  }
+
+  .ait-closed-report-grid > div {
+    padding: 9px;
+  }
+
+  .ait-closed-report-grid strong {
+    font-size: 11px;
+  }
+
+  .ait-closed-report-actions {
+    flex-direction: column;
+  }
+}
+/* MARKET AI SIGNAL CARDS */
+.ait-feed-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.ait-feed-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 14px;
+  background: rgba(15, 23, 42, 0.62);
+}
+
+.ait-feed-coin {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.ait-feed-coin > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.ait-feed-coin strong {
+  color: #f1f5f9;
+  font-size: 13px;
+}
+
+.ait-feed-coin small,
+.ait-feed-signal small {
+  color: #94a3b8;
+  font-size: 10px;
+}
+
+.ait-feed-signal {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+  text-align: right;
+}
+
+.ait-feed-signal b {
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.4px;
+}
+
+.ait-signal-buy {
+  color: #22c55e !important;
+}
+
+.ait-signal-sell {
+  color: #ef4444 !important;
+}
+
+.ait-signal-wait {
+  color: #fbbf24 !important;
+}
+
+@media (max-width: 600px) {
+  .ait-feed-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ait-feed-item {
+    padding: 12px;
+  }
+}
+.ait-legend-bull {
+  color: #22c55e;
+}
+
+.ait-legend-bear {
+  color: #ef4444;
+}
+
+.ait-legend-ema20 {
+  color: #f5c451;
+}
+
+.ait-legend-ema50 {
+  color: #38bdf8;
+}
+
+.ait-legend-bb {
+  color: #a78bfa;
+}
+
+.ait-legend-price {
+  color: #ffffff;
+}
+
+.ait-chart-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  padding: 10px 4px;
+  font-size: 11px;
+  font-weight: 700;
+}
+.ait-indicator-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.ait-indicator-legend-item i {
+  display: inline-block;
+  width: 17px;
+  height: 3px;
+  border-radius: 5px;
+}
+.ait-indicator-title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 800;
+}
+
+.ait-rsi-icon {
+  color: #a78bfa;
+  font-size: 20px;
+}
+
+.ait-macd-icon {
+  color: #38bdf8;
+  font-size: 20px;
+}
+/* CHART DRAWING TOOLBAR */
+.ait-drawing-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px 0;
+}
+
+.ait-drawing-toolbar > span {
+  color: #f5c451;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  margin-right: 5px;
+}
+
+.ait-drawing-toolbar button {
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  border-radius: 8px;
+  padding: 8px 12px;
+  background: rgba(30, 41, 59, 0.75);
+  color: #cbd5e1;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.ait-drawing-toolbar button:hover {
+  border-color: #f5c451;
+  color: #f5c451;
+  background: rgba(245, 196, 81, 0.09);
+}
+
+.ait-drawing-toolbar button.active {
+  color: #111827;
+  background: #f5c451;
+  border-color: #f5c451;
+  box-shadow: 0 0 12px rgba(245, 196, 81, 0.2);
+}
+
+.ait-drawing-toolbar small {
+  color: #94a3b8;
+  font-size: 10px;
+}
+/* MARKET COIN ICONS */
+.ait-coin-mark {
+  display: inline-flex;
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--coin-color) 45%, transparent);
+  background: color-mix(in srgb, var(--coin-color) 13%, #111827);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--coin-color) 15%, transparent);
+}
+
+.ait-coin-mark img {
+  display: block;
+  width: 23px;
+  height: 23px;
+  object-fit: contain;
+}
+
+.ait-coin-fallback {
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  color: var(--coin-color);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: -0.3px;
+}
+/* MOBILE CHART AND MARKET RESPONSIVE */
+@media (max-width: 768px) {
+  .ait-panelhead {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .ait-tf {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    max-width: 100%;
+  }
+
+  .ait-chart-ohlc {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px 8px;
+  }
+
+  .ait-chart-ohlc > div {
+    min-width: 0;
+  }
+
+  .ait-chart-ohlc small {
+    display: block;
+    font-size: 9px;
+  }
+
+  .ait-chart-ohlc strong {
+    display: block;
+    overflow-wrap: anywhere;
+    font-size: 11px;
+  }
+
+  .ait-drawing-toolbar {
+    gap: 7px;
+  }
+
+  .ait-drawing-toolbar button {
+    padding: 8px 9px;
+    font-size: 10px;
+  }
+
+  .ait-chart-footer,
+  .ait-legend {
+    flex-wrap: wrap;
+    gap: 8px 12px;
+  }
+
+  .ait-indicator-chart .ait-chart {
+    overflow: hidden;
+  }
+}
+
+@media (max-width: 420px) {
+  .ait-chart-ohlc {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ait-feed-item {
+    gap: 8px;
+  }
+
+  .ait-feed-coin strong {
+    font-size: 12px;
+  }
+
+  .ait-feed-signal b {
+    font-size: 11px;
+  }
+}
+/* GOLD XAU COIN ICON */
+.ait-root .ait-coin-mark-gold {
+  background: radial-gradient(
+    circle at 30% 25%,
+    #fff2bd 0%,
+    #f5d477 28%,
+    #d6a638 62%,
+    #8f6015 100%
+  ) !important;
+  border: 2px solid #f5d477;
+  color: #382400 !important;
+  box-shadow:
+    0 0 0 2px rgba(214, 173, 85, 0.18),
+    0 0 14px rgba(214, 173, 85, 0.45) !important;
+}
+
+.ait-root .ait-coin-mark-gold .ait-coin-fallback {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  color: #382400 !important;
+  font-size: 13px !important;
+  font-weight: 1000;
+  letter-spacing: -0.5px;
+  text-shadow: 0 1px 1px rgba(255, 255, 255, 0.35);
+}
+
+.ait-root .ait-coin-mark-gold img {
+  display: none !important;
+}
+/* =========================================
+   PREMIUM AI NAVIGATION BUTTON DESIGN
+========================================= */
+
+.ait-mobile-back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 11px 20px;
+  margin: 10px 0 18px;
+
+  color: #f5d77a;
+  background: linear-gradient(
+    135deg,
+    rgba(212, 168, 75, 0.18),
+    rgba(30, 35, 48, 0.95)
+  );
+
+  border: 1px solid rgba(230, 190, 95, 0.55);
+  border-radius: 12px;
+
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+
+  cursor: pointer;
+  box-shadow:
+    0 4px 15px rgba(0, 0, 0, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+
+  transition: all 0.22s ease;
+}
+
+.ait-mobile-back:hover {
+  color: #171717;
+  background: linear-gradient(135deg, #ffe49a, #c99a38);
+  border-color: #ffe49a;
+  transform: translateY(-2px);
+  box-shadow: 0 7px 20px rgba(212, 168, 75, 0.25);
+}
+
+.ait-mobile-back:active {
+  transform: scale(0.97);
+}
+
+/* AI MENU BUTTONS */
+
+.ait-nav-item {
+  position: relative;
+  overflow: hidden;
+
+  border: 1px solid rgba(212, 168, 75, 0.16);
+  border-radius: 12px;
+
+  background: linear-gradient(
+    135deg,
+    rgba(31, 37, 51, 0.96),
+    rgba(17, 22, 33, 0.98)
+  );
+
+  color: #dce3ef;
+  transition: all 0.22s ease;
+}
+
+.ait-nav-item:hover {
+  color: #ffe49a;
+  border-color: rgba(230, 190, 95, 0.65);
+  background: linear-gradient(
+    135deg,
+    rgba(83, 66, 35, 0.65),
+    rgba(25, 30, 42, 0.98)
+  );
+
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+.ait-nav-item.active {
+  color: #ffe49a;
+  border-color: #d8ad50;
+
+  background: linear-gradient(
+    135deg,
+    rgba(151, 111, 35, 0.35),
+    rgba(35, 38, 48, 0.98)
+  );
+
+  box-shadow:
+    0 0 0 1px rgba(216, 173, 80, 0.12),
+    0 5px 18px rgba(212, 168, 75, 0.12);
+}
+
+.ait-nav-item:active {
+  transform: scale(0.98);
+}
+
+.ait-nav-item:focus-visible,
+.ait-mobile-back:focus-visible {
+  outline: 2px solid #f5d77a;
+  outline-offset: 3px;
+}
+
+/* MOBILE BUTTON SIZE */
+
+@media (max-width: 768px) {
+  .ait-mobile-back {
+    width: 100%;
+    min-height: 46px;
+    border-radius: 13px;
+    font-size: 14px;
+  }
+
+  .ait-nav-item {
+    min-height: 52px;
+    padding: 12px 14px;
+  }
+}
+
+/* =========================================
+   IGTRADE - FINAL MOBILE RESPONSIVE OVERRIDES
+   ========================================= */
+
+.ait-root,
+.ait-root * {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.ait-root {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.ait-root img,
+.ait-root svg,
+.ait-root canvas {
+  max-width: 100%;
+}
+
+.ait-root p,
+.ait-root span,
+.ait-root small,
+.ait-root b,
+.ait-root strong,
+.ait-root label,
+.ait-root h1,
+.ait-root h2,
+.ait-root h3 {
+  overflow-wrap: anywhere;
+}
+
+.ait-root button {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.ait-root .ait-panel,
+.ait-root .ait-columns,
+.ait-root .ait-metrics,
+.ait-root .ait-position,
+.ait-root .ait-cash {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.ait-root .ait-tablewrap,
+.ait-root .ait-scanner-tablewrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 600px) {
+  .ait-root {
+    width: 100%;
+    padding: 4px 0 18px;
+    font-size: 12px;
+  }
+
+  .ait-root .ait-panel {
+    width: 100%;
+    padding: 11px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+  }
+
+  .ait-root .ait-columns {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .ait-root .ait-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+  }
+
+  .ait-root .ait-metric {
+    min-height: 82px;
+    padding: 9px;
+  }
+
+  .ait-root .ait-metric strong {
+    font-size: clamp(13px, 4vw, 17px);
+    overflow-wrap: anywhere;
+  }
+
+  .ait-root .ait-panelhead {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .ait-root .ait-tabs {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .ait-root .ait-tabs button {
+    flex-shrink: 0;
+    padding: 8px 10px;
+    font-size: 10px;
+  }
+
+  .ait-root .ait-position {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px;
+  }
+
+  .ait-root .ait-position > div:last-child {
+    max-width: 100%;
+  }
+
+  .ait-root .ait-cash {
+    flex-wrap: wrap;
+    padding: 11px;
+  }
+
+  .ait-root .ait-cash b {
+    font-size: clamp(16px, 5vw, 21px);
+    overflow-wrap: anywhere;
+  }
+
+  .ait-root .ait-row {
+    flex-wrap: wrap;
+    gap: 5px 10px;
+  }
+
+  .ait-root .ait-row > span,
+  .ait-root .ait-row > b {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .ait-root .ait-tools {
+    gap: 9px;
+    flex-wrap: wrap;
+  }
+
+  .ait-root .ait-tools > span {
+    margin-left: 0;
+  }
+
+  .ait-root input:not([type="checkbox"]),
+  .ait-root select {
+    width: 100%;
+    max-width: 100%;
+    min-height: 40px;
+    font-size: 12px;
+  }
+
+  .ait-root .ait-primary,
+  .ait-root .ait-smallbtn {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  /* Tables: fit available phone width */
+  .ait-root .ait-tablewrap table,
+  .ait-root .ait-scanner-tablewrap table {
+    width: 100% !important;
+    min-width: 100% !important;
+    table-layout: fixed !important;
+  }
+
+  .ait-root .ait-tablewrap th,
+  .ait-root .ait-tablewrap td,
+  .ait-root .ait-scanner-tablewrap th,
+  .ait-root .ait-scanner-tablewrap td {
+    padding: 6px 3px !important;
+    font-size: 9px !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+    line-height: 1.3;
+  }
+
+  .ait-root .ait-tablewrap td b,
+  .ait-root .ait-tablewrap td small,
+  .ait-root .ait-scanner-tablewrap td b,
+  .ait-root .ait-scanner-tablewrap td small {
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+  }
+
+  .ait-root .ait-signal {
+    min-width: 0;
+    padding: 4px 5px;
+    font-size: 8px;
+    letter-spacing: 0;
+  }
+
+  .ait-root .ait-indicators {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .ait-root .ait-indicators > div {
+    padding: 8px;
+  }
+
+  .ait-root .ait-indicators b {
+    font-size: 12px;
+    overflow-wrap: anywhere;
+  }
+
+  .ait-root .ait-chart {
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  .ait-root .ait-chart svg {
+    width: 100%;
+    height: auto;
+  }
+}
+
+/* Trade details and portal screens */
+.ait-trade-detail-screen,
+.ait-trade-detail-overlay,
+.ait-trade-modal-backdrop {
+  box-sizing: border-box;
+}
+
+.ait-trade-detail-screen *,
+.ait-trade-detail-overlay *,
+.ait-trade-modal-backdrop * {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+@media (max-width: 600px) {
+  .ait-trade-detail-screen,
+  .ait-trade-detail-overlay {
+    width: 100%;
+    max-width: 100vw;
+    overflow-x: hidden;
+    padding: 10px !important;
+  }
+
+  .ait-trade-detail-screen .ait-columns,
+  .ait-trade-detail-overlay .ait-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ait-trade-modal-backdrop {
+    padding: 8px !important;
+    overflow-y: auto;
+  }
+}
