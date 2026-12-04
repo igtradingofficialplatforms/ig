@@ -1,59 +1,104 @@
 
-  <!doctype html>
-  <html lang="en">
-    <head>
-      <meta charset="UTF-8" />
-      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-      <meta name="theme-color" content="#0b0b0d" />
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b0b0d" />
 
-      <!-- SEO -->
-      <meta
-        name="description"
-        content="IGtrade is a trading dashboard where users can explore market activity, monitor trades and manage their trading accounts."
+    <!-- SEO -->
+    <meta
+      name="description"
+      content="IGtrade is a trading dashboard where users can explore market activity, monitor trades and manage their trading accounts."
+    />
+
+    <meta
+      http-equiv="Cache-Control"
+      content="no-cache, no-store, must-revalidate"
+    />
+
+    <title>IGtrade — Trading Platform</title>
+
+    <!-- IGtrade Browser Logo -->
+    <link rel="icon" type="image/svg+xml" href="/igtrade-icon.svg" />
+    <link rel="apple-touch-icon" href="/ig-logo.png" />
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/manifest.webmanifest" />
+
+    <!-- Telegram / Facebook / Discord Preview -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="IGtrade" />
+    <meta property="og:title" content="IGtrade — Trading Platform" />
+    <meta
+      property="og:description"
+      content="Welcome to IGtrade. Explore our trading platform, monitor market activity and manage your trading dashboard."
+    />
+    <meta
+      property="og:image"
+      content="https://igtradeplatforms.vercel.app/ig-logo.png"
+    />
+    <meta property="og:image:width" content="1733" />
+    <meta property="og:image:height" content="907" />
+    <meta
+      property="og:url"
+      content="https://igtradeplatforms.vercel.app/"
+    />
+
+    <!-- Twitter Preview -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="IGtrade — Trading Platform" />
+    <meta
+      name="twitter:description"
+      content="Welcome to IGtrade. Explore our trading platform, monitor market activity and manage your trading dashboard."
+    />
+    <meta
+      name="twitter:image"
+      content="https://igtradeplatforms.vercel.app/ig-logo.png"
+    />
+
+    <!-- Meta Facebook Pixel -->
+    <script>
+      !function(f,b,e,v,n,t,s)
+      {
+        if(f.fbq)return;
+        n=f.fbq=function(){
+          n.callMethod ?
+          n.callMethod.apply(n,arguments) : n.queue.push(arguments)
+        };
+        if(!f._fbq)f._fbq=n;
+        n.push=n;
+        n.loaded=!0;
+        n.version='2.0';
+        n.queue=[];
+        t=b.createElement(e);
+        t.async=!0;
+        t.src=v;
+        s=b.getElementsByTagName(e)[0];
+        s.parentNode.insertBefore(t,s)
+      }(window,document,'script',
+      'https://connect.facebook.net/en_US/fbevents.js');
+
+      fbq('init', '1845953030057453');
+      fbq('track', 'PageView');
+    </script>
+    <!-- End Meta Pixel -->
+  </head>
+
+  <body>
+    <!-- Meta Pixel NoScript -->
+    <noscript>
+      <img
+        height="1"
+        width="1"
+        style="display:none"
+        src="https://www.facebook.com/tr?id=1845953030057453&ev=PageView&noscript=1"
+        alt=""
       />
+    </noscript>
 
-      <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <div id="root"></div>
 
-      <title>IGtrade — Trading Platform</title>
-
-      <!-- IGtrade Browser Logo -->
-      <link rel="icon" type="image/svg+xml" href="/igtrade-icon.svg" />
-      <link rel="apple-touch-icon" href="/ig-logo.png" />
-
-      <!-- PWA Manifest -->
-      <link rel="manifest" href="/manifest.webmanifest" />
-
-      <!-- Telegram / Facebook / Discord Preview -->
-      <meta property="og:type" content="website" />
-      <meta property="og:site_name" content="IGtrade" />
-      <meta property="og:title" content="IGtrade — Trading Platform" />
-      <meta
-        property="og:description"
-        content="Welcome to IGtrade. Explore our trading platform, monitor market activity and manage your trading dashboard."
-      />
-      <meta
-        property="og:image"
-        content="https://igtradeplatforms.vercel.app/ig-logo.png"
-      />
-      <meta property="og:image:width" content="1733" />
-      <meta property="og:image:height" content="907" />
-      <meta property="og:url" content="https://igtradeplatforms.vercel.app/" />
-
-      <!-- Twitter Preview -->
-      <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content="IGtrade — Trading Platform" />
-      <meta
-        name="twitter:description"
-        content="Welcome to IGtrade. Explore our trading platform, monitor market activity and manage your trading dashboard."
-      />
-      <meta
-        name="twitter:image"
-        content="https://igtradeplatforms.vercel.app/ig-logo.png"
-      />
-    </head>
-
-    <body>
-      <div id="root"></div>
-      <script type="module" src="/src/main.jsx"></script>
-    </body>
-  </html>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
