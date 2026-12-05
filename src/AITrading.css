@@ -9142,3 +9142,45 @@
     overflow-y: auto;
   }
 }
+
+.ait-close-all-mobile {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .ait-close-all-mobile {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: calc(14px + env(safe-area-inset-bottom));
+    width: calc(100% - 24px);
+    max-width: 520px;
+    min-height: 58px;
+    margin: 0 auto;
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 11px;
+    border: 1px solid #ff7777;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #ef4444, #991b1b);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+    box-shadow: 0 7px 25px rgba(220, 38, 38, 0.45);
+    cursor: pointer;
+  }
+
+  .ait-close-all-mobile:disabled {
+    background: #555;
+    opacity: 0.8;
+    cursor: not-allowed;
+  }
+
+  .ait-close-all-icon {
+    font-size: 21px;
+    font-weight: 900;
+  }
+}

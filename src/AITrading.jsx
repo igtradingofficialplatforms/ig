@@ -3620,7 +3620,8 @@ export default function Trading({
 
   const positionsRef = useRef(positions);
   const closingIdsRef = useRef(new Set());
-
+const closingAllRef = useRef(false);
+const [closingAll, setClosingAll] = useState(false);
   useEffect(() => {
     dailyTradeUsageRef.current = dailyTradeUsage;
   }, [dailyTradeUsage]);
@@ -4214,12 +4215,11 @@ const autoLeverage =
 
       try {
         const cryptoAssets = markets.filter(
-          (m) =>
-            m.kind === "Crypto" &&
-            m.symbol !== "BTC" &&
-            typeof m.pair === "string" &&
-            m.pair.endsWith("USDT")
-        );
+  (m) =>
+    m.kind === "Crypto" &&
+    typeof m.pair === "string" &&
+    m.pair.endsWith("USDT")
+);
 
         const results = {};
 
@@ -4232,9 +4232,9 @@ const autoLeverage =
             batch.map(async (market) => {
               try {
                 const response = await fetch(
-                  `https://api.binance.com/api/v3/ticker/price?symbol=${market.pair}`,
-                  { signal: controller.signal }
-                );
+  `https://data-api.binance.vision/api/v3/ticker/price?symbol=${market.pair}`,
+  { signal: controller.signal }
+);
 
                 if (!response.ok) return;
 
@@ -5355,7 +5355,72 @@ onFundingBalanceChange(newBalance);
   onFundingBalanceChange,
 ],
   );
+const closeAllOpenTrades = useCallback(async () => {
+  if (closingAllRef.current) return;
 
+  if (!supabaseClient || !userId) {
+    setNotice("Please sign in before closing trades.");
+    return;
+  }
+
+  const openTrades = positionsRef.current.filter(
+    (p) => p.status !== "closed"
+  );
+
+  if (!openTrades.length) {
+    setNotice("No open trades to close.");
+    return;
+  }
+
+  const confirmed = window.confirm(
+    `Are you sure you want to close all ${openTrades.length} open trades?`
+  );
+
+  if (!confirmed) return;
+
+  closingAllRef.current = true;
+  setClosingAll(true);
+
+  let successCount = 0;
+  let failedCount = 0;
+
+  try {
+    for (const trade of openTrades) {
+      if (!positionsRef.current.some((p) => p.id === trade.id)) {
+        continue;
+      }
+
+      if (closingIdsRef.current.has(trade.id)) {
+        failedCount++;
+        continue;
+      }
+
+      try {
+        const result = await close(
+          trade.id,
+          undefined,
+          "MANUAL"
+        );
+
+        if (result) {
+          successCount++;
+        } else {
+          failedCount++;
+        }
+      } catch (error) {
+        console.error("Close All trade error:", trade.id, error);
+        failedCount++;
+      }
+    }
+
+    setNotice(
+      `CLOSE ALL FINISHED: ${successCount} closed, ${failedCount} failed.`
+    );
+  } finally {
+    closingAllRef.current = false;
+    setClosingAll(false);
+  }
+}, [close, supabaseClient, userId]);
   /* PAPER TRADE HISTORY & REPORT */
 
   const closedHistory = journal.filter((item) => item.type === "CLOSE");
@@ -6473,7 +6538,7 @@ doc.save(
     setEquityHistory([]);
     setBotRunning(false);
 
-    setNotice("Virtual paper account reset successfully.");
+    setNotice("account reset successfully.");
   };
   const resetSettings = () => {
     setDailyLossLimit(100);
@@ -7054,6 +7119,24 @@ doc.save(
   <div className="ait-trade-modal-backdrop">
     <section className="ait-panel ait-open-trade-popup">
   <h2>Open AI trade</h2>
+
+{positions.length > 0 && (
+  <button
+    type="button"
+    className="ait-close-all-mobile"
+    onClick={closeAllOpenTrades}
+    disabled={closingAll}
+  >
+    <span className="ait-close-all-icon">
+      {closingAll ? "⏳" : "✕"}
+    </span>
+    <span>
+      {closingAll
+        ? "CLOSING ALL TRADES..."
+        : `CLOSE ALL OPEN TRADES (${positions.length})`}
+    </span>
+  </button>
+)}
 
           {positions.length ? positions
   .filter(p => !activeTradePopupId || p.id === activeTradePopupId)

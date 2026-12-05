@@ -92,10 +92,13 @@ async function subscribeToIGtradePush() {
       throw new Error('Supabase is not configured.');
     }
 
-    if (!('serviceWorker' in navigator) ||
-        !('PushManager' in window)) {
-      throw new Error('Push notifications are not supported by this browser.');
-    }
+    if (
+  typeof navigator === 'undefined' ||
+  !navigator.serviceWorker ||
+  typeof window.PushManager === 'undefined'
+) {
+  throw new Error('Push notifications are not supported by this browser.');
+}
 
     const publicKey = import.meta.env.VITE_VAPID_PUBLIC_KEY;
 
@@ -3894,7 +3897,6 @@ if (!stopped) {
 
 // Real-time Binance Kline data for individual crypto charts
 useEffect(() => {
-  if (import.meta.env.DEV) return;
   if (!cryptoMarkets.length) return;
   const symbols = cryptoMarkets.map(m => m.pair.toLowerCase());
 
@@ -4480,7 +4482,13 @@ const refreshAccount = async () => {
       price: livePrices[m.symbol]?.price ?? null,
       change: livePrices[m.symbol]?.change ?? null
     })),
-  ...cryptoMarkets
+
+  ...cryptoMarkets.map(m => ({
+    ...m,
+    ...(livePrices[m.symbol] || {}),
+    price: livePrices[m.symbol]?.price ?? m.price ?? null,
+    change: livePrices[m.symbol]?.change ?? m.change ?? null
+  }))
 ];
   const asset = markets.find(m => m.symbol === selected) || markets[0]
 
@@ -4494,8 +4502,6 @@ const estimatedBuyCrypto =
     : null;
 
 useEffect(() => {
-  if (import.meta.env.DEV) return;
-
   let retryTimer;
   let closed = false;
 
@@ -4599,7 +4605,6 @@ useEffect(() => {
 
   const providerSymbols = {
   USDT: 'USDT/USD',
-  XAU: 'XAU/USD',
   AAPL: 'AAPL',
   NVDA: 'NVDA',
   TSLA: 'TSLA',
@@ -4841,8 +4846,11 @@ const providerSymbols = {
   return () => controller.abort()
 }, [selected, chartTimeframe])
 
-  useEffect(() => {
-  if ('serviceWorker' in navigator) {
+ useEffect(() => {
+  if (
+    typeof navigator !== 'undefined' &&
+    navigator.serviceWorker
+  ) {
     if (import.meta.env.DEV) {
       navigator.serviceWorker.getRegistrations().then((registrations) => {
         registrations.forEach((registration) => registration.unregister());
@@ -4877,7 +4885,7 @@ useEffect(() => {
   let lastPrice = null;
   let isFetching = false;
 
-  const API_URL = 'https://xaus.com/api/v1/spot';
+  const API_URL = 'https://api.gold-api.com/price/XAU';
 
   const updateMarket = async () => {
     if (!active || isFetching) return;
@@ -4894,22 +4902,30 @@ useEffect(() => {
       }
 
       const data = await response.json();
-      const newPrice = Number(data?.spot_usd_oz);
+      const newPrice = Number(data?.price);
       console.log('XAUS Gold API data:', data);
-      if (
-        !Number.isFinite(newPrice) ||
-        newPrice <= 0 ||
-        data?.stale === true ||
-        data?.data_state?.status !== 'fresh'
-      ) {
-        throw new Error('Gold price is stale or unavailable');
-      }
+     if (
+  !Number.isFinite(newPrice) ||
+  newPrice <= 0 ||
+  data?.symbol !== 'XAU'
+) {
+  throw new Error('Gold price is invalid or unavailable');
+}
 
       if (!active) return;
 
       const now = Date.now();
-      const priceTime = Date.parse(data.price_as_of || data.updated_at);
-      const updatedAt = Number.isFinite(priceTime) ? priceTime : now;
+      const priceTime = Date.parse(data.updatedAt);
+
+if (
+  !Number.isFinite(priceTime) ||
+  now - priceTime > 120000 ||
+  priceTime > now + 30000
+) {
+  throw new Error('Gold price timestamp is invalid or stale');
+}
+
+const updatedAt = priceTime;
 
       if (sessionStart === null) {
         sessionStart = newPrice;
@@ -4952,7 +4968,7 @@ trades: null,
     change: ((newPrice - sessionStart) / sessionStart) * 100,
     sessionStartPrice: sessionStart,
     updatedAt,
-    source: 'XAUS Live Gold API',
+    source: 'Gold API Live Spot',
     stale: false
   }
 }));
@@ -5001,7 +5017,7 @@ trades: null,
   };
 
   updateMarket();
-  timer = setInterval(updateMarket, 60000);
+  timer = setInterval(updateMarket, 30000);
 
   return () => {
     active = false;
