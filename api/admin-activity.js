@@ -43,19 +43,42 @@ export default async function handler(req, res) {
      .select('id,user_id,event_type,page_path,country_code,device_type,browser,created_at')
       .order('created_at', { ascending: false })
       .limit(200);
+    // Load latest login country for each user.
+    const { data: loginLogs, error: loginLogsError } = await supabase
+      .from('user_activity_logs')
+      .select('user_id,country_code,created_at')
+      .eq('event_type', 'login')
+      .order('created_at', { ascending: false })
+      .limit(10000);
 
+    if (loginLogsError) {
+      console.error('Login country query failed:', loginLogsError.message);
+      return res.status(500).json({ error: 'Could not load login countries' });
+    }
+
+    const latestLoginByUser = {};
+
+    (loginLogs || []).forEach(item => {
+      if (!latestLoginByUser[item.user_id]) {
+        latestLoginByUser[item.user_id] = {
+          country: item.country_code || 'Unknown',
+          lastLogin: item.created_at
+        };
+      }
+    });
     if (logsError) {
       console.error('Activity query failed:', logsError.message);
       return res.status(500).json({ error: 'Could not load activity' });
     }
 
-    return res.status(200).json({
+   return res.status(200).json({
   success: true,
   activities: (logs || []).map(item => ({
     ...item,
     country: item.country_code,
     device: item.device_type
-  }))
+  })),
+  latestLoginByUser
 });
 
   } catch (error) {

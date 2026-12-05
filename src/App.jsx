@@ -197,32 +197,32 @@ async function trackActivity(eventType, pagePath = null) {
     if (!supabase) return;
 
     const {
-      data: { user },
+      data: { session },
       error: sessionError
-    } = await supabase.auth.getUser();
+    } = await supabase.auth.getSession();
 
-    if (sessionError || !user) return;
+    if (sessionError || !session?.access_token) return;
 
-    const { error } = await supabase
-      .from('user_activity')
-      .insert({
-        user_id: user.id,
-        event_type: eventType,
-        page_path: pagePath
-      });
+    const response = await fetch('/api/track', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${session.access_token}`
+      },
+      body: JSON.stringify({
+        eventType,
+        pagePath,
+        referrer: document.referrer || ''
+      })
+    });
 
-    
-if (error) {
-  console.error('Activity tracking failed:', {
-    message: error.message,
-    code: error.code,
-    details: error.details,
-    hint: error.hint
-  });
-} else {
-  console.log('Activity saved successfully');
-}
+    const result = await response.json();
 
+    if (!response.ok) {
+      console.error('Activity tracking failed:', result.error);
+    } else {
+      console.log('Activity saved successfully:', eventType);
+    }
   } catch (error) {
     console.error('Activity tracking error:', error);
   }
@@ -4453,7 +4453,7 @@ const refreshAccount = async () => {
         setToast(authMode === 'register' ? 'Account created and signed in.' : 'Signed in successfully.')
       }
       if (result.data?.session) {
-                if (authMode !== 'register') await trackActivity('login');
+                await trackActivity(authMode === 'register' ? 'register' : 'login');
         const { data: profile } = await supabase.from('profiles').select('role,virtual_balance,btc_balance,eth_balance,coin_wallets').eq('id', result.data.session.user.id).maybeSingle()
         if (profile?.coin_wallets) {
   setCoinWallets(profile.coin_wallets);

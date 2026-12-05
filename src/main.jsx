@@ -4,7 +4,7 @@ import { createRoot } from 'react-dom/client';
 import App from './App.jsx';
 import './App.css';
 
-if ('serviceWorker' in navigator) {
+if (typeof navigator !== 'undefined' && navigator.serviceWorker) {
   window.addEventListener('load', async () => {
     try {
       await navigator.serviceWorker.register('/sw.js');

@@ -38,7 +38,8 @@ const [noticeSending, setNoticeSending] = useState(false);
   const [search, setSearch] = useState('');
   const [rejectionNotes, setRejectionNotes] = useState({});
   const [advancedRejectionNotes, setAdvancedRejectionNotes] = useState({});
-
+const [latestLoginByUser, setLatestLoginByUser] = useState({});
+const [loginCountryLoading, setLoginCountryLoading] = useState(false);
   const goTo = (page) => {
     setActivePage(page);
     setSearch('');
@@ -102,6 +103,51 @@ const loadDepositAssets = async () => {
 useEffect(() => {
   loadDepositAssets();
 }, [supabase]);
+useEffect(() => {
+  if (!supabase || !adminOpen) return;
+
+  let active = true;
+
+  const loadLoginCountries = async () => {
+    setLoginCountryLoading(true);
+
+    try {
+      const { data: { session }, error: sessionError } =
+        await supabase.auth.getSession();
+
+      if (sessionError || !session?.access_token) {
+        throw new Error('Admin session unavailable.');
+      }
+
+      const response = await fetch('/api/admin-activity', {
+        headers: {
+          Authorization: `Bearer ${session.access_token}`
+        }
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.error || 'Could not load login countries.');
+      }
+
+      if (active) {
+        setLatestLoginByUser(result.latestLoginByUser || {});
+      }
+
+    } catch (error) {
+      console.error('Login country loading failed:', error);
+    } finally {
+      if (active) setLoginCountryLoading(false);
+    }
+  };
+
+  loadLoginCountries();
+
+  return () => {
+    active = false;
+  };
+}, [supabase, adminOpen]);
   const navItems = [
     { name: 'Overview', icon: '⌂' },
     { name: 'Requests', icon: '▤' },
@@ -562,13 +608,13 @@ const toggleDepositAsset = async (asset) => {
             <p>Manage platform activities and demo records</p>
           </div>
         </div>
+        {activePage === 'Settings' && (
 <div className="deposit-admin-manager">
 
   <div className="admin-card-heading">
     <h3>Deposit Asset Management</h3>
     <span className="admin-demo-label">Wallet Settings</span>
   </div>
-
   <p className="admin-help">
     Add cryptocurrency, network, deposit wallet address and QR code.
     Only active assets will appear on the user deposit page.
@@ -764,6 +810,7 @@ const toggleDepositAsset = async (asset) => {
   </div>
 
 </div>
+)}
         <div className="admin-warning">
           <strong>DEMO ONLY:</strong> This dashboard uses virtual values for
           demonstration. It does not process real payments, crypto transfers,
@@ -967,6 +1014,7 @@ const toggleDepositAsset = async (asset) => {
                       <th>Email</th>
                       <th>User ID</th>
                       <th>Virtual Balance</th>
+                      <th>Last Login Country</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -976,6 +1024,11 @@ const toggleDepositAsset = async (asset) => {
                         <td>{m.email || 'N/A'}</td>
                         <td>{m.id || 'N/A'}</td>
                         <td>{money(m.balance)}</td>
+                        <td>
+                        {loginCountryLoading
+                         ? 'Loading...'
+                          : latestLoginByUser[m.id]?.country || 'Unknown'}
+                         </td>
                       </tr>
                     ))}
                   </tbody>
