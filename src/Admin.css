@@ -2324,3 +2324,119 @@
     display: none;
   }
 }
+
+/* =========================================
+   IGTRADE - PREMIUM INDIVIDUAL NOTIFICATION
+========================================= */
+
+.admin-layout .admin-panel-card:has(.field-label) {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(231, 185, 79, .22);
+  background:
+    radial-gradient(ellipse at top right, rgba(231,185,79,.09), transparent 45%),
+    linear-gradient(145deg, #142236, #0c1522);
+}
+
+.admin-layout .admin-panel-card:has(.field-label)::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #e7b94f, #f8d98b, transparent);
+}
+
+.admin-layout .admin-panel-card:has(.field-label) .admin-card-heading h3 {
+  color: #f3d17d;
+  font-size: 16px;
+  letter-spacing: .2px;
+}
+
+.admin-layout .admin-panel-card:has(.field-label) .request-detail {
+  padding: 14px;
+  margin: 15px 0;
+  border: 1px solid rgba(231,185,79,.2);
+  border-radius: 10px;
+  background: rgba(231,185,79,.055);
+}
+
+.admin-layout .admin-panel-card:has(.field-label) .request-detail small {
+  color: #e7b94f;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+}
+
+.admin-layout .admin-panel-card:has(.field-label) .request-detail p {
+  margin-top: 7px;
+  color: #f2f5fa;
+  font-size: 12px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.admin-layout .admin-panel-card:has(.field-label) .field-label {
+  margin-top: 17px;
+  color: #d8c18b;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .5px;
+}
+
+.admin-layout .admin-panel-card:has(.field-label) .text-input {
+  min-height: 45px;
+  border: 1px solid rgba(148,163,184,.2);
+  border-radius: 9px;
+  background: #091321;
+  color: #f3f6fb;
+  transition: .2s ease;
+}
+
+.admin-layout .admin-panel-card:has(.field-label) textarea.text-input {
+  min-height: 115px;
+}
+
+.admin-layout .admin-panel-card:has(.field-label) .text-input::placeholder {
+  color: #66758a;
+}
+
+.admin-layout .admin-panel-card:has(.field-label) .text-input:focus {
+  border-color: #e7b94f;
+  box-shadow: 0 0 0 3px rgba(231,185,79,.09);
+}
+
+.admin-layout .admin-panel-card:has(.field-label) .btn-gold {
+  min-height: 44px;
+  padding: 11px 22px;
+  margin-top: 18px;
+  border-radius: 9px;
+  background: linear-gradient(110deg, #f6d98d, #dba83f);
+  color: #211707;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: .6px;
+  box-shadow: 0 5px 18px rgba(231,185,79,.13);
+}
+
+.admin-layout .admin-panel-card:has(.field-label) .btn-gold:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 7px 22px rgba(231,185,79,.23);
+}
+
+.admin-layout .admin-panel-card:has(.field-label) .btn-gold:disabled {
+  filter: grayscale(.35);
+  opacity: .45;
+}
+
+@media (max-width: 600px) {
+  .admin-layout .admin-panel-card:has(.field-label) {
+    padding: 15px;
+  }
+
+  .admin-layout .admin-panel-card:has(.field-label) .btn-gold {
+    width: 100%;
+  }
+}

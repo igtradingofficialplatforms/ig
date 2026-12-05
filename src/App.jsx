@@ -5729,38 +5729,25 @@ const submitWithdraw = async (e) => {
 }
   }
 };
-
-
-const sendAdminNotification = async (email, title, message) => {
+const sendAdminNotification = async (userId, title, message) => {
   if (!supabase || !isAdmin) {
     setToast('Admin access required.');
     return;
   }
 
-  const cleanEmail = String(email || '').trim().toLowerCase();
+  const cleanUserId = String(userId || '').trim();
   const cleanTitle = String(title || '').trim();
   const cleanMessage = String(message || '').trim();
 
-  if (!cleanEmail || !cleanTitle || !cleanMessage) {
-    setToast('Please fill in all notification fields.');
-    return;
-  }
-
-  const { data: profile, error: findError } = await supabase
-    .from('profiles')
-    .select('id')
-    .ilike('email', cleanEmail)
-    .maybeSingle();
-
-  if (findError || !profile) {
-    setToast('User not found. Check the email address.');
+  if (!cleanUserId || !cleanTitle || !cleanMessage) {
+    setToast('Please select a user and fill in all notification fields.');
     return;
   }
 
   const { error } = await supabase
     .from('notifications')
     .insert({
-      user_id: profile.id,
+      user_id: cleanUserId,
       title: cleanTitle,
       message: cleanMessage,
       type: 'admin_notice'
@@ -6253,60 +6240,44 @@ if (!authSession && !isAdminRoute) {
           No notifications yet.
         </p>
       ) : (
-        notifications.map(n => (
-          <div
-            key={n.id}
-          onClick={() => {
-  setSelectedNotification(n);
-  setNotificationOpen(false);
+        
+notifications.map(n => (
+  <div
+    key={n.id}
+    className={`user-notification-card ${n.is_read ? 'is-read' : 'is-unread'}`}
+    onClick={() => {
+      setSelectedNotification(n);
+      setNotificationOpen(false);
 
-  if (!n.is_read) {
-    markNotificationRead(n.id);
-  }
-}}
-            style={{
-              padding: '12px',
-              marginBottom: '8px',
-              borderRadius: '9px',
-              background: n.is_read ? '#202630' : '#303747',
-              borderLeft: n.is_read
-                ? '3px solid #555'
-                : '3px solid #d8ad55',
-              cursor: 'pointer'
-            }}
-          >
-            <div style={{
-              display: 'flex',
-              justifyContent: 'space-between',
-              gap: '8px'
-            }}>
-              <strong style={{ fontSize: '13px' }}>
-                {n.title}
-              </strong>
+      if (!n.is_read) {
+        markNotificationRead(n.id);
+      }
+    }}
+  >
+    <div className="user-notification-top">
+      <div className="user-notification-heading">
+        <span className="user-notification-icon">
+          {getNotificationStyle(n).icon}
+        </span>
+        <strong>{n.title}</strong>
+      </div>
 
-              {!n.is_read && (
-                <span style={{
-                  color: '#d8ad55',
-                  fontSize: '10px'
-                }}>
-                  NEW
-                </span>
-              )}
-            </div>
+      {!n.is_read && (
+        <span className="user-notification-new">NEW</span>
+      )}
+    </div>
 
-            <p style={{
-              fontSize: '12px',
-              color: '#c5c9d1',
-              margin: '7px 0'
-            }}>
-              {n.message}
-            </p>
+    <p className="user-notification-message">
+      {n.message}
+    </p>
 
-            <small style={{ color: '#89909d' }}>
-              {new Date(n.created_at).toLocaleString()}
-            </small>
-          </div>
-        ))
+    <div className="user-notification-footer">
+      <small>{new Date(n.created_at).toLocaleString()}</small>
+      <span>View details →</span>
+    </div>
+  </div>
+))
+
       )}
 
     </div>

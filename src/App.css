@@ -10719,3 +10719,118 @@ button.withdraw-back-btn:hover {
     height: 18px !important;
   }
 }
+
+/* =====================================
+   IGTRADE PREMIUM USER NOTIFICATIONS
+===================================== */
+
+.user-notification-card {
+  position: relative;
+  padding: 15px !important;
+  margin-bottom: 11px !important;
+  border: 1px solid rgba(231, 185, 79, 0.15);
+  border-radius: 13px !important;
+  background: linear-gradient(145deg, #142236, #0b1422) !important;
+  cursor: pointer;
+  transition: all .22s ease;
+  overflow: hidden;
+}
+
+.user-notification-card:hover {
+  border-color: rgba(231, 185, 79, .55);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .2);
+}
+
+.user-notification-card.is-unread {
+  border-color: rgba(231, 185, 79, .42);
+  background:
+    radial-gradient(ellipse at top right, rgba(231,185,79,.10), transparent 55%),
+    linear-gradient(145deg, #192b40, #0c1726) !important;
+}
+
+.user-notification-card.is-read {
+  opacity: .78;
+}
+
+.user-notification-top,
+.user-notification-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.user-notification-top {
+  justify-content: space-between;
+}
+
+.user-notification-heading {
+  min-width: 0;
+}
+
+.user-notification-heading strong {
+  color: #f3f5f9;
+  font-size: 13px;
+  font-weight: 750;
+  overflow-wrap: anywhere;
+}
+
+.user-notification-icon {
+  width: 37px;
+  height: 37px;
+  min-width: 37px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  background: rgba(231,185,79,.13);
+  color: #e7b94f;
+  font-size: 19px;
+}
+
+.user-notification-new {
+  padding: 5px 9px;
+  border-radius: 20px;
+  background: rgba(231,185,79,.14);
+  color: #f1cb70;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: .8px;
+}
+
+.user-notification-message {
+  margin: 12px 0 !important;
+  color: #b9c5d5 !important;
+  font-size: 12px !important;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.user-notification-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(148,163,184,.12);
+}
+
+.user-notification-footer small {
+  color: #8292a8;
+  font-size: 10px;
+}
+
+.user-notification-footer span {
+  color: #e7b94f;
+  font-size: 10px;
+  font-weight: 750;
+}
+
+@media (max-width: 600px) {
+  .user-notification-card {
+    padding: 12px !important;
+  }
+
+  .user-notification-heading strong {
+    font-size: 12px;
+  }
+}

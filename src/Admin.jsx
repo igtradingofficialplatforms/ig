@@ -31,6 +31,7 @@ export default function AdminPanel({
 }) {
   const [activePage, setActivePage] = useState('Overview');
   const [noticeEmail, setNoticeEmail] = useState('');
+  const [selectedNoticeUserId, setSelectedNoticeUserId] = useState('');
 const [noticeTitle, setNoticeTitle] = useState('');
 const [noticeMessage, setNoticeMessage] = useState('');
 const [noticeSending, setNoticeSending] = useState(false);
@@ -1018,8 +1019,17 @@ const toggleDepositAsset = async (asset) => {
                     </tr>
                   </thead>
                   <tbody>
-                    {filteredMembers.map(m => (
-                      <tr key={m.id}>
+                   {filteredMembers.map(m => (
+  <tr
+    key={m.id}
+    onClick={() => setSelectedNoticeUserId(m.id)}
+    style={{
+      cursor: 'pointer',
+      background: selectedNoticeUserId === m.id
+        ? 'rgba(212, 175, 55, 0.10)'
+        : undefined
+    }}
+  >
                         <td>{m.name || 'Student'}</td>
                         <td>{m.email || 'N/A'}</td>
                         <td>{m.id || 'N/A'}</td>
@@ -1039,7 +1049,68 @@ const toggleDepositAsset = async (asset) => {
                 <div className="empty-state">No users found</div>
               )}
             </section>
+<section className="admin-panel-card">
+  <div className="admin-card-heading">
+    <h3>Send Individual User Notification</h3>
+  </div>
 
+  <p className="admin-help">
+    Select a user from the table above to send a private notification.
+  </p>
+
+  <div className="request-detail">
+    <small>Selected User</small>
+    <p>
+      {members.find(m => m.id === selectedNoticeUserId)?.email ||
+        'No user selected'}
+    </p>
+  </div>
+
+  <label className="field-label">Notification Title</label>
+  <input
+    className="text-input"
+    value={noticeTitle}
+    onChange={e => setNoticeTitle(e.target.value)}
+    placeholder="Enter notification title"
+  />
+
+  <label className="field-label">Message</label>
+  <textarea
+    className="text-input"
+    rows={4}
+    value={noticeMessage}
+    onChange={e => setNoticeMessage(e.target.value)}
+    placeholder="Write your message..."
+  />
+
+  <button
+    className="btn btn-small btn-gold"
+    disabled={
+      noticeSending ||
+      !selectedNoticeUserId ||
+      !noticeTitle.trim() ||
+      !noticeMessage.trim()
+    }
+    onClick={async () => {
+      setNoticeSending(true);
+      try {
+        await sendAdminNotification(
+  selectedNoticeUserId,
+  noticeTitle,
+  noticeMessage
+);
+
+        setNoticeTitle('');
+        setNoticeMessage('');
+        setToast('Notification sent.');
+      } finally {
+        setNoticeSending(false);
+      }
+    }}
+  >
+    {noticeSending ? 'Sending...' : 'Send Notification'}
+  </button>
+</section>
             <section className="admin-panel-card">
               <div className="admin-card-heading">
                 <h3>Manage Virtual Demo Balance</h3>
@@ -1112,54 +1183,6 @@ const toggleDepositAsset = async (asset) => {
             >
               Save support link
             </button>
-<div className="admin-card" style={{ marginTop: 24 }}>
-  <h3>Send User Notification</h3>
-  <p>Send a custom notification to any registered IGTrade user.</p>
-
-  <input
-    type="email"
-    placeholder="User email address"
-    value={noticeEmail}
-    onChange={(e) => setNoticeEmail(e.target.value)}
-  />
-
-  <input
-    type="text"
-    placeholder="Notification title"
-    value={noticeTitle}
-    onChange={(e) => setNoticeTitle(e.target.value)}
-  />
-
-  <textarea
-    placeholder="Write your notification message..."
-    value={noticeMessage}
-    onChange={(e) => setNoticeMessage(e.target.value)}
-    rows={4}
-  />
-
-  <button
-    type="button"
-    disabled={noticeSending}
-    onClick={async () => {
-      setNoticeSending(true);
-      try {
-        await sendAdminNotification(
-          noticeEmail,
-          noticeTitle,
-          noticeMessage
-        );
-        setNoticeEmail('');
-        setNoticeTitle('');
-        setNoticeMessage('');
-      } finally {
-        setNoticeSending(false);
-      }
-    }}
-  >
-    {noticeSending ? 'Sending...' : 'Send Notification'}
-  </button>
-</div>
-
           </section>
         )}
 
