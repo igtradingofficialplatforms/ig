@@ -4129,26 +4129,44 @@ setEthBalance(Number(data.eth_balance || 0));
 
     let active = true;
 
-    const loadMembers = async () => {
-      const { data, error } = await supabase
-        .from('profiles')
-        .select('id, email, display_name, virtual_balance')
-        .order('created_at', { ascending: true });
+    
+const loadMembers = async () => {
+  try {
+    const { data: { session }, error: sessionError } =
+      await supabase.auth.getSession();
 
-      if (!active) return;
+    if (sessionError || !session?.access_token) {
+      console.error('Admin members: No valid session');
+      return;
+    }
 
-      if (error) {
-        console.error('Admin member balance loading failed:', error.message);
-        return;
+    const response = await fetch('/api/admin-members', {
+      method: 'GET',
+      headers: {
+        Authorization: `Bearer ${session.access_token}`
       }
+    });
 
-      setMembers((data || []).map(member => ({
-        id: member.id,
-        email: member.email || '',
-        name: member.display_name || '',
-        balance: Number(member.virtual_balance || 0)
-      })));
-    };
+    const result = await response.json();
+
+    if (!active) return;
+
+    if (!response.ok) {
+      console.error('Admin members API failed:', result.error);
+      return;
+    }
+
+    setMembers((result.members || []).map(member => ({
+      id: member.id,
+      email: member.email || '',
+      name: member.display_name || '',
+      balance: Number(member.virtual_balance || 0)
+    })));
+
+  } catch (error) {
+    console.error('Admin member loading failed:', error);
+  }
+};
 
     loadMembers();
 
