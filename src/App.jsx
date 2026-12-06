@@ -4444,7 +4444,46 @@ const refreshAccount = async () => {
     const rawIdentifier = authIdentifier.trim()
     const identifier = rawIdentifier.includes('@') || rawIdentifier.startsWith('+') ? rawIdentifier : (countryCode ? `${countryCode}${rawIdentifier.replace(/^0+/, '')}` : rawIdentifier)
     if (!identifier || !authPassword) return setToast('Enter your email or phone and password.')
-    if (authMode === 'register') {
+   
+if (identifier.includes('@')) {
+  const email = identifier.trim().toLowerCase();
+
+  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  if (!emailPattern.test(email)) {
+    return setToast('Please enter a valid email address.');
+  }
+
+  const blockedDomains = new Set([
+    'mail.tm',
+    'tempmail.com',
+    'temp-mail.org',
+    '10minutemail.com',
+    'guerrillamail.com',
+    'yopmail.com',
+    'mailinator.com',
+    'getnada.com',
+    'dispostable.com',
+    'throwawaymail.com',
+    'sharklasers.com',
+    'grr.la',
+    'fakeinbox.com',
+    'emailondeck.com',
+    'mohmal.com',
+    'minuteinbox.com',
+    'trashmail.com'
+  ]);
+
+  const emailDomain = email.split('@')[1];
+
+  if (blockedDomains.has(emailDomain)) {
+    return setToast(
+      'Temporary email addresses are not allowed. Please use a permanent email address.'
+    );
+  }
+}
+
+      if (authMode === 'register') {
       if (!rawIdentifier.includes('@') && !rawIdentifier.startsWith('+') && !countryCode) return setToast('Select your phone country code first.')
       if (!authName.trim()) return setToast('Enter your full name.')
       if (authPassword.length < 6) return setToast('Password must contain at least 6 characters.')

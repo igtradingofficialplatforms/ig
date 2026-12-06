@@ -436,11 +436,19 @@ function CorrelationMatrix({ markets = [], liveCandles = {} }) {
   };
 
   return (
-    <section className="ait-panel ait-correlation-panel">
-      <div className="ait-panelhead">
-        <div>
-          <h2>Portfolio Correlation Matrix</h2>
-        </div>
+   <section className="ait-panel ait-correlation-panel">
+  <div className="ait-panelhead">
+    <div className="ait-correlation-heading">
+      <span className="ait-correlation-icon">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+          <circle cx="7" cy="7" r="3" stroke="currentColor" strokeWidth="1.7"/>
+          <circle cx="17" cy="7" r="3" stroke="currentColor" strokeWidth="1.7"/>
+          <circle cx="12" cy="17" r="3" stroke="currentColor" strokeWidth="1.7"/>
+          <path d="M9.5 8.5L10.8 14M14.5 8.5L13.2 14M10 7H14" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
+        </svg>
+      </span>
+      <h2>Portfolio Correlation Matrix</h2>
+    </div>
 
         <b className="ait-paper">RESEARCH</b>
       </div>
@@ -1306,11 +1314,20 @@ function ProTerminal({
       </div>
 
       <section className="ait-panel ait-pro-market-strip">
-        <div className="ait-panelhead">
-          <div>
-            <h3>Crypto Watchlist</h3>
-          </div>
-        </div>
+        
+<div className="ait-panelhead">
+  <div className="ait-crypto-title">
+    <span className="ait-crypto-icon">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+        <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.5"/>
+        <path d="M8 8.5H13.5C16 8.5 16 12 13.5 12H8M8 12H14C17 12 17 15.5 14 15.5H8M10 6.5V17.5M13 6.5V17.5"
+          stroke="currentColor" strokeWidth="1.6"
+          strokeLinecap="round" strokeLinejoin="round"/>
+      </svg>
+    </span>
+    <h3>Crypto Watchlist</h3>
+  </div>
+</div>
         <div className="ait-coin-grid">
           {cryptoMarkets.slice(0, 8).map((m) => {
             const p = Number(
@@ -1343,91 +1360,128 @@ function ProTerminal({
         </div>
       </section>
 
-      <section className="ait-panel">
-        <div className="ait-panelhead">
-          <div>
-            <h3>Multi-chart Layout</h3>
-          </div>
-          <div className="ait-layout-switch">
-            {["1", "2", "2x2"].map((v) => (
-              <button
-                type="button"
-                key={v}
-                className={layout === v ? "active" : ""}
-                onClick={() => setLayout(v)}
-              >
-                {v === "1" ? "1 Chart" : v === "2" ? "2 Charts" : "2 × 2"}
-              </button>
-            ))}
-          </div>
-        </div>
-        <div className={`ait-multi-chart layout-${layout}`}>
-          {chartMarkets.map((m) => {
-            const rows = getRows(m).slice(-48);
-            const vals = rows.map((c) => c.close);
-            const min = Math.min(...vals),
-              max = Math.max(...vals);
-            const path = vals
-              .map(
-                (v, i) =>
-                  `${i ? "L" : "M"}${8 + (i / Math.max(vals.length - 1, 1)) * 284},${76 - ((v - min) / (max - min || 1)) * 62}`,
-              )
-              .join(" ");
-            const live =
-              getMarketCandles(liveCandles, [m.symbol, m.pair, m.ticker])
-                .length >= 3;
-            return (
-              <div className="ait-mini-chart" key={m.symbol}>
-                <div className="ait-mini-head">
-                  <span>
-                    <CoinMark symbol={m.symbol} />
-                    <b>{m.symbol}</b>
-                  </span>
-                  <small className={live ? "ait-up" : "ait-warning"}>
-                    {live ? "LIVE" : "HISTORY / WAITING"}
-                  </small>
-                </div>
-                {vals.length >= 2 ? (
-                  <svg
-                    viewBox="0 0 300 86"
-                    role="img"
-                    aria-label={`${m.symbol} price chart`}
-                  >
-                    <path
-                      d={path}
-                      fill="none"
-                      stroke={vals.at(-1) >= vals[0] ? "#20d99a" : "#ff6475"}
-                      strokeWidth="2.4"
-                    />
-                    <line x1="8" x2="292" y1="80" y2="80" stroke="#344256" />
-                  </svg>
-                ) : (
-                  <div className="ait-empty">AI analysis</div>
-                )}
-                <strong>
-                  {fmt(
-                    Number(
-                      livePrices[m.symbol]?.price ??
-                        livePrices[m.symbol] ??
-                        m.price,
-                    ),
-                    6,
-                  )}
-                </strong>
-              </div>
-            );
-          })}
-        </div>
-      </section>
+     
+<section className="ait-panel ait-xau-layout-panel">
+  <div className="ait-panelhead ait-layout-header">
+    <div className="ait-layout-title">
+      <span className="ait-layout-icon">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+          <rect x="3" y="3" width="18" height="18" rx="4"
+            stroke="currentColor" strokeWidth="1.5"/>
+          <path d="M6.5 15.5L10 12L13 14L18 8.5"
+            stroke="currentColor" strokeWidth="1.8"
+            strokeLinecap="round" strokeLinejoin="round"/>
+          <path d="M15 8.5H18V11.5"
+            stroke="currentColor" strokeWidth="1.5"
+            strokeLinecap="round" strokeLinejoin="round"/>
+        </svg>
+      </span>
+      <h3>Multi-chart Layout</h3>
+    </div>
 
+    <div className="ait-layout-switch">
+      {["1", "2", "2x2"].map((v) => (
+        <button
+          type="button"
+          key={v}
+          className={layout === v ? "active" : ""}
+          onClick={() => setLayout(v)}
+        >
+          {v === "1" ? "1 Chart" : v === "2" ? "2 Charts" : "2 × 2"}
+        </button>
+      ))}
+    </div>
+  </div>
+
+  <div className="ait-multi-chart ait-xau-only-chart">
+    {chartMarkets
+      .filter((m) => m.symbol === "XAU")
+      .map((m) => {
+        const rows = getRows(m).slice(-48);
+        const vals = rows.map((c) => c.close);
+        const min = Math.min(...vals);
+        const max = Math.max(...vals);
+
+        const path = vals
+          .map(
+            (v, i) =>
+              `${i ? "L" : "M"}${8 + (i / Math.max(vals.length - 1, 1)) * 284},${76 - ((v - min) / (max - min || 1)) * 62}`,
+          )
+          .join(" ");
+
+        const live =
+          getMarketCandles(liveCandles, [m.symbol, m.pair, m.ticker])
+            .length >= 3;
+
+        return (
+          <div className="ait-mini-chart ait-xau-mini-chart" key={m.symbol}>
+            <div className="ait-mini-head">
+              <span className="ait-xau-chart-name">
+                <CoinMark symbol={m.symbol} />
+                <b>XAU/USD</b>
+              </span>
+              <small className={live ? "ait-up" : "ait-warning"}>
+                {live ? "LIVE" : "HISTORY / WAITING"}
+              </small>
+            </div>
+
+            {vals.length >= 2 ? (
+              <svg
+                viewBox="0 0 300 86"
+                role="img"
+                aria-label="XAU USD live gold price chart"
+              >
+                <path
+                  d={path}
+                  fill="none"
+                  stroke={vals.at(-1) >= vals[0] ? "#0ecb81" : "#f6465d"}
+                  strokeWidth="2.4"
+                />
+                <line x1="8" x2="292" y1="80" y2="80" stroke="#344256" />
+              </svg>
+            ) : (
+              <div className="ait-empty">Waiting for market data</div>
+            )}
+
+            
+<strong className={
+  vals.length >= 2 && vals.at(-1) >= vals[0]
+    ? "ait-xau-price-up"
+    : "ait-xau-price-down"
+}>
+  {fmt(
+    Number(
+      livePrices[m.symbol]?.price ??
+        livePrices[m.symbol] ??
+        m.price,
+    ),
+    6,
+  )}
+</strong>
+          </div>
+        );
+      })}
+  </div>
+</section>
       <div className="ait-pro-columns">
         <section className="ait-panel">
-          <div className="ait-panelhead">
-            <div>
-              <h3>Order Book / Market Depth</h3>
-            </div>
-            <span className="ait-demo-chip">LIVE AI</span>
-          </div>
+         
+<div className="ait-panelhead ait-depth-header">
+  <div className="ait-depth-title">
+    <span className="ait-depth-icon">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+        <path d="M4 6H20M4 10H16M8 14H20M8 18H20"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"/>
+        <circle cx="6" cy="14" r="1.5" fill="currentColor"/>
+        <circle cx="6" cy="18" r="1.5" fill="currentColor"/>
+      </svg>
+    </span>
+    <h3>Order Book / Market Depth</h3>
+  </div>
+  <span className="ait-demo-chip">LIVE AI</span>
+</div>
           <div className="ait-depth-toolbar">
             <button
               type="button"
@@ -1478,59 +1532,107 @@ function ProTerminal({
             ))}
         </section>
 
-        <section className="ait-panel">
-          <div className="ait-panelhead">
-            <div>
-              <h3>Advanced AI Prediction</h3>
-            </div>
-          </div>
-          <div className={`ait-model-signal ${signalColor}`}>{modelSignal}</div>
-          <div className="ait-row">
-            <span>Selected market</span>
-            <b>{selectedSymbol}</b>
-          </div>
-          <div className="ait-row">
-            <span>EMA 10</span>
-            <b>{fmt(lastFast, 6)}</b>
-          </div>
-          <div className="ait-row">
-            <span>EMA 25</span>
-            <b>{fmt(lastSlow, 6)}</b>
-          </div>
-        </section>
+       
+<section className="ait-panel ait-prediction-panel">
+  <div className="ait-panelhead">
+    <div className="ait-prediction-title">
+      <span className="ait-ai-official-icon">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+          <path d="M12 2.8L14.6 9.4L21.2 12L14.6 14.6L12 21.2L9.4 14.6L2.8 12L9.4 9.4L12 2.8Z"
+            stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round"/>
+          <path d="M18.5 2.5V6.5M16.5 4.5H20.5"
+            stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
+        </svg>
+      </span>
+      <h3>Advanced AI Prediction</h3>
+    </div>
+  </div>
+
+  <div className={`ait-model-signal ait-model-signal-compact ${signalColor}`}>
+    {modelSignal}
+  </div>
+
+  <div className="ait-row ait-market-row">
+    <span>Selected market</span>
+    
+<b className={selectedSymbol === "XAU" ? "ait-gold-market" : ""}>
+  {selectedSymbol === "XAU" && (
+    <svg className="ait-gold-icon" viewBox="0 0 24 24" width="19" height="19" fill="none">
+      <path d="M5 8L8 4H17L20 8L17 19H7L4 8Z"
+        fill="currentColor" fillOpacity=".2"
+        stroke="currentColor" strokeWidth="1.6"
+        strokeLinejoin="round"/>
+      <path d="M5 8H20M8 4L10 8L8 19M17 4L15 8L17 19"
+        stroke="currentColor" strokeWidth="1.2"/>
+    </svg>
+  )}
+  {selectedSymbol}
+</b>
+  </div>
+
+  <div className="ait-row ait-ema-row">
+    <span>EMA 10</span>
+    <b className="ait-ema-value">{fmt(lastFast, 6)}</b>
+  </div>
+
+  <div className="ait-row ait-ema-row">
+    <span>EMA 25</span>
+    <b className="ait-ema-value">{fmt(lastSlow, 6)}</b>
+  </div>
+</section>
       </div>
 
-      <section className="ait-panel">
-        <div className="ait-panelhead">
-          <div>
-            <h3>Advanced Strategy Backtesting</h3>
-          </div>
-          <select
-            value={backtestWindow}
-            onChange={(e) => setBacktestWindow(e.target.value)}
-          >
-            <option value="30">Last 30 candles</option>
-            <option value="100">Last 100 candles</option>
-            <option value="all">All loaded candles</option>
-          </select>
-        </div>
-        <div className="ait-metrics ait-four">
-          <div className="ait-metric">
-            <small>Closed AI TRADE</small>
-            <b>{backtest.trades}</b>
-          </div>
-          <div className="ait-metric">
-            <small>Win rate</small>
-            <b>{fmt(backtest.winRate, 1)}%</b>
-          </div>
-          <div className="ait-metric">
-            <small>Net return estimate</small>
-            <b className={backtest.net >= 0 ? "ait-up" : "ait-down"}>
-              {fmt(backtest.net, 2)}%
-            </b>
-          </div>
-        </div>
-      </section>
+      
+<section className="ait-panel ait-backtest-panel">
+  <div className="ait-panelhead ait-backtest-header">
+    <div className="ait-backtest-title">
+      <span className="ait-backtest-icon">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+          <path d="M4 19V5M4 19H21" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/>
+          <path d="M7 15L11 11L14 13L20 7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+          <path d="M16 7H20V11" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/>
+        </svg>
+      </span>
+      <h3>Advanced Strategy Backtesting</h3>
+    </div>
+
+    <select
+      className="ait-backtest-select"
+      value={backtestWindow}
+      onChange={(e) => setBacktestWindow(e.target.value)}
+    >
+      <option value="30">Last 30 candles</option>
+      <option value="100">Last 100 candles</option>
+      <option value="all">All loaded candles</option>
+    </select>
+  </div>
+
+  <div className="ait-backtest-metrics">
+    <div className="ait-backtest-card">
+      <small>Closed AI Trade</small>
+      <strong className="ait-backtest-number">
+        {backtest.trades}
+      </strong>
+      <span className="ait-backtest-caption">Completed trades</span>
+    </div>
+
+    <div className="ait-backtest-card">
+      <small>Win rate</small>
+      <strong className="ait-backtest-number ait-backtest-green">
+        {fmt(backtest.winRate, 1)}%
+      </strong>
+      <span className="ait-backtest-caption">Winning trades</span>
+    </div>
+
+    <div className="ait-backtest-card">
+      <small>Net return estimate</small>
+      <strong className={`ait-backtest-number ${backtest.net >= 0 ? "ait-backtest-green" : "ait-backtest-red"}`}>
+        {backtest.net > 0 ? "+" : ""}{fmt(backtest.net, 2)}%
+      </strong>
+      <span className="ait-backtest-caption">Estimated performance</span>
+    </div>
+  </div>
+</section>
     </div>
   );
 }
@@ -3159,25 +3261,54 @@ function PerformanceAttribution({ journal = [] }) {
           <span>Across all markets</span>
         </div>
 
-        <div className="ait-metric">
-          <small>Best Market</small>
-          <strong>{report.bestMarket?.symbol || "—"}</strong>
-          <span>
-            {report.bestMarket
-              ? `${report.bestMarket.netPnl >= 0 ? "+" : ""}$${money(report.bestMarket.netPnl)}`
-              : "No closed trades"}
-          </span>
-        </div>
+        
+<div className="ait-metric ait-best-market">
+  <small>Best Market</small>
 
-        <div className="ait-metric">
-          <small>Lowest Market Result</small>
-          <strong>{report.worstMarket?.symbol || "—"}</strong>
-          <span>
-            {report.worstMarket
-              ? `${report.worstMarket.netPnl >= 0 ? "+" : ""}$${money(report.worstMarket.netPnl)}`
-              : "No closed trades"}
-          </span>
-        </div>
+  <strong className="ait-market-symbol">
+    {report.bestMarket?.symbol || "—"}
+  </strong>
+
+  <span
+    className={
+      !report.bestMarket
+        ? "ait-market-neutral"
+        : report.bestMarket.netPnl > 0
+          ? "ait-market-positive"
+          : report.bestMarket.netPnl < 0
+            ? "ait-market-negative"
+            : "ait-market-neutral"
+    }
+  >
+    {report.bestMarket
+      ? `${report.bestMarket.netPnl > 0 ? "+" : report.bestMarket.netPnl < 0 ? "-" : ""}$${money(Math.abs(report.bestMarket.netPnl))}`
+      : "No closed trades"}
+  </span>
+</div>
+
+<div className="ait-metric ait-worst-market">
+  <small>Lowest Market Result</small>
+
+  <strong className="ait-market-symbol">
+    {report.worstMarket?.symbol || "—"}
+  </strong>
+
+  <span
+    className={
+      !report.worstMarket
+        ? "ait-market-neutral"
+        : report.worstMarket.netPnl > 0
+          ? "ait-market-positive"
+          : report.worstMarket.netPnl < 0
+            ? "ait-market-negative"
+            : "ait-market-neutral"
+    }
+  >
+    {report.worstMarket
+      ? `${report.worstMarket.netPnl > 0 ? "+" : report.worstMarket.netPnl < 0 ? "-" : ""}$${money(Math.abs(report.worstMarket.netPnl))}`
+      : "No closed trades"}
+  </span>
+</div>
       </div>
 
       {!report.rows.length ? (
@@ -3194,10 +3325,19 @@ function PerformanceAttribution({ journal = [] }) {
                 <div className="ait-attribution-heading">
                   <div>
                     <strong>{row.symbol}</strong>
-                    <small>
-                      {row.trades} closed trades · {row.wins} wins ·{" "}
-                      {row.losses} losses
-                    </small>
+                    
+<small className="ait-trade-counts">
+  <span className="ait-trades-count">
+    {row.trades} closed trades
+  </span>
+  <span className="ait-wins-count">
+    {row.wins} wins
+  </span>
+  <span className="ait-losses-count">
+    {row.losses} losses
+  </span>
+</small>
+
                   </div>
 
                   <strong
@@ -3220,18 +3360,31 @@ function PerformanceAttribution({ journal = [] }) {
                   />
                 </div>
 
-                <div className="ait-attribution-stats">
-                  <span>Win rate: {money(row.winRate)}%</span>
+                
+<div className="ait-attribution-stats">
+  <span>
+    Win rate:
+    <b className="ait-stat-positive">{money(row.winRate)}%</b>
+  </span>
 
-                  <span>
-                    Average P/L: {row.averagePnl >= 0 ? "+" : ""}$
-                    {money(row.averagePnl)}
-                  </span>
+  <span>
+    Average P/L:
+    <b className={row.averagePnl >= 0 ? "ait-stat-positive" : "ait-stat-negative"}>
+      {row.averagePnl >= 0 ? "+" : ""}${money(row.averagePnl)}
+    </b>
+  </span>
 
-                  <span>Gross profit: ${money(row.grossProfit)}</span>
+  <span>
+    Gross profit:
+    <b className="ait-stat-positive">${money(row.grossProfit)}</b>
+  </span>
 
-                  <span>Gross loss: ${money(row.grossLoss)}</span>
-                </div>
+  <span>
+    Gross loss:
+    <b className="ait-stat-negative">${money(row.grossLoss)}</b>
+  </span>
+</div>
+
               </div>
             );
           })}
@@ -6717,8 +6870,18 @@ doc.save(
 
       {tab === "Strategy Lab" && (
         <div className="ait-columns">
-          <section className="ait-panel">
-            <h2>Strategy laboratory</h2>
+          <section className="ait-panel">     
+<div className="ait-lab-title">
+  <span className="ait-lab-icon">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+      <path d="M9 3H15M10 3V9L5 18C4.3 19.3 5.2 21 6.7 21H17.3C18.8 21 19.7 19.3 19 18L14 9V3"
+        stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/>
+      <path d="M7.5 16H16.5M9 13H15"
+        stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
+    </svg>
+  </span>
+  <h2>Strategy Laboratory</h2>
+</div>
             <p>
               Transparent EMA crossover historical data
             </p>
@@ -6730,9 +6893,21 @@ doc.save(
           </section>
 
           <section className="ait-panel">
-            <h2>Historical Data</h2>
-
-            <div className="ait-metrics ait-two">
+            
+<div className="ait-history-title">
+  <span className="ait-history-icon">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+      <path d="M4 5V19H21"
+        stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/>
+      <path d="M7 15L11 11L14 13L19 7"
+        stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
+      <path d="M16 7H19V10"
+        stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
+    </svg>
+  </span>
+  <h2>Historical Data</h2>
+</div>
+           <div className="ait-metrics ait-two ait-history-metrics">
               {metric("Closed test trades", backtest.trades, "Loaded")}
               {metric("Win rate", `${fmt(backtest.rate, 1)}%`, "Historical")}
               {metric("Net price points", fmt(backtest.pnl, 5), "Before costs")}
@@ -6740,24 +6915,37 @@ doc.save(
             </div>
           </section>
 
-          <div className="ait-callout">
-            <b>Estimated Trading Cost Model</b>
+          
+<div className="ait-callout ait-cost-model">
+  <div className="ait-cost-title">
+    <span className="ait-cost-icon">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+        <rect x="4" y="3" width="16" height="18" rx="3"
+          stroke="currentColor" strokeWidth="1.6"/>
+        <path d="M8 7H16M8 11H9M12 11H13M16 11H16.1M8 15H9M12 15H13M16 15H16.1"
+          stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/>
+        <path d="M8 18H16"
+          stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
+      </svg>
+    </span>
+    <b>Estimated Trading Cost Model</b>
+  </div>
 
-            <div className="ait-row">
-              <span>Fee per side</span>
-              <b>{fmt(Number(feeBps) / 100, 3)}%</b>
-            </div>
+  <div className="ait-row">
+    <span>Fee per side</span>
+    <b>{fmt(Number(feeBps) / 100, 3)}%</b>
+  </div>
 
-            <div className="ait-row">
-              <span>Estimated spread</span>
-              <b>{fmt(Number(spreadBps) / 100, 3)}%</b>
-            </div>
+  <div className="ait-row">
+    <span>Estimated spread</span>
+    <b>{fmt(Number(spreadBps) / 100, 3)}%</b>
+  </div>
 
-            <div className="ait-row">
-              <span>Estimated round-trip cost rate</span>
-              <b>{fmt((Number(feeBps) * 2 + Number(spreadBps)) / 100, 3)}%</b>
-            </div>
-          </div>
+  <div className="ait-row">
+    <span>Estimated round-trip cost rate</span>
+    <b>{fmt((Number(feeBps) * 2 + Number(spreadBps)) / 100, 3)}%</b>
+  </div>
+</div>
         </div>
       )}
      {tab === "Paper Trading" && (
@@ -7610,14 +7798,18 @@ const percent =
             <span className="ait-closed-report-kicker">TRADE EXECUTION REPORT</span>
             <h2>TRADE CLOSED</h2>
           </div>
-          <button
-            type="button"
-            className="ait-closed-report-x"
-            onClick={() => setClosedTradeReport(null)}
-            aria-label="Close report"
-          >
-            ×
-          </button>
+          
+<button
+  type="button"
+  className="ait-closed-report-dismiss"
+  onClick={() => {
+    setClosedTradeReport(null);
+    setTab("Trade");
+  }}
+>
+  CLOSE REPORT
+</button>
+
         </div>
 
         <div className="ait-closed-report-result">
@@ -7737,7 +7929,10 @@ const percent =
           <button
             type="button"
             className="ait-closed-report-dismiss"
-            onClick={() => setClosedTradeReport(null)}
+            onClick={() => {
+  setClosedTradeReport(null);
+  setTab("Trade");
+}}
           >
             CLOSE REPORT
           </button>
@@ -7775,46 +7970,91 @@ const percent =
                     <span>Live journal</span>
                   </div>
                 </div>
+                         
+<section className="ait-panel ait-equity-panel">
+  <div className="ait-panelhead ait-equity-header">
+    <div className="ait-equity-heading">
+      <span className="ait-equity-icon">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+          <path
+            d="M3 3V20H21"
+            stroke="currentColor"
+            strokeWidth="1.7"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M6 15L10 11L13 13L19 6"
+            stroke="currentColor"
+            strokeWidth="1.9"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M15 6H19V10"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      </span>
+      <h2>Portfolio Equity Curve</h2>
+    </div>
 
-                              <section className="ait-panel">
-                  <div className="ait-panelhead">
-                    <h2>Portfolio Equity Curve</h2>
-                    <b>${fmt(equity)}</b>
-                  </div>
+    <b className="ait-equity-value">${fmt(equity)}</b>
+  </div>
 
-                  <p className="ait-disclaimer">Account equity</p>
+  <p className="ait-disclaimer">Account equity</p>
 
-                  <EquityChart history={equityHistory} />
+  <EquityChart history={equityHistory} />
 
-                  <div className="ait-row">
-                    <span>Market</span>
-                    <b>{marketDataQuality}</b>
-                  </div>
-                </section>
-                <section className="ait-panel">
-                  <h2>Portfolio allocation</h2>
+  <div className="ait-equity-market">
+    <span>Market</span>
+    <b>{marketDataQuality}</b>
+  </div>
+</section>           
 
-                  {positions.length ? (
-                    positions.map((p) => (
-                      <div className="ait-position" key={p.id}>
-                        <div>
-                          <b>
-                           {p.symbol} · {p.side === "BUY" ? "BUY / LONG" : "SELL / SHORT"}
-                            <small>{p.tradeCode || "TRADE ID PENDING"}</small>
-                          </b>
-                          <small>{p.tradeCode || "TRADE ID PENDING"}</small>
-                          <small>
-                            {fmt(p.qty, 8)} units · Entry ${fmt(p.entry, 6)}
-                          </small>
-                        </div>
-                        <strong>${fmt(p.amount)}</strong>
-                      </div>
-                    ))
-                  ) : (
-                    <div className="ait-empty">Your portfolio is empty</div>
-                  )}
-                </section>
+<section className="ait-panel">
+  <div className="ait-allocation-title">
+    <span className="ait-allocation-icon">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+        <path
+          d="M11 3.1A9 9 0 1 0 20.9 13H11V3.1Z"
+          stroke="currentColor"
+          strokeWidth="1.7"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M14 3.5A8 8 0 0 1 20.5 10H14V3.5Z"
+          stroke="currentColor"
+          strokeWidth="1.7"
+          strokeLinejoin="round"
+        />
+      </svg>
+    </span>
+    <h2>Portfolio allocation</h2>
+  </div>
 
+  {positions.length ? (
+    positions.map((p) => (
+      <div className="ait-position" key={p.id}>
+        <div>
+          <b>
+            {p.symbol} · {p.side === "BUY" ? "BUY / LONG" : "SELL / SHORT"}
+            <small>{p.tradeCode || "TRADE ID PENDING"}</small>
+          </b>
+          <small>
+            {fmt(p.qty, 8)} units · Entry ${fmt(p.entry, 6)}
+          </small>
+        </div>
+        <strong>${fmt(p.amount)}</strong>
+      </div>
+    ))
+  ) : (
+    <div className="ait-empty">Your portfolio is empty</div>
+  )}
+</section>
                 <section className="ait-panel">
                   <CorrelationMatrix
                     markets={aiMarkets}
@@ -8795,142 +9035,187 @@ const percent =
                     </div>
                   </div>
                 </section>
+                
+<section className="ait-panel ait-market-structure">
+  <div className="ait-market-heading">
+    <div className="ait-market-title">
+      <span className="ait-market-icon">◈</span>
+      <div>
+        <h2>Market Structure</h2>
+        <p>Technical market overview</p>
+      </div>
+    </div>
+    <span className="ait-market-live">LIVE DATA</span>
+  </div>
 
-                <section className="ait-panel">
-                  <h2>Market Structure</h2>
+  <div className="ait-market-grid">
+    <div className="ait-market-stat support">
+      <span className="ait-stat-icon">↗</span>
+      <span className="ait-stat-label">Recent Support</span>
+      <b>{fmt(support, 6)}</b>
+    </div>
 
-                  <div className="ait-row">
-                    <span>Recent support</span>
-                    <b>{fmt(support, 6)}</b>
-                  </div>
+    <div className="ait-market-stat resistance">
+      <span className="ait-stat-icon">↘</span>
+      <span className="ait-stat-label">Recent Resistance</span>
+      <b>{fmt(resistance, 6)}</b>
+    </div>
 
-                  <div className="ait-row">
-                    <span>Recent resistance</span>
-                    <b>{fmt(resistance, 6)}</b>
-                  </div>
+    <div className="ait-market-stat atr">
+      <span className="ait-stat-icon">⌁</span>
+      <span className="ait-stat-label">ATR</span>
+      <b>{fmt(atr, 6)}</b>
+    </div>
 
-                  <div className="ait-row">
-                    <span>ATR</span>
-                    <b>{fmt(atr, 6)}</b>
-                  </div>
+    <div className="ait-market-stat atr-percent">
+      <span className="ait-stat-icon">%</span>
+      <span className="ait-stat-label">ATR Percentage</span>
+      <b>{fmt(atrPercent, 3)}%</b>
+    </div>
 
-                  <div className="ait-row">
-                    <span>ATR percentage</span>
-                    <b>{fmt(atrPercent, 3)}%</b>
-                  </div>
+    <div className="ait-market-stat quality">
+      <span className="ait-stat-icon">◉</span>
+      <span className="ait-stat-label">Market Data Quality</span>
+      <b>{marketDataQuality}</b>
+    </div>
 
-                  <div className="ait-row">
-                    <span>Market data quality</span>
-                    <b>{marketDataQuality}</b>
-                  </div>
+    <div className="ait-market-stat candles">
+      <span className="ait-stat-icon">▥</span>
+      <span className="ait-stat-label">Candle Count</span>
+      <b>{data.length}</b>
+    </div>
+  </div>
 
-                  <div className="ait-row">
-                    <span>Candle count</span>
-                    <b>{data.length}</b>
-                  </div>
+  <div className="ait-callout ait-research-note">
+    <span className="ait-research-icon">✦</span>
+    <div>
+      <b>Research Note</b>
+      <p>Market structure and volatility metrics based on recent candle data.</p>
+    </div>
+  </div>
+</section>
 
-                  <div className="ait-callout">
-                    <b>Research Note</b>
-                  </div>
-                </section>
-                <section className="ait-panel ait-regime-panel">
-                  <div className="ait-panelhead">
-                    <div>
-                      <small>
-                        IGTRADE with Artificial Intelligence(AI LIVE)
-                      </small>
-                      <h2>Market Regime Intelligence</h2>
-                    </div>
-                    <b className="ait-paper">RESEARCH MODE</b>
-                  </div>
+                
+<section className="ait-panel ait-regime-panel ait-regime-pro">
+  <div className="ait-regime-brand">
+    <div className="ait-regime-brand-icon">◈</div>
+    <div className="ait-regime-brand-text">
+      <span><i /> AI LIVE INTELLIGENCE</span>
+    </div>
+    <b className="ait-paper">RESEARCH MODE</b>
+  </div>
 
-                  <div className="ait-metrics ait-two">
-                    <div className="ait-metric">
-                      <small>Market Regime</small>
-                      <strong>{researchRegime.trendState}</strong>
-                    </div>
+  <div className="ait-regime-heading">
+    <h2>Market Regime Intelligence</h2>
+  </div>
 
-                    <div className="ait-metric">
-                      <small>Trend Strength Index</small>
-                      <strong>{fmt(researchRegime.trendStrength, 2)}</strong>
-                    </div>
+  <div className="ait-metrics ait-two ait-regime-metrics">
+    <div className="ait-metric ait-regime-card regime-trend">
+      <span className="ait-regime-card-icon">↘</span>
+      <small>Market Regime</small>
+      <strong>{researchRegime.trendState}</strong>
+    </div>
 
-                    <div className="ait-metric">
-                      <small>Volatility Regime</small>
-                      <strong>{researchRegime.volatilityState}</strong>
-                    </div>
+    <div className="ait-metric ait-regime-card regime-strength">
+      <span className="ait-regime-card-icon">◉</span>
+      <small>Trend Strength Index</small>
+      <strong>{fmt(researchRegime.trendStrength, 2)}</strong>
+    </div>
 
-                    <div className="ait-metric">
-                      <small>Momentum Regime</small>
-                      <strong>{researchRegime.momentumState}</strong>
-                    </div>
-                  </div>
+    <div className="ait-metric ait-regime-card regime-volatility">
+      <span className="ait-regime-card-icon">⌁</span>
+      <small>Volatility Regime</small>
+      <strong>{researchRegime.volatilityState}</strong>
+    </div>
 
-                  <div className="ait-risk-graph-panel">
-                    <div className="ait-panelhead">
-                      <div>
-                        <h3>Trend Strength Monitor</h3>
-                      </div>
-                      <strong>
-                        {fmt(researchRegime.trendStrength, 2)} / 100
-                      </strong>
-                    </div>
+    <div className="ait-metric ait-regime-card regime-momentum">
+      <span className="ait-regime-card-icon">⇣</span>
+      <small>Momentum Regime</small>
+      <strong>{researchRegime.momentumState}</strong>
+    </div>
+  </div>
 
-                    <div className="ait-regime-track">
-                      <div
-                        className="ait-regime-fill"
-                        style={{
-                          width: `${researchRegime.trendStrength}%`,
-                        }}
-                      />
-                    </div>
+  <div className="ait-risk-graph-panel ait-regime-monitor">
+    <div className="ait-panelhead">
+      <div>
+        <h3>Trend Strength Monitor</h3>
+        <small>Directional strength measurement</small>
+      </div>
+      <strong>{fmt(researchRegime.trendStrength, 2)} <span>/ 100</span></strong>
+    </div>
 
-                    <div className="ait-graph-footer">
-                      <span>Weak</span>
-                      <span>Moderate</span>
-                      <span>Strong</span>
-                    </div>
-                  </div>
+    <div className="ait-regime-track">
+      <div
+        className="ait-regime-fill"
+        style={{
+          width: `${Math.max(0, Math.min(100, Number(researchRegime.trendStrength) || 0))}%`,
+        }}
+      />
+    </div>
 
-                  <div className="ait-risk-model-summary">
-                    <div className="ait-row">
-                      <span>Recent 20-candle range</span>
-                      <strong>
-                        {researchRegime.rangePercent == null
-                          ? "Unavailable"
-                          : `${fmt(researchRegime.rangePercent, 3)}%`}
-                      </strong>
-                    </div>
+    <div className="ait-graph-footer">
+      <span>Weak</span>
+      <span>Moderate</span>
+      <span>Strong</span>
+    </div>
+  </div>
 
-                    <div className="ait-row">
-                      <span>ATR percentage</span>
-                      <strong>{fmt(researchRegime.volatility, 3)}%</strong>
-                    </div>
+ 
+<div className="ait-regime-stats-grid">
+  <div className="ait-regime-stat">
+    <span className="ait-regime-stat-label">Recent range</span>
+    <strong className="ait-regime-stat-value">
+      {researchRegime.rangePercent == null
+        ? "Unavailable"
+        : `${fmt(researchRegime.rangePercent, 3)}%`}
+    </strong>
+    <small className="ait-regime-stat-caption">Price range</small>
+  </div>
 
-                    <div className="ait-row">
-                      <span>Available candle history</span>
-                      <strong>{researchRegime.candleCount}</strong>
-                    </div>
+  <div className="ait-regime-stat">
+    <span className="ait-regime-stat-label">ATR percentage</span>
+    <strong className="ait-regime-stat-value ait-stat-blue">
+      {fmt(researchRegime.volatility, 3)}%
+    </strong>
+    <small className="ait-regime-stat-caption">Market volatility</small>
+  </div>
 
-                    <div className="ait-row">
-                      <span>Research data status</span>
-                      <strong>{researchRegime.dataStatus}</strong>
-                    </div>
-                  </div>
+  <div className="ait-regime-stat">
+    <span className="ait-regime-stat-label">Available candle history</span>
+    <strong className="ait-regime-stat-value ait-stat-purple">
+      {researchRegime.candleCount}
+    </strong>
+    <small className="ait-regime-stat-caption">Candles loaded</small>
+  </div>
 
-                  <div className="ait-callout">
-                    <b>Research Interpretation</b>
-                    <p>
-                      {researchRegime.trendState === "Unavailable"
-                        ? "Trend analysis is unavailable because the required price or EMA data is missing."
-                        : researchRegime.trendState === "Sideways"
-                          ? "The selected market currently shows limited separation between EMA 20 and EMA 50."
-                          : researchRegime.trendState === "Bullish Trend"
-                            ? "EMA structure currently shows a bullish directional bias"
-                            : "EMA structure currently shows a bearish directional bias"}
-                    </p>
-                  </div>
-                </section>
+  <div className="ait-regime-stat">
+    <span className="ait-regime-stat-label">Research data status</span>
+    <strong className="ait-regime-status">
+      <span className="ait-regime-status-dot"></span>
+      {researchRegime.dataStatus}
+    </strong>
+    <small className="ait-regime-stat-caption">Data availability</small>
+  </div>
+</div>
+
+
+  <div className="ait-callout ait-regime-interpretation">
+    <div className="ait-interpretation-icon">✦</div>
+    <div>
+      <b>Research Interpretation</b>
+      <p>
+        {researchRegime.trendState === "Unavailable"
+          ? "Trend analysis is unavailable because the required price or EMA data is missing."
+          : researchRegime.trendState === "Sideways"
+            ? "The selected market currently shows limited separation between EMA 20 and EMA 50."
+            : researchRegime.trendState === "Bullish Trend"
+              ? "EMA structure currently shows a bullish directional bias"
+              : "EMA structure currently shows a bearish directional bias"}
+      </p>
+    </div>
+  </div>
+</section>
+
               </div>
             )}
                {tab === "Risk Center" && (   
