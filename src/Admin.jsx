@@ -23,6 +23,7 @@ export default function AdminPanel({
   setMemberAmount,
   adjustMemberBalance,
   members = [],
+  setMembers,
   setToast,
   telegramUrl,
   setTelegramUrl,
@@ -30,6 +31,64 @@ export default function AdminPanel({
   reviewAdvancedRequest,sendAdminNotification
 }) {
   const [activePage, setActivePage] = useState('Overview');
+  const [deletingUserId, setDeletingUserId] = useState(null);
+  const handleDeleteUser = async (userId, userEmail) => {
+  if (!userId || deletingUserId) return;
+
+  const confirmed = window.confirm(
+    `PERMANENTLY DELETE ACCOUNT?\n\n` +
+    `Email: ${userEmail || 'Unknown'}\n\n` +
+    `This will permanently delete this user's account and related data, including trades, deposits, withdrawals, AI trading records, and activity history.\n\n` +
+    `This action cannot be undone.\n\n` +
+    `Are you sure?`
+  );
+
+  if (!confirmed) return;
+
+  setDeletingUserId(userId);
+
+  try {
+    const {
+      data: { session },
+      error: sessionError
+    } = await supabase.auth.getSession();
+
+    if (sessionError || !session?.access_token) {
+      throw new Error('Admin session unavailable. Please log in again.');
+    }
+
+    const response = await fetch('/api/admin-delete-user', {
+      method: 'DELETE',
+      headers: {
+        Authorization: `Bearer ${session.access_token}`,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ userId })
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(result.error || 'Account deletion failed.');
+    }
+
+    setMembers(previous =>
+      previous.filter(member => member.id !== userId)
+    );
+
+    if (selectedNoticeUserId === userId) {
+      setSelectedNoticeUserId('');
+    }
+
+    setToast?.('User account permanently deleted.');
+
+  } catch (error) {
+    console.error('Permanent user deletion failed:', error);
+    setToast?.(error.message || 'Could not delete user account.');
+  } finally {
+    setDeletingUserId(null);
+  }
+};
   const [noticeEmail, setNoticeEmail] = useState('');
   const [selectedNoticeUserId, setSelectedNoticeUserId] = useState('');
 const [noticeTitle, setNoticeTitle] = useState('');
@@ -1016,6 +1075,7 @@ const toggleDepositAsset = async (asset) => {
                       <th>User ID</th>
                       <th>Virtual Balance</th>
                       <th>Last Login Country</th>
+                      <th>Action</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -1039,6 +1099,29 @@ const toggleDepositAsset = async (asset) => {
                          ? 'Loading...'
                           : latestLoginByUser[m.id]?.country || 'Unknown'}
                          </td>
+                         <td>
+  <button
+    type="button"
+    disabled={deletingUserId === m.id}
+    onClick={event => {
+      event.stopPropagation();
+      handleDeleteUser(m.id, m.email);
+    }}
+    style={{
+      padding: '7px 12px',
+      borderRadius: '7px',
+      border: '1px solid rgba(239, 68, 68, 0.45)',
+      background: 'rgba(239, 68, 68, 0.12)',
+      color: '#ef4444',
+      fontWeight: 700,
+      cursor: deletingUserId === m.id ? 'not-allowed' : 'pointer',
+      opacity: deletingUserId === m.id ? 0.6 : 1,
+      whiteSpace: 'nowrap'
+    }}
+  >
+    {deletingUserId === m.id ? 'Deleting...' : 'Delete Account'}
+  </button>
+</td>
                       </tr>
                     ))}
                   </tbody>

@@ -2348,6 +2348,9 @@ const [showAuthConfirm, setShowAuthConfirm] = useState(false);
   const [authConfirm, setAuthConfirm] = useState('')
   const [authName, setAuthName] = useState('')
   const [authBusy, setAuthBusy] = useState(false)
+  const [otpPending, setOtpPending] = useState(false)
+const [otpCode, setOtpCode] = useState('')
+const [otpEmail, setOtpEmail] = useState('')
   const [authSession, setAuthSession] = useState(null)
   const loadNotifications = async () => {
   if (!supabase || !authSession?.user?.id) {
@@ -4503,8 +4506,15 @@ if (identifier.includes('@')) {
       }
       if (result.error) throw result.error
       if (authMode === 'register' && !result.data?.session) {
-        setToast(isPhone ? 'Registration submitted. Complete the SMS verification if enabled in Supabase.' : 'Registration submitted. Check your email for the confirmation link.')
-      } else {
+  if (isPhone) {
+    setToast('Registration submitted. Complete the SMS verification if enabled in Supabase.')
+  } else {
+    setOtpEmail(identifier.trim().toLowerCase())
+    setOtpCode('')
+    setOtpPending(true)
+    setToast('Verification code sent. Please check your email.')
+  }
+} else {
         setAuthSession(result.data.session || null)
         setLoginOpen(false)
         setToast(authMode === 'register' ? 'Account created and signed in.' : 'Signed in successfully.')
@@ -4530,6 +4540,71 @@ if (identifier.includes('@')) {
       setToast(error?.message || 'Authentication failed. Check Supabase Auth settings.')
     } finally { setAuthBusy(false) }
   }
+  const handleOtpVerify = async (event) => {
+  event.preventDefault()
+
+  if (!supabase) return setToast('Supabase is not configured.')
+
+  const token = otpCode.trim()
+
+  if (!/^\d{8}$/.test(token)) {
+    return setToast('Enter the 6-digit verification code.')
+  }
+
+  setAuthBusy(true)
+
+  try {
+    const { data, error } = await supabase.auth.verifyOtp({
+      email: otpEmail,
+      token,
+      type: 'signup'
+    })
+
+    if (error) throw error
+
+    const session = data.session
+
+    if (!session) {
+      throw new Error('Email verified, but no session was returned. Please sign in.')
+    }
+
+    setAuthSession(session)
+    setLoginOpen(false)
+    setOtpPending(false)
+    setOtpCode('')
+    setToast('Email verified. Account created successfully.')
+
+    await trackActivity('register')
+
+    const { data: profile } = await supabase
+      .from('profiles')
+      .select('role,virtual_balance,btc_balance,eth_balance,coin_wallets')
+      .eq('id', session.user.id)
+      .maybeSingle()
+
+    if (profile?.coin_wallets) setCoinWallets(profile.coin_wallets)
+
+    setIsAdmin(profile?.role === 'admin')
+
+    if (profile?.role === 'admin' && isAdminRoute) {
+      setAdminOpen(true)
+    }
+
+    if (profile && Number.isFinite(Number(profile.virtual_balance))) {
+      setBalance(Number(profile.virtual_balance))
+    }
+
+    if (profile) {
+      setBtcBalance(Number(profile.btc_balance || 0))
+      setEthBalance(Number(profile.eth_balance || 0))
+    }
+
+  } catch (error) {
+    setToast(error?.message || 'Invalid or expired verification code.')
+  } finally {
+    setAuthBusy(false)
+  }
+}
   const markets = [
   ...marketDefinitions
     .filter(m => m.kind !== 'Crypto')
@@ -6015,14 +6090,55 @@ const selectedCurrencyNetworks = depositAssets.filter(
 );
 
   if (isAdminRoute && (!authSession || !isAdmin)) {
-    return <div className="app-shell admin-login-shell"><main className="main-content" style={{ maxWidth: 560, margin: '10vh auto', padding: 24 }}><div className="panel form-panel"><Logo />{!isSupabaseConfigured && <div className="notice"></div>}</div></main>{loginOpen && <div className="modal-backdrop"><div className="modal panel"><Logo /><form onSubmit={handleAuthSubmit}><label className="field-label">Email or phone</label><input className="text-input" value={authIdentifier} onChange={e => setAuthIdentifier(e.target.value)} required /><label className="field-label">{t('Password')}</label><input className="text-input" type="password" value={authPassword} onChange={e => setAuthPassword(e.target.value)} required /><button className="btn btn-gold btn-full" type="submit" disabled={authBusy}>{authBusy ? 'Please wait…' : 'Admin sign in'}</button></form></div></div>}{toast && <div className="toast">{toast}<button onClick={() => setToast('')}>×</button></div>}</div>
+    return <div className="app-shell admin-login-shell"><main className="main-content" style={{ maxWidth: 560, margin: '10vh auto', padding: 24 }}><div className="panel form-panel"><Logo />{!isSupabaseConfigured && <div className="notice"></div>}</div></main>{loginOpen && <div className="modal-backdrop"><div className="modal panel"><Logo /><form onSubmit={otpPending ? handleOtpVerify : handleAuthSubmit}>
+  {otpPending ? (
+    <>
+      <p className="muted">
+        Enter the 6-digit verification code sent to {otpEmail}.
+      </p>
+
+      <label className="field-label">Email verification code</label>
+
+      <input
+        className="text-input"
+        type="text"
+        inputMode="numeric"
+        autoComplete="one-time-code"
+        maxLength={8}
+        value={otpCode}
+        onChange={e => setOtpCode(e.target.value.replace(/\D/g, '').slice(0, 8))}
+        placeholder="Enter 8-digit code"
+        required
+      />
+
+      <button className="btn btn-gold btn-full" type="submit" disabled={authBusy}>
+        {authBusy ? 'Verifying…' : 'Verify email'}
+      </button>
+
+      <button
+        type="button"
+        className="text-button"
+        onClick={() => {
+          setOtpPending(false)
+          setOtpCode('')
+          setOtpEmail('')
+        }}
+      >
+        Back to registration
+      </button>
+    </>
+  ) : (
+    <><label className="field-label">Email or phone</label><input className="text-input" value={authIdentifier} onChange={e => setAuthIdentifier(e.target.value)} required /><label className="field-label">{t('Password')}</label><input className="text-input" type="password" value={authPassword} onChange={e => setAuthPassword(e.target.value)} required /><button className="btn btn-gold btn-full" type="submit" disabled={authBusy}>{authBusy ? 'Please wait…' : 'Admin sign in'}</button>    </>)
+  }</form></div></div>}{toast && <div className="toast">{toast}<button onClick={() => setToast('')}>×</button></div>}</div>
   }
 
   if (isAdminRoute && authSession && isAdmin) {
     return <div className="app-shell admin-only-shell"><main className="main-content" style={{ maxWidth: 900, margin: '0 auto', padding: 24 }}><div className="page-title"><div className="eyebrow">RESTRICTED AREA</div><h1>Admin controls</h1><p className="muted">Signed in as an authorized admin.</p><button className="btn btn-outline" onClick={async () => { await supabase?.auth.signOut(); setAuthSession(null); setIsAdmin(false); setAdminOpen(false); window.location.href = '/' }}>Sign out</button></div><AdminPanel supabase={supabase} adminOpen={true} setAdminOpen={() => { window.location.href = '/' }} tradeEnabled={tradeEnabled} setTradeEnabled={setTradeEnabled} requests={requests} approveRequest={approveRequest} 
     advancedRequests={advancedRequests}
 reviewAdvancedRequest={reviewAdvancedRequest}
-    memberEmail={memberEmail} setMemberEmail={setMemberEmail} memberAmount={memberAmount} setMemberAmount={setMemberAmount} memberAction={memberAction} setMemberAction={setMemberAction} adjustMemberBalance={adjustMemberBalance} members={members}
+    memberEmail={memberEmail} setMemberEmail={setMemberEmail} memberAmount={memberAmount} setMemberAmount={setMemberAmount} memberAction={memberAction} setMemberAction={setMemberAction} adjustMemberBalance={adjustMemberBalance}
+members={members}
+setMembers={setMembers}
 walletAddresses={walletAddresses}
 setWalletAddresses={setWalletAddresses}
 walletQrCodes={walletQrCodes}
@@ -6111,8 +6227,46 @@ if (!authSession && !isAdminRoute) {
       
     </div>
 
-    <form onSubmit={handleAuthSubmit}>
-              <label className="field-label">{t('Email Address')}</label>
+    <form onSubmit={otpPending ? handleOtpVerify : handleAuthSubmit}>
+      {otpPending ? (
+  <>
+    <p className="muted">
+      Enter the 8-digit verification code sent to {otpEmail}.
+    </p>
+
+    <label className="field-label">Email verification code</label>
+
+    <input
+      className="text-input"
+      type="text"
+      inputMode="numeric"
+      autoComplete="one-time-code"
+      maxLength={8}
+      value={otpCode}
+      onChange={e => setOtpCode(e.target.value.replace(/\D/g, '').slice(0, 8))}
+      placeholder="Enter 8-digit code"
+      required
+    />
+
+    <button className="btn btn-gold btn-full" type="submit" disabled={authBusy}>
+      {authBusy ? 'Verifying…' : 'Verify email'}
+    </button>
+
+    <button
+      type="button"
+      className="text-button"
+      onClick={() => {
+        setOtpPending(false)
+        setOtpCode('')
+        setOtpEmail('')
+      }}
+    >
+      Back to registration
+    </button>
+  </>
+) : (
+  <>
+    <label className="field-label">{t('Email Address')}</label>
 
 <input
   className="text-input"
@@ -6191,7 +6345,9 @@ if (!authSession && !isAdminRoute) {
     ? t('Create Account')
     : t('Sign in')}
 </button>
-                       </form>
+  </>
+)}
+</form>
           </div>
           )}
 
@@ -11521,6 +11677,7 @@ reviewAdvancedRequest={reviewAdvancedRequest}
           memberAmount={memberAmount} setMemberAmount={setMemberAmount}
           memberAction={memberAction} setMemberAction={setMemberAction}
           adjustMemberBalance={adjustMemberBalance} members={members}
+          setMembers={setMembers}
           walletAddresses={walletAddresses}
 setWalletAddresses={setWalletAddresses}
 walletQrCodes={walletQrCodes}
