@@ -10834,3 +10834,584 @@ button.withdraw-back-btn:hover {
     font-size: 12px;
   }
 }
+/* Premium Create Account Link */
+.auth-create-account {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(212, 175, 55, 0.2);
+  text-align: center;
+}
+
+.auth-create-account p {
+  margin: 0 0 10px;
+  color: #9ca3af;
+  font-size: 13px;
+}
+
+.auth-create-account button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  border-radius: 10px;
+  padding: 10px 18px;
+  background: linear-gradient(135deg, #2a2110, #17130b);
+  color: #f5cc62;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.auth-create-account button:hover {
+  border-color: #f5cc62;
+  box-shadow: 0 0 18px rgba(245, 204, 98, 0.25);
+  transform: translateY(-1px);
+}
+
+.auth-create-icon {
+  display: inline-block;
+  color: #ffdf80;
+  animation: authGoldSpark 1.8s ease-in-out infinite;
+}
+
+@keyframes authGoldSpark {
+  0%, 100% {
+    opacity: 0.65;
+    transform: scale(0.85) rotate(0deg);
+    text-shadow: 0 0 3px #f5cc62;
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2) rotate(25deg);
+    text-shadow: 0 0 12px #ffd76a, 0 0 20px #d4af37;
+  }
+}
+
+@media (max-width: 480px) {
+  .auth-create-account {
+    margin-top: 18px;
+    padding-top: 15px;
+  }
+
+  .auth-create-account button {
+    width: 100%;
+  }
+}
+
+/* =====================================
+   IGTRADE PREMIUM MOBILE AUTH DESIGN
+===================================== */
+
+.auth-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.auth-top-bar .auth-language-select {
+  max-width: 115px;
+}
+
+.auth-tabs {
+  display: flex;
+  gap: 9px;
+  padding: 5px;
+  margin: 15px 0;
+  background: #0b1421;
+  border: 1px solid rgba(212, 175, 55, .22);
+  border-radius: 12px;
+}
+
+.auth-tab-btn {
+  flex: 1;
+  min-width: 0;
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  color: #aab5c5;
+  font-size: 14px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.auth-tab-btn.active {
+  color: #17120a;
+  background: linear-gradient(120deg, #fff0b5, #e4bd55, #b8860b);
+  border-color: #f8df8a;
+  box-shadow: 0 0 15px rgba(212, 175, 55, .25);
+}
+
+.auth-tab-btn:not(.active):hover {
+  color: #f5d477;
+  background: rgba(212, 175, 55, .08);
+}
+
+.auth-tab-icon {
+  font-size: 16px;
+}
+
+.auth-form-heading {
+  margin-bottom: 12px;
+}
+
+.auth-form-heading h3 {
+  color: #f4d477;
+  font-size: 20px;
+  font-weight: 800;
+  margin: 0;
+}
+
+.auth-form-wrapper .field-label {
+  display: block;
+  color: #e8edf5;
+  font-size: 12px;
+  font-weight: 700;
+  margin: 11px 0 5px;
+}
+
+.auth-form-wrapper .input-hint {
+  display: block;
+  color: #8995a7;
+  font-size: 10px;
+  margin-top: 3px;
+}
+
+.auth-form-wrapper .text-input {
+  display: block;
+  width: 100%;
+  min-height: 42px;
+  box-sizing: border-box;
+  background: #0c1420;
+  color: #f5f7fa;
+  border: 1px solid #354154;
+  border-radius: 9px;
+  padding: 9px 12px;
+  font-size: 16px;
+  outline: none;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+.auth-form-wrapper .text-input:focus {
+  border-color: #d4af37;
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, .12);
+}
+
+.auth-form-wrapper .text-input::placeholder {
+  color: #718096;
+  font-size: 13px;
+}
+
+.auth-form-wrapper .btn-gold {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 15px;
+  background: linear-gradient(120deg, #fff0b5, #e4bd55, #b8860b);
+  color: #17120a;
+  font-size: 14px;
+  font-weight: 850;
+  border: 1px solid #f8df8a;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(212, 175, 55, .18);
+  transition: .2s ease;
+}
+
+.auth-form-wrapper .btn-gold:hover {
+  box-shadow: 0 0 20px rgba(212, 175, 55, .35);
+}
+
+.auth-create-account {
+  margin-top: 13px;
+  padding-top: 11px;
+  border-top: 1px solid rgba(212, 175, 55, .18);
+  text-align: center;
+}
+
+.auth-create-account p {
+  margin: 0 0 7px;
+  color: #9ca3af;
+  font-size: 12px;
+}
+
+.auth-create-account button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 38px;
+  padding: 8px 15px;
+  background: linear-gradient(120deg, #29200d, #17130b);
+  color: #f5d477;
+  border: 1px solid rgba(212, 175, 55, .45);
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.auth-create-icon {
+  color: #ffdf80;
+  animation: authGoldSpark 1.8s ease-in-out infinite;
+}
+
+@keyframes authGoldSpark {
+  0%, 100% {
+    opacity: .65;
+    transform: scale(.85);
+    text-shadow: 0 0 3px #f5cc62;
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+    text-shadow: 0 0 12px #ffd76a;
+  }
+}
+
+/* Mobile: compact single-screen layout */
+@media (max-width: 600px) {
+  .modal-backdrop {
+    box-sizing: border-box;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+  }
+
+  .modal-backdrop .modal.panel {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 440px;
+    max-height: calc(100dvh - 16px);
+    overflow-y: auto;
+    padding: 16px;
+    border-radius: 16px;
+  }
+
+  .auth-top-bar {
+    margin-bottom: 7px;
+  }
+
+  .auth-top-bar .auth-language-select {
+    font-size: 13px;
+  }
+
+  .modal-backdrop .modal.panel > h2 {
+    font-size: 21px;
+    line-height: 1.2;
+    margin: 7px 0;
+  }
+
+  .modal-backdrop .modal.panel > .muted {
+    font-size: 11px;
+    margin: 5px 0 8px;
+  }
+
+  .auth-tabs {
+    margin: 9px 0;
+    gap: 7px;
+  }
+
+  .auth-tab-btn {
+    min-height: 38px;
+    font-size: 13px;
+  }
+
+  .auth-form-heading {
+    margin-bottom: 7px;
+  }
+
+  .auth-form-heading h3 {
+    font-size: 17px;
+  }
+
+  .auth-form-wrapper .field-label {
+    margin: 8px 0 4px;
+    font-size: 11px;
+  }
+
+  .auth-form-wrapper .text-input {
+    min-height: 40px;
+    padding: 8px 11px;
+  }
+
+  .auth-form-wrapper .input-hint {
+    font-size: 9px;
+    margin-top: 2px;
+  }
+
+  .auth-form-wrapper .btn-gold {
+    min-height: 42px;
+    margin-top: 11px;
+  }
+
+  .auth-create-account {
+    margin-top: 10px;
+    padding-top: 8px;
+  }
+
+  .auth-create-account p {
+    margin-bottom: 5px;
+  }
+}
+
+/* Prevent browser input zoom on mobile */
+@media (max-width: 600px) {
+  .auth-form-wrapper input,
+  .auth-form-wrapper select,
+  .auth-form-wrapper textarea {
+    font-size: 16px !important;
+  }
+}
+
+/* ===== IGtrade Premium Auth Card Finishing ===== */
+
+.modal-backdrop {
+  padding: 16px;
+  background:
+    radial-gradient(
+      circle at 50% 15%,
+      rgba(212, 175, 55, 0.09),
+      transparent 42%
+    ),
+    #080d16;
+}
+
+.modal.panel {
+  width: 100%;
+  max-width: 440px;
+  margin: auto;
+  padding: 26px 24px;
+  border: 1px solid rgba(212, 175, 55, 0.24);
+  border-radius: 20px;
+  background: linear-gradient(
+    155deg,
+    #172233 0%,
+    #101927 55%,
+    #0d1521 100%
+  );
+  box-shadow:
+    0 24px 70px rgba(0, 0, 0, 0.48),
+    0 0 35px rgba(212, 175, 55, 0.055);
+}
+
+/* Logo and top bar */
+.auth-top-bar {
+  min-height: 42px;
+  margin-bottom: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.auth-top-bar > * {
+  min-width: 0;
+}
+
+/* Main heading */
+.modal.panel h2 {
+  margin: 0 0 8px;
+  color: #f7f8fb;
+  font-size: 25px;
+  font-weight: 750;
+  letter-spacing: -0.65px;
+  line-height: 1.25;
+}
+
+.modal.panel > p.muted {
+  margin: 0 0 20px;
+  color: #9ba9bb;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+/* Form heading */
+.auth-form-heading {
+  margin-bottom: 14px;
+}
+
+.auth-form-heading h3 {
+  margin: 0;
+  color: #e8edf5;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+/* Premium card details */
+.auth-form-wrapper {
+  width: 100%;
+}
+
+.auth-tabs {
+  margin-bottom: 20px;
+}
+
+/* Gold details */
+.auth-tab-btn.active {
+  box-shadow: 0 4px 16px rgba(212, 175, 55, 0.16);
+}
+
+.btn-gold {
+  min-height: 46px;
+  border-radius: 10px;
+  font-weight: 750;
+  letter-spacing: 0.2px;
+  box-shadow: 0 5px 18px rgba(212, 175, 55, 0.16);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-gold:active {
+  transform: scale(0.985);
+}
+
+/* Mobile finishing */
+@media (max-width: 600px) {
+  .modal-backdrop {
+    padding: 8px;
+    align-items: center;
+  }
+
+  .modal.panel {
+    max-width: 440px;
+    padding: 19px 17px;
+    border-radius: 16px;
+    max-height: calc(100dvh - 16px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .auth-top-bar {
+    margin-bottom: 15px;
+  }
+
+  .modal.panel h2 {
+    font-size: 22px;
+  }
+
+  .modal.panel > p.muted {
+    margin-bottom: 15px;
+    font-size: 12px;
+  }
+
+  .auth-tabs {
+    margin-bottom: 15px;
+  }
+
+  .auth-form-heading {
+    margin-bottom: 10px;
+  }
+
+  .auth-form-heading h3 {
+    font-size: 16px;
+  }
+}
+
+/* Compact Register Form - Mobile Only */
+
+@media (max-width: 600px) {
+  .modal.panel:has(.auth-register-mode) {
+    padding: 13px 15px;
+  }
+
+  .modal.panel:has(.auth-register-mode) .auth-top-bar {
+    margin-bottom: 9px;
+    min-height: 32px;
+  }
+
+  .modal.panel:has(.auth-register-mode) h2 {
+    font-size: 19px;
+    margin-bottom: 4px;
+  }
+
+  .modal.panel:has(.auth-register-mode) > p.muted {
+    font-size: 11px;
+    margin-bottom: 9px;
+  }
+
+  .auth-register-mode .auth-form-heading {
+    margin-bottom: 7px;
+  }
+
+  .auth-register-mode .auth-tabs {
+    margin-bottom: 9px;
+  }
+
+  .auth-register-mode .field-label {
+    margin-top: 7px;
+    margin-bottom: 3px;
+    font-size: 12px;
+  }
+
+  .auth-register-mode .text-input {
+    height: 37px;
+    min-height: 37px;
+    padding: 7px 11px;
+    font-size: 16px !important;
+  }
+
+  .auth-register-mode .input-hint {
+    display: block;
+    margin-top: 2px;
+    margin-bottom: 3px;
+    font-size: 10px;
+    line-height: 1.2;
+  }
+
+  .auth-register-mode .btn-gold {
+    min-height: 40px;
+    margin-top: 8px;
+  }
+}
+
+/* Premium Sign Out Button */
+
+.logout-btn {
+  color: #ff7777 !important;
+  background: rgba(239, 68, 68, 0.08) !important;
+  border: 1px solid rgba(239, 68, 68, 0.38) !important;
+  border-radius: 9px;
+  font-weight: 650;
+  transition: all 0.2s ease;
+}
+
+.logout-btn:hover {
+  color: #ffffff !important;
+  background: #dc3838 !important;
+  border-color: #dc3838 !important;
+  box-shadow: 0 4px 14px rgba(220, 56, 56, 0.2);
+}
+
+.logout-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Prevent mobile horizontal overflow */
+.app-shell {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+  box-sizing: border-box;
+}
+
+@media (max-width: 600px) {
+  .app-shell {
+    min-width: 0;
+  }
+
+  .app-shell header {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+}

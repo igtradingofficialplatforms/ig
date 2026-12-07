@@ -6190,43 +6190,42 @@ if (!authSession && !isAdminRoute) {
   {t(authMode === 'register' ? 'Create Your Account' : 'Sign in to your account')}
 </h2>
           <p className="muted">
-  {t('Register or sign in to access IG Trade.')}
+  {t(
+    authMode === 'register'
+      ? 'Register to access IG Trade'
+      : 'Welcome back! Sign in to continue to IG Trade'
+  )}
 </p>
+{!otpPending && (
+  <div className="auth-tabs">
 
-          <div className="auth-tabs">
-            <button
-              className="btn btn-gold btn-full"
-              onClick={() => {
-                setAuthMode('register');
-                setLoginOpen(true);
-              }}
-            >
-              {t('Register')}
-            </button>
+    <button
+      type="button"
+      className={`auth-tab-btn ${authMode === 'register' ? 'active' : ''}`}
+      onClick={() => {
+        setAuthMode('register');
+        setLoginOpen(true);
+      }}
+    >
+      <span className="auth-tab-icon">✦</span>
+      Register
+    </button>
 
-            <button
-              className="btn btn-outline btn-full"
-              onClick={() => {
-                setAuthMode('login');
-                setLoginOpen(true);
-              }}
-            >
-             {t('Sign in')}
-            </button>
-          </div>
+    <button
+      type="button"
+      className={`auth-tab-btn ${authMode === 'login' ? 'active' : ''}`}
+      onClick={() => {
+        setAuthMode('login');
+        setLoginOpen(true);
+      }}
+    >
+      <span className="auth-tab-icon">♙</span>
+      Sign in
+    </button>
 
-          {loginOpen && (
-  <div className="auth-form-wrapper">
-    <div className="auth-form-heading">
-      <h3>
-        {authMode === 'register'
-  ? t('Create Your Account')
-  : t('Sign in')}
-      </h3>
-
-      
-    </div>
-
+  </div>
+)}
+    <div className={`auth-form-wrapper ${authMode === 'register' ? 'auth-register-mode' : 'auth-login-mode'}`}>
     <form onSubmit={otpPending ? handleOtpVerify : handleAuthSubmit}>
       {otpPending ? (
   <>
@@ -6280,13 +6279,6 @@ if (!authSession && !isAdminRoute) {
 <small className="input-hint">
   {t('Please enter your valid email address')}
 </small>
-
-              <input
-                className="text-input"
-                value={authIdentifier}
-                onChange={e => setAuthIdentifier(e.target.value)}
-                required
-              />
 
               {authMode === 'register' && (
                 <>
@@ -6347,9 +6339,26 @@ if (!authSession && !isAdminRoute) {
 </button>
   </>
 )}
+{authMode === 'login' && !otpPending && (
+  <div className="auth-create-account">
+    <p>Don't have an account?</p>
+
+    <button
+      type="button"
+      onClick={() => {
+        setAuthMode('register');
+        setAuthName('');
+        setAuthConfirm('');
+        setLoginOpen(true);
+      }}
+    >
+      <span className="auth-create-icon">✦</span>
+      Create New Account
+    </button>
+  </div>
+)}
 </form>
           </div>
-          )}
 
           {toast && <div className="toast">{toast}</div>}
         </div>
@@ -6515,35 +6524,38 @@ notifications.map(n => (
         ))}
       </select>
     </label>
-
     <span className="virtual-pill">
       <span className="pulse" /> IG Official Platforms
     </span>
-
     <button className="btn btn-outline install-btn" onClick={installApp}>
       ↓ Install App
     </button>
-
-    <button
-      className="btn btn-outline login-btn"
-      onClick={() => {
-        setAuthMode('login');
-        setLoginOpen(true);
-      }}
-    >
-      {t('Sign in')}
-    </button>
-
-    <button
-      className="btn btn-gold register-btn"
-      onClick={() => {
-        setAuthMode('register');
-        setLoginOpen(true);
-      }}
-    >
-      {t('Register')}
-    </button>
-
+<button
+  className="btn btn-outline logout-btn"
+  onClick={async () => {
+    const { error } = await supabase.auth.signOut();
+    if (error) {
+      alert(error.message);
+    }
+  }}
+>
+  <svg
+    width="16"
+    height="16"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M10 17l5-5-5-5" />
+    <path d="M15 12H3" />
+    <path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6" />
+  </svg>
+  <span>Sign out</span>
+</button>
     <button className="avatar" onClick={() => setPage('Profile')}>
       IG
     </button>
@@ -6553,8 +6565,6 @@ notifications.map(n => (
     <div className="layout">
       <aside className="sidebar">
         <div className="sidebar-caption">WORKSPACE</div>
-        
-
 <div className="nav-menu">
   {[
     { name: 'Home' },
@@ -6601,11 +6611,8 @@ notifications.map(n => (
     </button>
   ))}
 </div>
-
-
 <div className="side-spacer" />
 </aside>
-
 {selectedNotification && (
   <div
     onClick={() => setSelectedNotification(null)}
@@ -6640,7 +6647,6 @@ notifications.map(n => (
         marginBottom: 18
       }}>
         <h3 style={{ margin: 0 }}>Notification Details</h3>
-
         <button
           type="button"
           onClick={() => setSelectedNotification(null)}
@@ -6657,7 +6663,6 @@ notifications.map(n => (
       </div>
 {(() => {
   const style = getNotificationStyle(selectedNotification);
-
   return (
     <div style={{
       display: 'flex',
@@ -6740,7 +6745,6 @@ notifications.map(n => (
 }}>
   {selectedNotification.message}
 </p>
-
       <small style={{ color: '#9ca3af' }}>
         {new Date(selectedNotification.created_at).toLocaleString()}
       </small>
@@ -6765,16 +6769,12 @@ notifications.map(n => (
     </div>
   </div>
 )}
-
       <main className="main-content">
   <WithdrawalTicker />
-
   {page === 'Home' && <section className="page-section">
           <div className="welcome-row"><div><div className="binance-wallet panel">
-
   <div className="wallet-heading">
   <span>Estimated Total Value</span>
-
   <label className="wallet-select-wrap">
     <select
       value={selectedAsset}
@@ -6843,8 +6843,6 @@ notifications.map(n => (
 <div className="market-count">
   Showing {filterMarkets.length} markets
 </div>
-
-
 {/* CoinMarketCap-style Crypto Ranking Table */}
 {(
   <div className="crypto-ranking-wrap">
