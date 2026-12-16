@@ -711,3 +711,57 @@
     font-size: 10px;
   }
 }
+/* IGtrade Official KYC Action */
+.mp-kyc-action {
+  margin-top: 14px;
+  padding: 20px;
+  border: 1px solid rgba(59, 130, 246, 0.25);
+  border-radius: 16px;
+  background: linear-gradient(
+    135deg,
+    rgba(37, 99, 235, 0.08),
+    rgba(15, 23, 42, 0.04)
+  );
+}
+
+.mp-kyc-action-heading strong {
+  display: block;
+  color: var(--text-primary, #e5e7eb);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.mp-kyc-action-heading p {
+  margin: 8px 0 16px;
+  color: var(--text-secondary, #9ca3af);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.mp-kyc-submit-button {
+  width: 100%;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.mp-kyc-submit-button:hover {
+  filter: brightness(1.12);
+  transform: translateY(-1px);
+}
+
+.mp-kyc-submit-button span {
+  font-size: 24px;
+  line-height: 1;
+}

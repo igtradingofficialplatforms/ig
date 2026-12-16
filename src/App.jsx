@@ -1217,6 +1217,54 @@ const languageOptions = [
 const countryCallingCodes = [
   ['US', 'United States', '+1'], ['CA', 'Canada', '+1'], ['GB', 'United Kingdom', '+44'], ['BD', 'Bangladesh', '+880'], ['IN', 'India', '+91'], ['PK', 'Pakistan', '+92'], ['NP', 'Nepal', '+977'], ['LK', 'Sri Lanka', '+94'], ['AE', 'United Arab Emirates', '+971'], ['SA', 'Saudi Arabia', '+966'], ['QA', 'Qatar', '+974'], ['KW', 'Kuwait', '+965'], ['OM', 'Oman', '+968'], ['BH', 'Bahrain', '+973'], ['MY', 'Malaysia', '+60'], ['SG', 'Singapore', '+65'], ['TH', 'Thailand', '+66'], ['ID', 'Indonesia', '+62'], ['PH', 'Philippines', '+63'], ['VN', 'Vietnam', '+84'], ['CN', 'China', '+86'], ['JP', 'Japan', '+81'], ['KR', 'South Korea', '+82'], ['AU', 'Australia', '+61'], ['NZ', 'New Zealand', '+64'], ['DE', 'Germany', '+49'], ['FR', 'France', '+33'], ['IT', 'Italy', '+39'], ['ES', 'Spain', '+34'], ['PT', 'Portugal', '+351'], ['NL', 'Netherlands', '+31'], ['BE', 'Belgium', '+32'], ['CH', 'Switzerland', '+41'], ['AT', 'Austria', '+43'], ['SE', 'Sweden', '+46'], ['NO', 'Norway', '+47'], ['DK', 'Denmark', '+45'], ['FI', 'Finland', '+358'], ['IE', 'Ireland', '+353'], ['GR', 'Greece', '+30'], ['TR', 'Türkiye', '+90'], ['RU', 'Russia', '+7'], ['UA', 'Ukraine', '+380'], ['PL', 'Poland', '+48'], ['CZ', 'Czechia', '+420'], ['RO', 'Romania', '+40'], ['HU', 'Hungary', '+36'], ['ZA', 'South Africa', '+27'], ['NG', 'Nigeria', '+234'], ['KE', 'Kenya', '+254'], ['EG', 'Egypt', '+20'], ['MA', 'Morocco', '+212'], ['GH', 'Ghana', '+233'], ['BR', 'Brazil', '+55'], ['MX', 'Mexico', '+52'], ['AR', 'Argentina', '+54'], ['CL', 'Chile', '+56'], ['CO', 'Colombia', '+57'], ['PE', 'Peru', '+51'], ['IL', 'Israel', '+972'], ['IR', 'Iran', '+98'], ['IQ', 'Iraq', '+964'], ['AF', 'Afghanistan', '+93'], ['MM', 'Myanmar', '+95'], ['KH', 'Cambodia', '+855'], ['LA', 'Laos', '+856'], ['ET', 'Ethiopia', '+251'], ['TZ', 'Tanzania', '+255'], ['UG', 'Uganda', '+256'], ['ZM', 'Zambia', '+260'], ['ZW', 'Zimbabwe', '+263'], ['FJ', 'Fiji', '+679'], ['IS', 'Iceland', '+354'], ['LU', 'Luxembourg', '+352'], ['MT', 'Malta', '+356'], ['CY', 'Cyprus', '+357'], ['HR', 'Croatia', '+385'], ['BG', 'Bulgaria', '+359'], ['RS', 'Serbia', '+381'], ['SK', 'Slovakia', '+421'], ['SI', 'Slovenia', '+386'], ['LT', 'Lithuania', '+370'], ['LV', 'Latvia', '+371'], ['EE', 'Estonia', '+372']
 ]
+// IGtrade: Country-based language selection
+const countryLanguageGroups = {
+  bn: ['Bangladesh'],
+  hi: ['India'],
+  ur: ['Pakistan'],
+  zh: ['China'],
+  tr: ['Türkiye'],
+  ru: ['Russia', 'Russian Federation', 'Belarus'],
+  pt: ['Brazil', 'Portugal', 'Angola', 'Mozambique'],
+  es: [
+    'Spain', 'Mexico', 'Argentina', 'Bolivia', 'Chile',
+    'Colombia', 'Costa Rica', 'Cuba', 'Dominican Republic',
+    'Ecuador', 'El Salvador', 'Guatemala', 'Honduras',
+    'Nicaragua', 'Panama', 'Paraguay', 'Peru', 'Uruguay',
+    'Venezuela'
+  ],
+  fr: [
+    'France', 'Belgium', 'Monaco', 'Luxembourg',
+    'Côte d’Ivoire', "Côte d'Ivoire", 'Senegal', 'Cameroon',
+    'Benin', 'Burkina Faso', 'Burundi', 'Chad',
+    'Democratic Republic of the Congo', 'Gabon', 'Guinea',
+    'Madagascar', 'Mali', 'Niger', 'Rwanda', 'Togo',
+    'Central African Republic', 'Republic of the Congo',
+    'Haiti', 'Djibouti', 'Comoros', 'Seychelles'
+  ],
+  ar: [
+    'Saudi Arabia', 'United Arab Emirates', 'Qatar',
+    'Kuwait', 'Oman', 'Bahrain', 'Egypt', 'Iraq',
+    'Jordan', 'Lebanon', 'Libya', 'Morocco',
+    'Algeria', 'Tunisia', 'Sudan', 'Yemen',
+    'Palestine', 'Syrian Arab Republic', 'Mauritania',
+    'Somalia'
+  ]
+};
+
+const getLanguageForCountry = (country) => {
+  const normalizedCountry = String(country || '').trim().toLowerCase();
+
+  if (!normalizedCountry) return 'en';
+
+  for (const [languageCode, countries] of Object.entries(countryLanguageGroups)) {
+    if (countries.some(name => name.toLowerCase() === normalizedCountry)) {
+      return languageCode;
+    }
+  }
+
+  return 'en';
+};
 const uiTranslations = {
   bn: { Home: 'হোম', Trade: 'ট্রেড', Deposit: 'ডিপোজিট', Withdraw: 'উত্তোলন', Profile: 'প্রোফাইল', 'Sign in': 'লগইন', Register: 'নিবন্ধন', 'Install App': 'অ্যাপ ইনস্টল', 'WORKSPACE': 'কাজের স্থান', 'Email or phone': 'ইমেইল অথবা ফোন নম্বর', 'Full name': 'পূর্ণ নাম', Password: 'পাসওয়ার্ড', 'Confirm password': 'পাসওয়ার্ড নিশ্চিত করুন', 'Create account': 'অ্যাকাউন্ট তৈরি করুন', Continue: 'চালিয়ে যান', 'Select language': 'ভাষা নির্বাচন', 'Phone number': 'ফোন নম্বর', 'Country code': 'দেশের কোড', 'Available funds': 'উপলব্ধ ব্যালেন্স', 'Account balance': 'অ্যাকাউন্ট ব্যালেন্স', 'Deposit request': 'ডিপোজিট অনুরোধ', Trades: 'ট্রেডসমূহ', Deposits: 'ডিপোজিটসমূহ', Withdrawals: 'উত্তোলনসমূহ' },
   ar: { Home: 'الرئيسية', Trade: 'تداول', Deposit: 'إيداع', Withdraw: 'سحب', Profile: 'الملف الشخصي', 'Sign in': 'تسجيل الدخول', Register: 'إنشاء حساب', 'Install App': 'تثبيت التطبيق', WORKSPACE: 'مساحة العمل', 'Email or phone': 'البريد الإلكتروني أو رقم الهاتف', 'Full name': 'الاسم الكامل', Password: 'كلمة المرور', 'Confirm password': 'تأكيد كلمة المرور', 'Create account': 'إنشاء الحساب', Continue: 'متابعة', 'Select language': 'اختر اللغة', 'Phone number': 'رقم الهاتف', 'Country code': 'رمز الدولة', 'Available funds': 'الرصيد المتاح', 'Account balance': 'رصيد الحساب', 'Deposit request': 'طلب إيداع', Trades: 'التداولات', Deposits: 'الإيداعات', Withdrawals: 'عمليات السحب' },
@@ -1622,10 +1670,435 @@ if (kind === 'Crypto' && !icons[key]) {
 }
 
 
+const kycTranslations = {
+  en: {
+    identity: 'Identity Verification',
+    secure: 'IG Official Platforms · Secure KYC',
+    notVerified: 'Not Verified',
+    approved: 'Approved',
+    pending: 'Pending',
+    rejected: 'Rejected',
+    verified: 'Identity Verified Successfully',
+    verifiedText: 'Your identity has been verified by IG Official Platforms. Your KYC verification is complete',
+    verifiedOn: 'Verified on:',
+    underReview: 'Verification Under Review',
+    submitted: 'Your documents have been submitted successfully. Please wait',
+    resubmission: 'Verification Requires Resubmission',
+    complete: 'Complete Your Identity Verification',
+    previousRejected: 'Your previous submission was not approved. Please review your documents and submit again',
+    verifySecurely: 'Verify your identity securely by submitting an accepted identification document',
+    resubmit: 'Resubmit Verification',
+    verify: 'Verify Your Identity',
+    submitDocuments: 'Submit Identity Documents',
+    accurateInfo: 'Provide accurate information and clear document images',
+    country: 'Country of Issue',
+    searchCountry: 'Search your country...',
+    documentType: 'Document Type',
+    passport: 'Passport',
+    nationalId: 'National ID Card',
+    drivingLicense: 'Driving License',
+    documentNumber: 'Document Number (Optional)',
+    enterNumber: 'Enter your document number',
+    frontSide: 'Document Front Side',
+    backSide: 'Document Back Side (If Applicable)',
+    selfie: 'Selfie Photo',
+    cancel: 'Cancel',
+    submitting: 'Submitting...',
+    submitReview: 'Submit for Review'
+  },
+  bn: {
+    identity: 'পরিচয় যাচাইকরণ',
+    secure: 'IG Official Platforms · নিরাপদ KYC',
+    notVerified: 'যাচাই করা হয়নি',
+    approved: 'অনুমোদিত',
+    pending: 'পর্যালোচনাধীন',
+    rejected: 'প্রত্যাখ্যাত',
+    verified: 'পরিচয় সফলভাবে যাচাই হয়েছে',
+    verifiedText: 'IG Official Platforms আপনার পরিচয় যাচাই করেছে। আপনার KYC যাচাই সম্পন্ন হয়েছে',
+    verifiedOn: 'যাচাইয়ের তারিখ:',
+    underReview: 'যাচাই প্রক্রিয়াধীন',
+    submitted: 'আপনার ডকুমেন্ট সফলভাবে জমা হয়েছে। অনুগ্রহ করে অপেক্ষা করুন',
+    resubmission: 'পুনরায় যাচাই জমা দিতে হবে',
+    complete: 'আপনার পরিচয় যাচাই সম্পন্ন করুন',
+    previousRejected: 'আপনার আগের আবেদন অনুমোদিত হয়নি। ডকুমেন্ট পরীক্ষা করে আবার জমা দিন',
+    verifySecurely: 'গ্রহণযোগ্য পরিচয়পত্র জমা দিয়ে নিরাপদে আপনার পরিচয় যাচাই করুন।',
+    resubmit: 'আবার যাচাই জমা দিন',
+    verify: 'আপনার পরিচয় যাচাই করুন',
+    submitDocuments: 'পরিচয়পত্র জমা দিন',
+    accurateInfo: 'সঠিক তথ্য এবং পরিষ্কার ডকুমেন্টের ছবি দিন',
+    country: 'ডকুমেন্ট ইস্যুর দেশ',
+    searchCountry: 'আপনার দেশ খুঁজুন...',
+    documentType: 'ডকুমেন্টের ধরন',
+    passport: 'পাসপোর্ট',
+    nationalId: 'জাতীয় পরিচয়পত্র',
+    drivingLicense: 'ড্রাইভিং লাইসেন্স',
+    documentNumber: 'ডকুমেন্ট নম্বর (ঐচ্ছিক)',
+    enterNumber: 'ডকুমেন্ট নম্বর লিখুন',
+    frontSide: 'ডকুমেন্টের সামনের দিক',
+    backSide: 'ডকুমেন্টের পেছনের দিক (প্রযোজ্য হলে)',
+    selfie: 'সেলফি ছবি',
+    cancel: 'বাতিল',
+    submitting: 'জমা হচ্ছে...',
+    submitReview: 'পর্যালোচনার জন্য জমা দিন'
+  },
+  ar: {
+    identity: 'التحقق من الهوية',
+    secure: 'IG Official Platforms · تحقق آمن',
+    notVerified: 'لم يتم التحقق',
+    approved: 'تمت الموافقة',
+    pending: 'قيد المراجعة',
+    rejected: 'مرفوض',
+    verified: 'تم التحقق من الهوية بنجاح',
+    verifiedText: 'تم التحقق من هويتك بواسطة IG Official Platforms. اكتملت عملية التحقق من KYC.',
+    verifiedOn: 'تاريخ التحقق:',
+    underReview: 'التحقق قيد المراجعة',
+    submitted: 'تم إرسال مستنداتك بنجاح. يرجى الانتظار.',
+    resubmission: 'يلزم إعادة تقديم التحقق',
+    complete: 'أكمل التحقق من هويتك',
+    previousRejected: 'لم تتم الموافقة على طلبك السابق. يرجى مراجعة مستنداتك وإعادة إرسالها.',
+    verifySecurely: 'تحقق من هويتك بأمان عن طريق تقديم مستند هوية مقبول.',
+    resubmit: 'إعادة تقديم التحقق',
+    verify: 'تحقق من هويتك',
+    submitDocuments: 'إرسال مستندات الهوية',
+    accurateInfo: 'يرجى تقديم معلومات دقيقة وصور واضحة للمستندات.',
+    country: 'بلد إصدار المستند',
+    searchCountry: 'ابحث عن بلدك...',
+    documentType: 'نوع المستند',
+    passport: 'جواز السفر',
+    nationalId: 'بطاقة الهوية الوطنية',
+    drivingLicense: 'رخصة القيادة',
+    documentNumber: 'رقم المستند (اختياري)',
+    enterNumber: 'أدخل رقم المستند',
+    frontSide: 'الوجه الأمامي للمستند',
+    backSide: 'الوجه الخلفي للمستند (إن وجد)',
+    selfie: 'صورة شخصية',
+    cancel: 'إلغاء',
+    submitting: 'جارٍ الإرسال...',
+    submitReview: 'إرسال للمراجعة'
+  },
+  hi: {
+    identity: 'पहचान सत्यापन',
+    secure: 'IG Official Platforms · सुरक्षित KYC',
+    notVerified: 'सत्यापित नहीं',
+    approved: 'स्वीकृत',
+    pending: 'समीक्षाधीन',
+    rejected: 'अस्वीकृत',
+    verified: 'पहचान सफलतापूर्वक सत्यापित',
+    verifiedText: 'IG Official Platforms ने आपकी पहचान सत्यापित कर दी है। आपका KYC पूरा हो गया है।',
+    verifiedOn: 'सत्यापन की तारीख:',
+    underReview: 'सत्यापन की समीक्षा जारी है',
+    submitted: 'आपके दस्तावेज़ सफलतापूर्वक जमा हो गए हैं। कृपया प्रतीक्षा करें।',
+    resubmission: 'दोबारा सत्यापन जमा करना आवश्यक है',
+    complete: 'अपना पहचान सत्यापन पूरा करें',
+    previousRejected: 'आपका पिछला आवेदन स्वीकृत नहीं हुआ। दस्तावेज़ जाँचकर दोबारा जमा करें',
+    verifySecurely: 'स्वीकृत पहचान दस्तावेज़ जमा करके सुरक्षित रूप से अपनी पहचान सत्यापित करें',
+    resubmit: 'दोबारा सत्यापन जमा करें',
+    verify: 'अपनी पहचान सत्यापित करें',
+    submitDocuments: 'पहचान दस्तावेज़ जमा करें',
+    accurateInfo: 'सही जानकारी और दस्तावेज़ों की स्पष्ट तस्वीरें दें।',
+    country: 'दस्तावेज़ जारी करने वाला देश',
+    searchCountry: 'अपना देश खोजें...',
+    documentType: 'दस्तावेज़ का प्रकार',
+    passport: 'पासपोर्ट',
+    nationalId: 'राष्ट्रीय पहचान पत्र',
+    drivingLicense: 'ड्राइविंग लाइसेंस',
+    documentNumber: 'दस्तावेज़ संख्या (वैकल्पिक)',
+    enterNumber: 'दस्तावेज़ संख्या दर्ज करें',
+    frontSide: 'दस्तावेज़ का सामने वाला भाग',
+    backSide: 'दस्तावेज़ का पिछला भाग (यदि लागू हो)',
+    selfie: 'सेल्फी फोटो',
+    cancel: 'रद्द करें',
+    submitting: 'जमा हो रहा है...',
+    submitReview: 'समीक्षा के लिए जमा करें'
+  },
+  ur: {
+    identity: 'شناخت کی تصدیق',
+    secure: 'IG Official Platforms · محفوظ KYC',
+    notVerified: 'تصدیق نہیں ہوئی',
+    approved: 'منظور شدہ',
+    pending: 'زیرِ جائزہ',
+    rejected: 'مسترد',
+    verified: 'شناخت کامیابی سے تصدیق ہو گئی',
+    verifiedText: 'IG Official Platforms نے آپ کی شناخت کی تصدیق کر دی ہے۔ آپ کی KYC مکمل ہو گئی ہے۔',
+    verifiedOn: 'تصدیق کی تاریخ:',
+    underReview: 'تصدیق زیرِ جائزہ ہے',
+    submitted: 'آپ کی دستاویزات کامیابی سے جمع ہو گئی ہیں۔ براہ کرم انتظار کریں۔',
+    resubmission: 'تصدیق دوبارہ جمع کرنا ضروری ہے',
+    complete: 'اپنی شناخت کی تصدیق مکمل کریں',
+    previousRejected: 'آپ کی پچھلی درخواست منظور نہیں ہوئی۔ دستاویزات دیکھ کر دوبارہ جمع کریں۔',
+    verifySecurely: 'منظور شدہ شناختی دستاویز جمع کر کے محفوظ طریقے سے اپنی شناخت کی تصدیق کریں۔',
+    resubmit: 'تصدیق دوبارہ جمع کریں',
+    verify: 'اپنی شناخت کی تصدیق کریں',
+    submitDocuments: 'شناختی دستاویزات جمع کریں',
+    accurateInfo: 'درست معلومات اور دستاویزات کی واضح تصاویر فراہم کریں۔',
+    country: 'دستاویز جاری کرنے والا ملک',
+    searchCountry: 'اپنا ملک تلاش کریں...',
+    documentType: 'دستاویز کی قسم',
+    passport: 'پاسپورٹ',
+    nationalId: 'قومی شناختی کارڈ',
+    drivingLicense: 'ڈرائیونگ لائسنس',
+    documentNumber: 'دستاویز نمبر (اختیاری)',
+    enterNumber: 'دستاویز نمبر درج کریں',
+    frontSide: 'دستاویز کا سامنے والا حصہ',
+    backSide: 'دستاویز کا پچھلا حصہ (اگر قابل اطلاق ہو)',
+    selfie: 'سیلفی تصویر',
+    cancel: 'منسوخ کریں',
+    submitting: 'جمع ہو رہا ہے...',
+    submitReview: 'جائزے کے لیے جمع کریں'
+  },
+  zh: {
+    identity: '身份验证',
+    secure: 'IG Official Platforms · 安全 KYC',
+    notVerified: '未验证',
+    approved: '已批准',
+    pending: '审核中',
+    rejected: '已拒绝',
+    verified: '身份验证成功',
+    verifiedText: 'IG Official Platforms 已验证您的身份。您的 KYC 验证已完成。',
+    verifiedOn: '验证日期：',
+    underReview: '身份正在审核中',
+    submitted: '您的文件已成功提交，请耐心等待。',
+    resubmission: '需要重新提交验证',
+    complete: '完成您的身份验证',
+    previousRejected: '您之前的申请未获批准。请检查文件后重新提交。',
+    verifySecurely: '提交认可的身份证明文件，安全地验证您的身份。',
+    resubmit: '重新提交验证',
+    verify: '验证您的身份',
+    submitDocuments: '提交身份文件',
+    accurateInfo: '请提供准确的信息和清晰的文件图片。',
+    country: '文件签发国家',
+    searchCountry: '搜索您的国家...',
+    documentType: '文件类型',
+    passport: '护照',
+    nationalId: '国家身份证',
+    drivingLicense: '驾驶执照',
+    documentNumber: '文件号码（选填）',
+    enterNumber: '输入文件号码',
+    frontSide: '文件正面',
+    backSide: '文件背面（如适用）',
+    selfie: '自拍照片',
+    cancel: '取消',
+    submitting: '正在提交...',
+    submitReview: '提交审核'
+  },
+  es: {
+    identity: 'Verificación de identidad',
+    secure: 'IG Official Platforms · KYC seguro',
+    notVerified: 'No verificado',
+    approved: 'Aprobado',
+    pending: 'Pendiente',
+    rejected: 'Rechazado',
+    verified: 'Identidad verificada correctamente',
+    verifiedText: 'IG Official Platforms ha verificado tu identidad. Tu verificación KYC está completa.',
+    verifiedOn: 'Verificado el:',
+    underReview: 'Verificación en revisión',
+    submitted: 'Tus documentos se enviaron correctamente. Por favor, espera.',
+    resubmission: 'Debes volver a enviar la verificación',
+    complete: 'Completa la verificación de identidad',
+    previousRejected: 'Tu solicitud anterior no fue aprobada. Revisa tus documentos y vuelve a enviarlos.',
+    verifySecurely: 'Verifica tu identidad de forma segura enviando un documento de identificación aceptado.',
+    resubmit: 'Volver a enviar verificación',
+    verify: 'Verificar tu identidad',
+    submitDocuments: 'Enviar documentos de identidad',
+    accurateInfo: 'Proporciona información correcta e imágenes claras de los documentos.',
+    country: 'País de emisión',
+    searchCountry: 'Busca tu país...',
+    documentType: 'Tipo de documento',
+    passport: 'Pasaporte',
+    nationalId: 'Documento nacional de identidad',
+    drivingLicense: 'Licencia de conducir',
+    documentNumber: 'Número de documento (opcional)',
+    enterNumber: 'Introduce el número de documento',
+    frontSide: 'Parte frontal del documento',
+    backSide: 'Parte posterior del documento (si corresponde)',
+    selfie: 'Foto selfie',
+    cancel: 'Cancelar',
+    submitting: 'Enviando...',
+    submitReview: 'Enviar para revisión'
+  },
+  fr: {
+    identity: 'Vérification d’identité',
+    secure: 'IG Official Platforms · KYC sécurisé',
+    notVerified: 'Non vérifié',
+    approved: 'Approuvé',
+    pending: 'En attente',
+    rejected: 'Rejeté',
+    verified: 'Identité vérifiée avec succès',
+    verifiedText: 'IG Official Platforms a vérifié votre identité. Votre vérification KYC est terminée.',
+    verifiedOn: 'Vérifié le :',
+    underReview: 'Vérification en cours',
+    submitted: 'Vos documents ont été envoyés avec succès. Veuillez patienter.',
+    resubmission: 'Une nouvelle soumission est nécessaire',
+    complete: 'Terminez la vérification de votre identité',
+    previousRejected: 'Votre demande précédente a été refusée. Vérifiez vos documents et soumettez-les à nouveau.',
+    verifySecurely: 'Vérifiez votre identité en toute sécurité en fournissant un document accepté.',
+    resubmit: 'Soumettre à nouveau',
+    verify: 'Vérifier votre identité',
+    submitDocuments: 'Soumettre les documents d’identité',
+    accurateInfo: 'Fournissez des informations exactes et des images nettes des documents.',
+    country: 'Pays de délivrance',
+    searchCountry: 'Rechercher votre pays...',
+    documentType: 'Type de document',
+    passport: 'Passeport',
+    nationalId: 'Carte nationale d’identité',
+    drivingLicense: 'Permis de conduire',
+    documentNumber: 'Numéro du document (facultatif)',
+    enterNumber: 'Saisissez le numéro du document',
+    frontSide: 'Recto du document',
+    backSide: 'Verso du document (si applicable)',
+    selfie: 'Photo selfie',
+    cancel: 'Annuler',
+    submitting: 'Envoi en cours...',
+    submitReview: 'Soumettre pour examen'
+  },
+  pt: {
+    identity: 'Verificação de identidade',
+    secure: 'IG Official Platforms · KYC seguro',
+    notVerified: 'Não verificado',
+    approved: 'Aprovado',
+    pending: 'Pendente',
+    rejected: 'Rejeitado',
+    verified: 'Identidade verificada com sucesso',
+    verifiedText: 'A IG Official Platforms verificou sua identidade. Sua verificação KYC foi concluída.',
+    verifiedOn: 'Verificado em:',
+    underReview: 'Verificação em análise',
+    submitted: 'Seus documentos foram enviados com sucesso. Aguarde.',
+    resubmission: 'É necessário reenviar a verificação',
+    complete: 'Conclua a verificação da sua identidade',
+    previousRejected: 'Sua solicitação anterior não foi aprovada. Revise seus documentos e envie novamente.',
+    verifySecurely: 'Verifique sua identidade com segurança enviando um documento de identificação aceito.',
+    resubmit: 'Reenviar verificação',
+    verify: 'Verificar sua identidade',
+    submitDocuments: 'Enviar documentos de identidade',
+    accurateInfo: 'Forneça informações corretas e imagens nítidas dos documentos.',
+    country: 'País de emissão',
+    searchCountry: 'Pesquise seu país...',
+    documentType: 'Tipo de documento',
+    passport: 'Passaporte',
+    nationalId: 'Carteira de identidade nacional',
+    drivingLicense: 'Carteira de motorista',
+    documentNumber: 'Número do documento (opcional)',
+    enterNumber: 'Digite o número do documento',
+    frontSide: 'Frente do documento',
+    backSide: 'Verso do documento (se aplicável)',
+    selfie: 'Foto selfie',
+    cancel: 'Cancelar',
+    submitting: 'Enviando...',
+    submitReview: 'Enviar para análise'
+  },
+  ru: {
+    identity: 'Подтверждение личности',
+    secure: 'IG Official Platforms · Безопасная проверка KYC',
+    notVerified: 'Не подтверждено',
+    approved: 'Одобрено',
+    pending: 'На рассмотрении',
+    rejected: 'Отклонено',
+    verified: 'Личность успешно подтверждена',
+    verifiedText: 'IG Official Platforms подтвердила вашу личность. Проверка KYC завершена.',
+    verifiedOn: 'Дата проверки:',
+    underReview: 'Проверка находится на рассмотрении',
+    submitted: 'Ваши документы успешно отправлены. Пожалуйста, подождите.',
+    resubmission: 'Требуется повторная отправка',
+    complete: 'Завершите подтверждение личности',
+    previousRejected: 'Предыдущая заявка не была одобрена. Проверьте документы и отправьте их снова.',
+    verifySecurely: 'Безопасно подтвердите личность, предоставив допустимый документ.',
+    resubmit: 'Отправить повторно',
+    verify: 'Подтвердить личность',
+    submitDocuments: 'Отправить документы личности',
+    accurateInfo: 'Укажите точные данные и приложите четкие изображения документов.',
+    country: 'Страна выдачи документа',
+    searchCountry: 'Найдите свою страну...',
+    documentType: 'Тип документа',
+    passport: 'Паспорт',
+    nationalId: 'Национальное удостоверение личности',
+    drivingLicense: 'Водительское удостоверение',
+    documentNumber: 'Номер документа (необязательно)',
+    enterNumber: 'Введите номер документа',
+    frontSide: 'Лицевая сторона документа',
+    backSide: 'Обратная сторона документа (если требуется)',
+    selfie: 'Селфи',
+    cancel: 'Отмена',
+    submitting: 'Отправка...',
+    submitReview: 'Отправить на проверку'
+  },
+  tr: {
+    identity: 'Kimlik Doğrulama',
+    secure: 'IG Official Platforms · Güvenli KYC',
+    notVerified: 'Doğrulanmadı',
+    approved: 'Onaylandı',
+    pending: 'Beklemede',
+    rejected: 'Reddedildi',
+    verified: 'Kimlik başarıyla doğrulandı',
+    verifiedText: 'Kimliğiniz IG Official Platforms tarafından doğrulandı. KYC doğrulamanız tamamlandı.',
+    verifiedOn: 'Doğrulama tarihi:',
+    underReview: 'Doğrulama inceleniyor',
+    submitted: 'Belgeleriniz başarıyla gönderildi. Lütfen bekleyin.',
+    resubmission: 'Doğrulamanın yeniden gönderilmesi gerekiyor',
+    complete: 'Kimlik doğrulamanızı tamamlayın',
+    previousRejected: 'Önceki başvurunuz onaylanmadı. Belgelerinizi kontrol edip tekrar gönderin.',
+    verifySecurely: 'Kabul edilen bir kimlik belgesi göndererek kimliğinizi güvenli şekilde doğrulayın.',
+    resubmit: 'Doğrulamayı yeniden gönder',
+    verify: 'Kimliğinizi doğrulayın',
+    submitDocuments: 'Kimlik belgelerini gönderin',
+    accurateInfo: 'Doğru bilgiler ve net belge görselleri sağlayın.',
+    country: 'Belgenin düzenlendiği ülke',
+    searchCountry: 'Ülkenizi arayın...',
+    documentType: 'Belge türü',
+    passport: 'Pasaport',
+    nationalId: 'Ulusal Kimlik Kartı',
+    drivingLicense: 'Sürücü Belgesi',
+    documentNumber: 'Belge numarası (isteğe bağlı)',
+    enterNumber: 'Belge numaranızı girin',
+    frontSide: 'Belgenin ön yüzü',
+    backSide: 'Belgenin arka yüzü (varsa)',
+    selfie: 'Selfie fotoğrafı',
+    cancel: 'İptal',
+    submitting: 'Gönderiliyor...',
+    submitReview: 'İncelemeye gönder'
+  }
+};
+const getKycText = (language, key) =>
+  kycTranslations[language]?.[key] || kycTranslations.en[key] || key;
 function App() {
   const [language, setLanguage] = useState(() => { try { return localStorage.getItem('igtrade-language') || 'en' } catch { return 'en' } })
   const t = (key) => uiTranslations[language]?.[key] || key
- 
+ // IGtrade: Automatically detect language from visitor IP country
+useEffect(() => {
+  let cancelled = false;
+
+  let savedLanguage = '';
+
+  try {
+    savedLanguage = localStorage.getItem('igtrade-language') || '';
+  } catch {}
+
+  // Keep the user's previously selected language
+  if (savedLanguage) return;
+
+  fetch('https://ipwho.is/')
+    .then(response => {
+      if (!response.ok) throw new Error('IP detection failed');
+      return response.json();
+    })
+    .then(data => {
+      if (cancelled || !data?.success || !data?.country) return;
+
+      const detectedLanguage = getLanguageForCountry(data.country);
+
+      setLanguage(detectedLanguage);
+
+      try {
+        localStorage.setItem('igtrade-language', detectedLanguage);
+      } catch {}
+    })
+    .catch(error => {
+      console.warn('Automatic language detection unavailable:', error);
+    });
+
+  return () => {
+    cancelled = true;
+  };
+}, []);
 const handlePasswordChange = async () => {
   if (!supabase || !authSession?.user) {
     setToast('Please sign in first.');
@@ -2396,6 +2869,7 @@ const [kycBackFile, setKycBackFile] = useState(null);
 const [kycSelfieFile, setKycSelfieFile] = useState(null);
 const [kycSaving, setKycSaving] = useState(false);
 const [showKycForm, setShowKycForm] = useState(false);
+const [showKycFullPage, setShowKycFullPage] = useState(false);
 const [showHomeKycCard, setShowHomeKycCard] = useState(true);
 const [kycMessage, setKycMessage] = useState('');
 
@@ -6988,30 +7462,50 @@ notifications.map(n => (
 {/* IGtrade Official KYC Verification */}
 {authSession?.user &&
   (kycRecord?.status !== 'Approved' || showHomeKycCard) && (
-  <section className="kyc-official-card">
+  <section className={`kyc-official-card ${showKycFullPage ? 'kyc-full-page' : ''}`}>
     <div className="kyc-official-header">
       <div className="kyc-brand-mark">IG</div>
       <div className="kyc-brand-title">
-        <strong>Identity Verification</strong>
-        <span>IG Official Platforms · Secure KYC</span>
+        <strong>{getKycText(language, 'identity')}</strong>
+        <span>{getKycText(language, 'secure')}</span>
       </div>
       <span className={`kyc-status-badge ${(kycRecord?.status || 'Required').toLowerCase()}`}>
-        {kycRecord?.status || 'Not Verified'}
+        {getKycText(
+  language,
+  kycRecord?.status === 'Approved'
+    ? 'approved'
+    : kycRecord?.status === 'Pending'
+      ? 'pending'
+      : kycRecord?.status === 'Rejected'
+        ? 'rejected'
+        : 'notVerified'
+)}
       </span>
+            {showKycFullPage && (
+        <button
+          type="button"
+          className="kyc-full-page-close"
+          onClick={() => {
+            setShowKycFullPage(false);
+            setShowKycForm(false);
+            setAssetsAction('MyProfile');
+          }}
+          aria-label="Close KYC"
+        >
+          ✕
+        </button>
+      )}
     </div>
 
     {kycRecord?.status === 'Approved' ? (
   <div className="kyc-status-content approved">
     <span className="kyc-status-icon approved">✓</span>
     <div>
-      <h3>Identity Verified Successfully</h3>
-      <p>
-        Your identity has been verified by IG Official Platforms.
-        Your KYC verification is complete.
-      </p>
+      <h3>{getKycText(language, 'verified')}</h3>
+      <p>{getKycText(language, 'verifiedText')}</p>
       {kycRecord.reviewed_at && (
         <small>
-          Verified on: {new Date(kycRecord.reviewed_at).toLocaleDateString()}
+          {getKycText(language, 'verifiedOn')} {new Date(kycRecord.reviewed_at).toLocaleDateString()}
         </small>
       )}
     </div>
@@ -7020,8 +7514,8 @@ notifications.map(n => (
       <div className="kyc-status-content">
         <span className="kyc-status-icon">◷</span>
         <div>
-          <h3>Verification Under Review</h3>
-          <p>Your documents have been submitted successfully. Please wait......</p>
+          <h3>{getKycText(language, 'underReview')}</h3>
+         <p>{getKycText(language, 'submitted')}</p>
         </div>
       </div>
     ) : (
@@ -7033,13 +7527,13 @@ notifications.map(n => (
           <div>
             <h3>
               {kycRecord?.status === 'Rejected'
-                ? 'Verification Requires Resubmission'
-                : 'Complete Your Identity Verification'}
+  ? getKycText(language, 'resubmission')
+  : getKycText(language, 'complete')}
             </h3>
             <p>
               {kycRecord?.status === 'Rejected'
-                ? (kycRecord.admin_note || 'Your previous submission was not approved. Please review your documents and submit again.')
-                : 'Verify your identity securely by submitting an accepted identification document.'}
+  ? (kycRecord.admin_note || getKycText(language, 'previousRejected'))
+  : getKycText(language, 'verifySecurely')}
             </p>
           </div>
         </div>
@@ -7048,31 +7542,45 @@ notifications.map(n => (
           <button
             type="button"
             className="kyc-official-button"
-            onClick={() => {
-              setKycMessage('');
-              setShowKycForm(true);
-            }}
+            onOpenKyc={() => {
+  setKycMessage('');
+  setShowKycForm(true);
+  setShowKycFullPage(true);
+  setAssetsAction('');
+}}
           >
             <span>◈</span>
-            {kycRecord?.status === 'Rejected' ? 'Resubmit Verification' : 'Verify Your Identity'}
+            {kycRecord?.status === 'Rejected'
+  ? getKycText(language, 'resubmit')
+  : getKycText(language, 'verify')}
             <span>→</span>
           </button>
         ) : (
           <div className="kyc-official-form">
             <div className="kyc-form-heading">
-              <h3>Submit Identity Documents</h3>
-              <p>Provide accurate information and clear document images.</p>
+              <h3>{getKycText(language, 'submitDocuments')}</h3>
+<p>{getKycText(language, 'accurateInfo')}</p>
             </div>
-            <label className="kyc-field-label">Country of Issue</label>
+            <label className="kyc-field-label">
+  {getKycText(language, 'country')}
+</label>
 <div className="kyc-country-search">
   <input
     type="text"
     className="kyc-field"
-    placeholder="Search your country..."
+   placeholder={getKycText(language, 'searchCountry')}
     value={kycCountry}
     onChange={e => {
-      setKycCountry(e.target.value);
-    }}
+  const selectedCountry = e.target.value;
+  setKycCountry(selectedCountry);
+
+  const nextLanguage = getLanguageForCountry(selectedCountry);
+  setLanguage(nextLanguage);
+
+  try {
+    localStorage.setItem('igtrade-language', nextLanguage);
+  } catch {}
+}}
     list="kyc-country-list"
     autoComplete="off"
   />
@@ -7280,27 +7788,33 @@ notifications.map(n => (
   ))}
 </datalist>
 </div>
-            <label className="kyc-field-label">Document Type</label>
+           <label className="kyc-field-label">
+  {getKycText(language, 'documentType')}
+</label>
             <select
               className="kyc-field"
               value={kycDocumentType}
               onChange={e => setKycDocumentType(e.target.value)}
             >
-              <option value="Passport">Passport</option>
-              <option value="National ID">National ID Card</option>
-              <option value="Driving License">Driving License</option>
+              <option value="Passport">{getKycText(language, 'passport')}</option>
+<option value="National ID">{getKycText(language, 'nationalId')}</option>
+<option value="Driving License">{getKycText(language, 'drivingLicense')}</option>
             </select>
 
-            <label className="kyc-field-label">Document Number (Optional)</label>
+            <label className="kyc-field-label">
+  {getKycText(language, 'documentNumber')}
+</label>
             <input
               className="kyc-field"
               type="text"
               value={kycDocumentNumber}
               onChange={e => setKycDocumentNumber(e.target.value)}
-              placeholder="Enter your document number"
+             placeholder={getKycText(language, 'enterNumber')}
             />
 
-            <label className="kyc-field-label">Document Front Side</label>
+            <label className="kyc-field-label">
+  {getKycText(language, 'frontSide')}
+</label>
             <input
               className="kyc-field kyc-file-input"
               type="file"
@@ -7308,7 +7822,9 @@ notifications.map(n => (
               onChange={e => setKycFrontFile(e.target.files?.[0] || null)}
             />
 
-            <label className="kyc-field-label">Document Back Side (If Applicable)</label>
+            <label className="kyc-field-label">
+  {getKycText(language, 'backSide')}
+</label>
             <input
               className="kyc-field kyc-file-input"
               type="file"
@@ -7316,7 +7832,9 @@ notifications.map(n => (
               onChange={e => setKycBackFile(e.target.files?.[0] || null)}
             />
 
-            <label className="kyc-field-label">Selfie Photo</label>
+           <label className="kyc-field-label">
+  {getKycText(language, 'selfie')}
+</label>
             <input
               className="kyc-field kyc-file-input"
               type="file"
@@ -7334,7 +7852,7 @@ notifications.map(n => (
                 className="kyc-cancel-button"
                 onClick={() => setShowKycForm(false)}
               >
-                Cancel
+                {getKycText(language, 'cancel')}
               </button>
 
               <button
@@ -7343,7 +7861,9 @@ notifications.map(n => (
                 disabled={kycSaving}
                 onClick={submitKyc}
               >
-                {kycSaving ? 'Submitting...' : 'Submit for Review'}
+                {kycSaving
+  ? getKycText(language, 'submitting')
+  : getKycText(language, 'submitReview')}
               </button>
             </div>
           </div>
@@ -11319,10 +11839,16 @@ setTransferAmount(String(available));
       </div>
 
       <div className="myprofile-popup-content">
-        <MyProfile
+       <MyProfile
   session={authSession}
   supabase={supabase}
   kycRecord={kycRecord}
+  language={language}
+  kycText={(key) => getKycText(language, key)}
+  onOpenKyc={() => {
+    setKycMessage('');
+    setShowKycForm(true);
+  }}
 />
       </div>
     </div>

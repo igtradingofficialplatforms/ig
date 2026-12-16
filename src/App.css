@@ -12162,3 +12162,57 @@ button.withdraw-back-btn:hover {
   color: #eadada;
   line-height: 1.7;
 }
+/* IGtrade Full Page KYC */
+.kyc-official-card.kyc-full-page {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 999999 !important;
+  width: 100% !important;
+  height: 100dvh !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 28px 20px !important;
+  overflow-y: auto !important;
+  border-radius: 0 !important;
+  background: #080d18 !important;
+  box-sizing: border-box !important;
+}
+
+.kyc-full-page-close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 50%;
+  background: #172033;
+  color: #ffffff;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.kyc-full-page .kyc-official-header,
+.kyc-full-page .kyc-official-form {
+  width: 100%;
+  max-width: 680px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.kyc-full-page .kyc-status-content {
+  max-width: 680px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+@media (max-width: 600px) {
+  .kyc-official-card.kyc-full-page {
+    padding: 20px 14px !important;
+  }
+
+  .kyc-full-page-close {
+    top: 12px;
+    right: 12px;
+  }
+}

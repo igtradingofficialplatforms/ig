@@ -25,7 +25,7 @@ const emptyProfile = {
   avatar_url: ''
 }
 
-export default function MyProfile({ session, supabase, onProfileUpdate, kycRecord }) {
+export default function MyProfile({ session, supabase, onProfileUpdate, kycRecord, language, kycText, onOpenKyc }) {
   const [profile, setProfile] = useState(emptyProfile)
   const [originalProfile, setOriginalProfile] = useState(emptyProfile)
   const [loading, setLoading] = useState(true)
@@ -37,7 +37,7 @@ export default function MyProfile({ session, supabase, onProfileUpdate, kycRecor
   const [messageType, setMessageType] = useState('success')
 const [showKycDetails, setShowKycDetails] = useState(false)
   const user = session?.user
-
+const kt = (key, fallback) => kycText?.(key) || fallback;
   useEffect(() => {
     if (!photo) {
       setPhotoPreview('')
@@ -288,26 +288,60 @@ const [showKycDetails, setShowKycDetails] = useState(false)
     </span>
 
     <span className="mp-kyc-menu-text">
-      <strong>KYC Verification</strong>
-      <small>Identity verification and status details</small>
+     <strong>{kt('identity', 'KYC Verification')}</strong>
+<small>{kt('secure', 'Identity verification and status details')}</small>
     </span>
 
     <span className={`mp-kyc-badge ${(kycRecord?.status || 'not-submitted').toLowerCase()}`}>
-      {kycRecord?.status || 'Not Submitted'}
+      {kycRecord?.status === 'Approved'
+  ? kt('approved', 'Approved')
+  : kycRecord?.status === 'Pending'
+    ? kt('pending', 'Pending')
+    : kycRecord?.status === 'Rejected'
+      ? kt('rejected', 'Rejected')
+      : kt('notVerified', 'Not Submitted')}
     </span>
 
     <span className="mp-kyc-menu-arrow">›</span>
   </button>
 </section>
+{/* IGtrade Official KYC Verification Action */}
+{(!kycRecord || kycRecord.status !== 'Approved') && (
+  <div className="mp-kyc-action">
+    <div className="mp-kyc-action-heading">
+      <strong>
+        {kycRecord?.status === 'Pending'
+          ? kt('underReview', 'Verification Under Review')
+          : kycRecord?.status === 'Rejected'
+            ? kt('rejected', 'Verification Rejected')
+            : kt('notVerified', 'Not Verified')}
+      </strong>
 
+      <p>
+        {kycRecord?.status === 'Pending'
+          ? kt('submitted', 'Your documents have been submitted and are under review.')
+          : kt('submitDocuments', 'Submit your identity documents to verify your account.')}
+      </p>
+    </div>
+
+    <button
+      type="button"
+      className="mp-kyc-submit-button"
+      onClick={() => onOpenKyc?.()}
+    >
+      {kt('submitDocuments', 'Submit Identity Documents')}
+      <span>›</span>
+    </button>
+  </div>
+)}
 {/* KYC Verification Details */}
 {showKycDetails && (
   <section className="mp-card mp-kyc-card">
     <div className="mp-section-heading">
       <div>
-        <h3>Identity Verification</h3>
+       <h3>{kt('identity', 'Identity Verification')}</h3>
         <p className="mp-section-subtitle">
-          IG Official Platforms · KYC Verification Status
+          {kt('secure', 'IG Official Platforms · KYC Verification Status')}
         </p>
       </div>
 
@@ -316,47 +350,35 @@ const [showKycDetails, setShowKycDetails] = useState(false)
         className="mp-edit"
         onClick={() => setShowKycDetails(false)}
       >
-        <FiX /> Close
+       <FiX /> {kt('cancel', 'Close')}
       </button>
     </div>
 
     {!kycRecord ? (
       <div className="mp-kyc-content not-submitted">
-        <strong>Verification Not Submitted</strong>
-        <p>
-          Please submit your identity documents to complete
-          your account verification.
-        </p>
+       <strong>{kt('notVerified', 'Verification Not Submitted')}</strong>
+<p>{kt('submitDocuments', 'Please submit your identity documents to complete your account verification.')}</p>
       </div>
     ) : (
       <div className={`mp-kyc-content ${kycRecord.status.toLowerCase()}`}>
         {kycRecord.status === 'Approved' ? (
           <>
-            <strong>Identity Verified Successfully</strong>
-            <p>
-              Your identity has been verified by IG Official Platforms.
-              Your KYC verification is complete.
-            </p>
+           <strong>{kt('verified', 'Identity Verified Successfully')}</strong>
+<p>{kt('verifiedText', 'Your identity has been verified by IG Official Platforms. Your KYC verification is complete.')}</p>
           </>
         ) : kycRecord.status === 'Pending' ? (
           <>
-            <strong>Verification Under Review</strong>
-            <p>
-              Your documents have been submitted successfully.
-              Our verification team is reviewing your information.
-            </p>
+           <strong>{kt('underReview', 'Verification Under Review')}</strong>
+<p>{kt('submitted', 'Your documents have been submitted successfully. Our verification team is reviewing your information.')}</p>
           </>
         ) : kycRecord.status === 'Rejected' ? (
           <>
-            <strong>Verification Rejected</strong>
-            <p>
-              Your KYC submission was not approved.
-              Please review the reason below and submit your documents again.
-            </p>
+           <strong>{kt('rejected', 'Verification Rejected')}</strong>
+<p>{kt('resubmission', 'Your KYC submission was not approved. Please review the reason below and submit your documents again.')}</p>
 
             {kycRecord.admin_note && (
               <div className="mp-kyc-reason">
-                <strong>Admin Review Reason</strong>
+                <strong>{kt('previousRejected', 'IG Review Reason')}</strong>
                 <p>{kycRecord.admin_note}</p>
               </div>
             )}
@@ -364,10 +386,10 @@ const [showKycDetails, setShowKycDetails] = useState(false)
         ) : null}
 
         <div className="mp-kyc-details">
-          <span><strong>Country:</strong> {kycRecord.country || '—'}</span>
-          <span><strong>Document:</strong> {kycRecord.document_type || '—'}</span>
+          <span><strong>{kt('country', 'Country')}:</strong> {kycRecord.country || '—'}</span>
+          <span><strong>{kt('documentType', 'Document')}:</strong>{kycRecord.document_type || '—'}</span>
           <span>
-            <strong>Submitted:</strong>{' '}
+            <strong>{kt('submittedDate', 'Submitted')}:</strong>{' '}
             {kycRecord.created_at
               ? new Date(kycRecord.created_at).toLocaleDateString()
               : '—'}
@@ -375,7 +397,7 @@ const [showKycDetails, setShowKycDetails] = useState(false)
 
           {kycRecord.reviewed_at && (
             <span>
-              <strong>Reviewed:</strong>{' '}
+              <strong>{kt('reviewed', 'Reviewed')}:</strong>{' '}
               {new Date(kycRecord.reviewed_at).toLocaleDateString()}
             </span>
           )}
