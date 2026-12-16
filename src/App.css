@@ -11415,3 +11415,750 @@ button.withdraw-back-btn:hover {
     box-sizing: border-box;
   }
 }
+
+/* =========================================
+   IGTRADE OFFICIAL KYC VERIFICATION
+   Premium Dark + Official Gold Theme
+========================================= */
+
+.kyc-official-card {
+  position: relative;
+  width: 100%;
+  margin: 22px 0;
+  padding: 24px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at top right, rgba(212,175,55,.10), transparent 42%),
+    linear-gradient(145deg, #17191f, #101116);
+  border: 1px solid rgba(212,175,55,.30);
+  border-radius: 18px;
+  box-shadow: 0 12px 35px rgba(0,0,0,.22);
+  color: #f5f5f7;
+}
+
+.kyc-official-header {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding-bottom: 19px;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+
+.kyc-brand-mark {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #fff0b5, #d4af37, #a77b22);
+  color: #17130b;
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: -1px;
+  box-shadow: 0 5px 18px rgba(212,175,55,.18);
+}
+
+.kyc-brand-title {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  flex: 1;
+}
+
+.kyc-brand-title strong {
+  font-size: 16px;
+  font-weight: 800;
+  color: #fff;
+}
+
+.kyc-brand-title span {
+  color: #999da8;
+  font-size: 11px;
+}
+
+.kyc-status-badge {
+  flex-shrink: 0;
+  padding: 7px 11px;
+  border-radius: 30px;
+  background: rgba(212,175,55,.12);
+  border: 1px solid rgba(212,175,55,.25);
+  color: #e5c66d;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.kyc-status-badge.pending {
+  color: #f5c66b;
+  background: rgba(245,158,11,.10);
+  border-color: rgba(245,158,11,.25);
+}
+
+.kyc-status-badge.rejected {
+  color: #ff7777;
+  background: rgba(239,68,68,.10);
+  border-color: rgba(239,68,68,.25);
+}
+
+.kyc-status-content {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  padding: 23px 0;
+}
+
+.kyc-status-icon {
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  background: rgba(212,175,55,.12);
+  border: 1px solid rgba(212,175,55,.22);
+  color: #e5bd65;
+  font-size: 23px;
+  font-weight: 800;
+}
+
+.kyc-status-content h3 {
+  margin: 1px 0 7px;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.kyc-status-content p {
+  max-width: 650px;
+  margin: 0;
+  color: #a7aab4;
+  font-size: 13px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.kyc-official-button {
+  min-height: 45px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 20px;
+  border: 1px solid rgba(255,225,145,.4);
+  border-radius: 10px;
+  background: linear-gradient(120deg, #fff0b5, #e4bd55, #b8860b);
+  color: #17130b;
+  font-size: 13px;
+  font-weight: 850;
+  cursor: pointer;
+  transition: .2s ease;
+  box-shadow: 0 5px 18px rgba(212,175,55,.15);
+}
+
+.kyc-official-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(212,175,55,.25);
+}
+
+.kyc-official-button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.kyc-official-form {
+  margin-top: 8px;
+  padding: 21px;
+  border: 1px solid rgba(255,255,255,.09);
+  border-radius: 14px;
+  background: rgba(8,10,15,.48);
+}
+
+.kyc-form-heading {
+  margin-bottom: 20px;
+}
+
+.kyc-form-heading h3 {
+  margin: 0 0 6px;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.kyc-form-heading p {
+  margin: 0;
+  color: #999da8;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.kyc-field-label {
+  display: block;
+  margin: 15px 0 7px;
+  color: #d7d8de;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.kyc-field {
+  display: block;
+  width: 100%;
+  min-height: 45px;
+  padding: 11px 13px;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 9px;
+  outline: none;
+  background: #171a22;
+  color: #f5f5f7;
+  font-family: inherit;
+  font-size: 13px;
+  box-sizing: border-box;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+.kyc-field:focus {
+  border-color: #d4af37;
+  box-shadow: 0 0 0 3px rgba(212,175,55,.10);
+}
+
+.kyc-field option {
+  background: #171a22;
+  color: #fff;
+}
+
+.kyc-file-input {
+  padding: 9px;
+  color: #b9bbc4;
+}
+
+.kyc-file-input::file-selector-button {
+  margin-right: 12px;
+  padding: 8px 12px;
+  border: 1px solid rgba(212,175,55,.3);
+  border-radius: 7px;
+  background: rgba(212,175,55,.12);
+  color: #e8cb78;
+  font-size: 11px;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.kyc-security-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 19px;
+  padding: 13px;
+  border: 1px solid rgba(212,175,55,.16);
+  border-radius: 9px;
+  background: rgba(212,175,55,.06);
+  color: #b8b9c1;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.kyc-security-note span {
+  color: #e5bd65;
+  font-size: 17px;
+}
+
+.kyc-form-message {
+  margin: 13px 0 0;
+  color: #f0bd66;
+  font-size: 12px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.kyc-form-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.kyc-cancel-button {
+  min-height: 43px;
+  padding: 0 17px;
+  border: 1px solid rgba(255,255,255,.14);
+  border-radius: 9px;
+  background: #20232c;
+  color: #d7d8de;
+  font-size: 12px;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.kyc-cancel-button:hover {
+  background: #292d38;
+}
+
+@media (max-width: 600px) {
+  .kyc-official-card {
+    margin: 14px 0;
+    padding: 16px;
+    border-radius: 14px;
+  }
+
+  .kyc-official-header {
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .kyc-brand-mark {
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+  }
+
+  .kyc-brand-title strong {
+    font-size: 14px;
+  }
+
+  .kyc-brand-title span {
+    font-size: 10px;
+  }
+
+  .kyc-status-badge {
+    margin-left: auto;
+    font-size: 10px;
+  }
+
+  .kyc-status-content {
+    gap: 11px;
+    padding: 19px 0;
+  }
+
+  .kyc-status-icon {
+    width: 37px;
+    height: 37px;
+    font-size: 19px;
+  }
+
+  .kyc-status-content h3 {
+    font-size: 15px;
+  }
+
+  .kyc-status-content p {
+    font-size: 12px;
+  }
+
+  .kyc-official-button {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .kyc-official-form {
+    padding: 14px;
+  }
+
+  .kyc-form-actions {
+    flex-direction: column-reverse;
+  }
+
+  .kyc-form-actions button {
+    width: 100%;
+  }
+}
+
+/* =====================================
+   IGTRADE OFFICIAL KYC VERIFICATION
+===================================== */
+
+.kyc-official-card {
+  width: 100%;
+  margin: 20px 0;
+  padding: 22px;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  border-radius: 18px;
+  background: linear-gradient(145deg, #171b24, #0d1119);
+  color: #f5f5f5;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.22);
+}
+
+.kyc-official-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.18);
+}
+
+.kyc-brand-mark {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #f4d477, #b68a25);
+  color: #171717;
+  font-size: 20px;
+  font-weight: 900;
+}
+
+.kyc-brand-title {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.kyc-brand-title strong {
+  color: #f4d477;
+  font-size: 16px;
+}
+
+.kyc-brand-title span {
+  color: #9299a6;
+  font-size: 11px;
+}
+
+.kyc-status-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 11px;
+  border-radius: 30px;
+  background: rgba(212, 175, 55, 0.12);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  color: #f4d477;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.kyc-status-badge.pending {
+  color: #f4d477;
+}
+
+.kyc-status-badge.rejected {
+  color: #ff7777;
+  border-color: rgba(255, 90, 90, 0.35);
+  background: rgba(255, 70, 70, 0.1);
+}
+
+.kyc-status-content {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  padding: 20px 0;
+}
+
+.kyc-status-icon {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: rgba(212, 175, 55, 0.13);
+  color: #f4d477;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.kyc-status-content h3 {
+  margin: 0 0 7px;
+  color: #f5d77a;
+  font-size: 16px;
+}
+
+.kyc-status-content p {
+  margin: 0;
+  color: #a6adba;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.kyc-official-button {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 11px 18px;
+  border: 0;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #f4d477, #c69b36);
+  color: #171717;
+  font-weight: 800;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.kyc-official-button:hover {
+  filter: brightness(1.08);
+}
+
+.kyc-official-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.kyc-official-form {
+  padding-top: 18px;
+}
+
+.kyc-form-heading h3 {
+  margin: 0 0 6px;
+  color: #f4d477;
+  font-size: 17px;
+}
+
+.kyc-form-heading p {
+  margin: 0 0 18px;
+  color: #9ca3af;
+  font-size: 12px;
+}
+
+.kyc-field-label {
+  display: block;
+  margin: 14px 0 7px;
+  color: #d7dbe2;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.kyc-field {
+  width: 100%;
+  min-height: 43px;
+  padding: 10px 12px;
+  border: 1px solid rgba(212, 175, 55, 0.22);
+  border-radius: 8px;
+  outline: none;
+  background: #111722;
+  color: #f5f5f5;
+  font-size: 13px;
+}
+
+.kyc-field:focus {
+  border-color: #d8b44e;
+  box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.1);
+}
+
+.kyc-field option {
+  background: #111722;
+  color: #fff;
+}
+
+.kyc-file-input {
+  padding: 9px;
+}
+
+.kyc-file-input::file-selector-button {
+  margin-right: 10px;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: rgba(212, 175, 55, 0.18);
+  color: #f4d477;
+  cursor: pointer;
+}
+
+.kyc-security-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-top: 18px;
+  padding: 12px;
+  border: 1px solid rgba(212, 175, 55, 0.15);
+  border-radius: 9px;
+  background: rgba(212, 175, 55, 0.06);
+  color: #b9c0cb;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.kyc-security-note span {
+  color: #f4d477;
+}
+
+.kyc-form-message {
+  margin-top: 13px;
+  color: #f4d477;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.kyc-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+
+.kyc-cancel-button {
+  min-height: 42px;
+  padding: 10px 17px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 8px;
+  background: transparent;
+  color: #d1d5db;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .kyc-official-card {
+    padding: 15px;
+  }
+
+  .kyc-official-header {
+    gap: 9px;
+  }
+
+  .kyc-status-badge {
+    margin-left: auto;
+  }
+
+  .kyc-form-actions {
+    flex-direction: column-reverse;
+  }
+
+  .kyc-form-actions button {
+    width: 100%;
+  }
+
+  .kyc-official-button {
+    width: 100%;
+  }
+}
+/* =====================================
+   IGTRADE OFFICIAL KYC APPROVED DESIGN
+===================================== */
+
+/* Approved status badge */
+.kyc-status-badge.approved {
+  background: rgba(34, 197, 94, 0.14);
+  color: #22c55e;
+  border: 1px solid rgba(34, 197, 94, 0.45);
+  font-weight: 800;
+  box-shadow: 0 0 12px rgba(34, 197, 94, 0.12);
+}
+
+/* Approved verification content */
+.kyc-status-content.approved {
+  background: linear-gradient(
+    135deg,
+    rgba(34, 197, 94, 0.12),
+    rgba(212, 175, 55, 0.07)
+  );
+  border: 1px solid rgba(34, 197, 94, 0.35);
+  border-radius: 16px;
+  padding: 20px;
+}
+
+/* Green verified icon */
+.kyc-status-icon.approved {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  border-radius: 50%;
+  background: rgba(34, 197, 94, 0.16);
+  border: 1px solid rgba(34, 197, 94, 0.55);
+  color: #22c55e;
+  font-size: 25px;
+  font-weight: 900;
+  box-shadow: 0 0 16px rgba(34, 197, 94, 0.18);
+}
+
+/* Verified title */
+.kyc-status-content.approved h3 {
+  color: #39d98a;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+}
+
+/* Verified description */
+.kyc-status-content.approved p {
+  color: #d5e8dc;
+  line-height: 1.7;
+}
+
+/* Verified date */
+.kyc-status-content.approved small {
+  display: inline-block;
+  margin-top: 10px;
+  color: #d4af37;
+  font-weight: 700;
+  font-size: 12px;
+}
+/* IGTRADE OFFICIAL KYC PENDING DESIGN */
+
+.kyc-status-badge.pending {
+  background: rgba(212, 175, 55, 0.14);
+  color: #d4af37;
+  border: 1px solid rgba(212, 175, 55, 0.5);
+  font-weight: 800;
+  box-shadow: 0 0 12px rgba(212, 175, 55, 0.12);
+}
+
+.kyc-status-content.pending {
+  background: linear-gradient(
+    135deg,
+    rgba(212, 175, 55, 0.12),
+    rgba(212, 175, 55, 0.04)
+  );
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.kyc-status-icon.pending {
+  color: #d4af37;
+  background: rgba(212, 175, 55, 0.15);
+  border: 1px solid rgba(212, 175, 55, 0.5);
+  box-shadow: 0 0 14px rgba(212, 175, 55, 0.15);
+}
+
+.kyc-status-content.pending h3 {
+  color: #e5c45b;
+  font-weight: 800;
+}
+
+.kyc-status-content.pending p {
+  color: #e2dccb;
+  line-height: 1.7;
+}
+/* IGTRADE OFFICIAL KYC REJECTED DESIGN */
+
+.kyc-status-badge.rejected {
+  background: rgba(239, 68, 68, 0.13);
+  color: #ef6464;
+  border: 1px solid rgba(239, 68, 68, 0.45);
+  font-weight: 800;
+}
+
+.kyc-status-content.rejected {
+  background: linear-gradient(
+    135deg,
+    rgba(239, 68, 68, 0.12),
+    rgba(212, 175, 55, 0.04)
+  );
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.kyc-status-icon.rejected {
+  color: #ef6464;
+  background: rgba(239, 68, 68, 0.14);
+  border: 1px solid rgba(239, 68, 68, 0.5);
+}
+
+.kyc-status-content.rejected h3 {
+  color: #ff7777;
+  font-weight: 800;
+}
+
+.kyc-status-content.rejected p {
+  color: #eadada;
+  line-height: 1.7;
+}

@@ -26,7 +26,40 @@ const emailParts = [
 ];
 
 const emailDomains = ['gmail.com', 'hotmail.com', 'yahoo.com', 'outlook.com'];
+// IGtrade Official Email Provider Allowlist
+const allowedRegistrationEmailDomains = new Set([
+  // Google
+  'gmail.com',
+  'googlemail.com',
 
+  // Yahoo
+  'yahoo.com',
+  'yahoo.co.uk',
+  'yahoo.co.in',
+  'yahoo.ca',
+  'yahoo.com.au',
+  'yahoo.co.jp',
+  'yahoo.fr',
+  'yahoo.de',
+
+  // Microsoft
+  'hotmail.com',
+  'hotmail.co.uk',
+  'hotmail.fr',
+  'hotmail.de',
+  'outlook.com',
+  'outlook.co.uk',
+  'outlook.fr',
+  'outlook.de',
+  'live.com',
+  'live.co.uk',
+  'msn.com',
+
+  // Apple
+  'icloud.com',
+  'me.com',
+  'mac.com'
+]);
 const demoWithdrawals = emailDomains.flatMap(domain =>
   emailParts.map((part, index) => ({
     id: `${domain}-${index}`,
@@ -2352,6 +2385,176 @@ const [showAuthConfirm, setShowAuthConfirm] = useState(false);
 const [otpCode, setOtpCode] = useState('')
 const [otpEmail, setOtpEmail] = useState('')
   const [authSession, setAuthSession] = useState(null)
+
+// KYC state
+const [kycRecord, setKycRecord] = useState(null);
+const [kycCountry, setKycCountry] = useState('');
+const [kycDocumentType, setKycDocumentType] = useState('Passport');
+const [kycDocumentNumber, setKycDocumentNumber] = useState('');
+const [kycFrontFile, setKycFrontFile] = useState(null);
+const [kycBackFile, setKycBackFile] = useState(null);
+const [kycSelfieFile, setKycSelfieFile] = useState(null);
+const [kycSaving, setKycSaving] = useState(false);
+const [showKycForm, setShowKycForm] = useState(false);
+const [showHomeKycCard, setShowHomeKycCard] = useState(true);
+const [kycMessage, setKycMessage] = useState('');
+
+const loadKycRecord = async () => {
+  if (!supabase || !authSession?.user?.id) return;
+
+  const { data, error } = await supabase
+    .from('kyc_submissions')
+    .select('*')
+    .eq('user_id', authSession.user.id)
+    .order('created_at', { ascending: false })
+    .limit(1)
+    .maybeSingle();
+
+  if (error) {
+    console.error('KYC loading failed:', error);
+    return;
+  }
+
+  setKycRecord(data || null);
+};
+
+useEffect(() => {
+  if (!authSession?.user?.id) {
+    setKycRecord(null);
+    return;
+  }
+
+  // Load KYC status immediately
+  loadKycRecord();
+
+  // Refresh KYC status every 5 seconds
+  const kycRefreshInterval = setInterval(() => {
+    loadKycRecord();
+  }, 5000);
+
+  // Stop refreshing when user leaves or logs out
+  return () => {
+    clearInterval(kycRefreshInterval);
+  };
+}, [authSession?.user?.id]);
+const submitKyc = async () => {
+  if (!supabase || !authSession?.user?.id) {
+    setKycMessage('Please sign in first.');
+    return;
+  }
+
+  if (!kycCountry || !kycDocumentType || !kycFrontFile || !kycSelfieFile) {
+    setKycMessage('Please complete all required fields and upload the required documents.');
+    return;
+  }
+
+  if (kycRecord?.status === 'Pending' || kycRecord?.status === 'Approved') {
+    setKycMessage('You already have a pending or approved KYC submission.');
+    return;
+  }
+
+  const allowedTypes = ['image/jpeg', 'image/png', 'image/webp', 'application/pdf'];
+  const imageTypes = ['image/jpeg', 'image/png', 'image/webp'];
+  const files = [kycFrontFile, kycBackFile, kycSelfieFile].filter(Boolean);
+
+  for (const file of files) {
+    if (file.size > 10 * 1024 * 1024 || !allowedTypes.includes(file.type)) {
+      setKycMessage('Files must be JPG, PNG, WEBP or PDF and no larger than 10 MB.');
+      return;
+    }
+  }
+
+  if (!imageTypes.includes(kycSelfieFile.type)) {
+    setKycMessage('Selfie must be a JPG, PNG or WEBP image.');
+    return;
+  }
+
+  setKycSaving(true);
+  setKycMessage('');
+
+  const userId = authSession.user.id;
+  const uploadedPaths = [];
+
+  try {
+    const uploadFile = async (file, label) => {
+      if (!file) return null;
+
+      const extension = file.name.split('.').pop()?.toLowerCase() || 'file';
+      const path = `${userId}/${crypto.randomUUID()}-${label}.${extension}`;
+
+      const { error } = await supabase.storage
+        .from('kyc-documents')
+        .upload(path, file, {
+          contentType: file.type,
+          upsert: false
+        });
+
+      if (error) throw error;
+
+      uploadedPaths.push(path);
+      return path;
+    };
+
+    const frontPath = await uploadFile(kycFrontFile, 'front');
+    const backPath = await uploadFile(kycBackFile, 'back');
+    const selfiePath = await uploadFile(kycSelfieFile, 'selfie');
+
+    const { error } = await supabase
+      .from('kyc_submissions')
+      .insert({
+        user_id: userId,
+        country: kycCountry,
+        document_type: kycDocumentType,
+        document_number: kycDocumentNumber.trim() || null,
+        front_path: frontPath,
+        back_path: backPath,
+        selfie_path: selfiePath,
+        status: 'Pending'
+      });
+
+    if (error) throw error;
+
+    await loadKycRecord();
+
+    setKycFrontFile(null);
+    setKycBackFile(null);
+    setKycSelfieFile(null);
+    setKycDocumentNumber('');
+    setShowKycForm(false);
+    setKycMessage('KYC submitted successfully. Waiting for admin review.');
+  } catch (error) {
+    console.error('KYC submission failed:', error);
+
+    if (uploadedPaths.length) {
+      await supabase.storage
+        .from('kyc-documents')
+        .remove(uploadedPaths);
+    }
+
+    setKycMessage('KYC submission failed: ' + error.message);
+  } finally {
+    setKycSaving(false);
+  }
+};
+// Hide approved KYC card from Home after 5 seconds
+useEffect(() => {
+  if (!authSession?.user?.id || kycRecord?.status !== 'Approved') {
+    setShowHomeKycCard(true);
+    return;
+  }
+
+  setShowHomeKycCard(true);
+
+  const timer = setTimeout(() => {
+    setShowHomeKycCard(false);
+  }, 5000);
+
+  return () => clearTimeout(timer);
+}, [
+  authSession?.user?.id,
+  kycRecord?.status,
+  kycRecord?.reviewed_at
+]);
   const loadNotifications = async () => {
   if (!supabase || !authSession?.user?.id) {
     setNotifications([]);
@@ -4487,7 +4690,17 @@ if (identifier.includes('@')) {
 }
 
       if (authMode === 'register') {
-      if (!rawIdentifier.includes('@') && !rawIdentifier.startsWith('+') && !countryCode) return setToast('Select your phone country code first.')
+        // IGtrade Official Registration Email Restriction
+if (!rawIdentifier.includes('@')) {
+  return setToast('Registration is available only with an approved email address. Phone registration is not allowed.');
+}
+
+const registrationEmail = rawIdentifier.trim().toLowerCase();
+const registrationDomain = registrationEmail.split('@')[1];
+
+if (!allowedRegistrationEmailDomains.has(registrationDomain)) {
+  return setToast('Please register using Gmail, Yahoo, Hotmail, Outlook, or iCloud email only.');
+}
       if (!authName.trim()) return setToast('Enter your full name.')
       if (authPassword.length < 6) return setToast('Password must contain at least 6 characters.')
       if (authPassword !== authConfirm) return setToast('Passwords do not match.')
@@ -6771,6 +6984,374 @@ notifications.map(n => (
 )}
       <main className="main-content">
   <WithdrawalTicker />
+
+{/* IGtrade Official KYC Verification */}
+{authSession?.user &&
+  (kycRecord?.status !== 'Approved' || showHomeKycCard) && (
+  <section className="kyc-official-card">
+    <div className="kyc-official-header">
+      <div className="kyc-brand-mark">IG</div>
+      <div className="kyc-brand-title">
+        <strong>Identity Verification</strong>
+        <span>IG Official Platforms · Secure KYC</span>
+      </div>
+      <span className={`kyc-status-badge ${(kycRecord?.status || 'Required').toLowerCase()}`}>
+        {kycRecord?.status || 'Not Verified'}
+      </span>
+    </div>
+
+    {kycRecord?.status === 'Approved' ? (
+  <div className="kyc-status-content approved">
+    <span className="kyc-status-icon approved">✓</span>
+    <div>
+      <h3>Identity Verified Successfully</h3>
+      <p>
+        Your identity has been verified by IG Official Platforms.
+        Your KYC verification is complete.
+      </p>
+      {kycRecord.reviewed_at && (
+        <small>
+          Verified on: {new Date(kycRecord.reviewed_at).toLocaleDateString()}
+        </small>
+      )}
+    </div>
+  </div>
+) : kycRecord?.status === 'Pending' ? (
+      <div className="kyc-status-content">
+        <span className="kyc-status-icon">◷</span>
+        <div>
+          <h3>Verification Under Review</h3>
+          <p>Your documents have been submitted successfully. Please wait......</p>
+        </div>
+      </div>
+    ) : (
+      <>
+        <div className="kyc-status-content">
+          <span className="kyc-status-icon">
+            {kycRecord?.status === 'Rejected' ? '!' : '✓'}
+          </span>
+          <div>
+            <h3>
+              {kycRecord?.status === 'Rejected'
+                ? 'Verification Requires Resubmission'
+                : 'Complete Your Identity Verification'}
+            </h3>
+            <p>
+              {kycRecord?.status === 'Rejected'
+                ? (kycRecord.admin_note || 'Your previous submission was not approved. Please review your documents and submit again.')
+                : 'Verify your identity securely by submitting an accepted identification document.'}
+            </p>
+          </div>
+        </div>
+
+        {!showKycForm ? (
+          <button
+            type="button"
+            className="kyc-official-button"
+            onClick={() => {
+              setKycMessage('');
+              setShowKycForm(true);
+            }}
+          >
+            <span>◈</span>
+            {kycRecord?.status === 'Rejected' ? 'Resubmit Verification' : 'Verify Your Identity'}
+            <span>→</span>
+          </button>
+        ) : (
+          <div className="kyc-official-form">
+            <div className="kyc-form-heading">
+              <h3>Submit Identity Documents</h3>
+              <p>Provide accurate information and clear document images.</p>
+            </div>
+            <label className="kyc-field-label">Country of Issue</label>
+<div className="kyc-country-search">
+  <input
+    type="text"
+    className="kyc-field"
+    placeholder="Search your country..."
+    value={kycCountry}
+    onChange={e => {
+      setKycCountry(e.target.value);
+    }}
+    list="kyc-country-list"
+    autoComplete="off"
+  />
+
+  
+<datalist id="kyc-country-list">
+  {[
+    "Afghanistan",
+    "Albania",
+    "Algeria",
+    "Andorra",
+    "Angola",
+    "Antigua and Barbuda",
+    "Argentina",
+    "Armenia",
+    "Australia",
+    "Austria",
+    "Azerbaijan",
+    "Bahamas",
+    "Bahrain",
+    "Bangladesh",
+    "Barbados",
+    "Belarus",
+    "Belgium",
+    "Belize",
+    "Benin",
+    "Bhutan",
+    "Bolivia",
+    "Bosnia and Herzegovina",
+    "Botswana",
+    "Brazil",
+    "Brunei",
+    "Bulgaria",
+    "Burkina Faso",
+    "Burundi",
+    "Cabo Verde",
+    "Cambodia",
+    "Cameroon",
+    "Canada",
+    "Central African Republic",
+    "Chad",
+    "Chile",
+    "China",
+    "Colombia",
+    "Comoros",
+    "Congo (Republic of the)",
+    "Costa Rica",
+    "Côte d'Ivoire",
+    "Croatia",
+    "Cuba",
+    "Cyprus",
+    "Czechia",
+    "Democratic People's Republic of Korea",
+    "Democratic Republic of the Congo",
+    "Denmark",
+    "Djibouti",
+    "Dominica",
+    "Dominican Republic",
+    "Ecuador",
+    "Egypt",
+    "El Salvador",
+    "Equatorial Guinea",
+    "Eritrea",
+    "Estonia",
+    "Eswatini",
+    "Ethiopia",
+    "Fiji",
+    "Finland",
+    "France",
+    "Gabon",
+    "Gambia",
+    "Georgia",
+    "Germany",
+    "Ghana",
+    "Greece",
+    "Grenada",
+    "Guatemala",
+    "Guinea",
+    "Guinea-Bissau",
+    "Guyana",
+    "Haiti",
+    "Honduras",
+    "Hungary",
+    "Iceland",
+    "India",
+    "Indonesia",
+    "Iran",
+    "Iraq",
+    "Ireland",
+    "Israel",
+    "Italy",
+    "Jamaica",
+    "Japan",
+    "Jordan",
+    "Kazakhstan",
+    "Kenya",
+    "Kiribati",
+    "Kuwait",
+    "Kyrgyzstan",
+    "Lao People's Democratic Republic",
+    "Latvia",
+    "Lebanon",
+    "Lesotho",
+    "Liberia",
+    "Libya",
+    "Liechtenstein",
+    "Lithuania",
+    "Luxembourg",
+    "Madagascar",
+    "Malawi",
+    "Malaysia",
+    "Maldives",
+    "Mali",
+    "Malta",
+    "Marshall Islands",
+    "Mauritania",
+    "Mauritius",
+    "Mexico",
+    "Micronesia",
+    "Monaco",
+    "Mongolia",
+    "Montenegro",
+    "Morocco",
+    "Mozambique",
+    "Myanmar",
+    "Namibia",
+    "Nauru",
+    "Nepal",
+    "Netherlands",
+    "New Zealand",
+    "Nicaragua",
+    "Niger",
+    "Nigeria",
+    "North Macedonia",
+    "Norway",
+    "Oman",
+    "Pakistan",
+    "Palau",
+    "Palestine",
+    "Panama",
+    "Papua New Guinea",
+    "Paraguay",
+    "Peru",
+    "Philippines",
+    "Poland",
+    "Portugal",
+    "Qatar",
+    "Republic of Korea",
+    "Republic of Moldova",
+    "Romania",
+    "Russian Federation",
+    "Rwanda",
+    "Saint Kitts and Nevis",
+    "Saint Lucia",
+    "Saint Vincent and the Grenadines",
+    "Samoa",
+    "San Marino",
+    "Sao Tome and Principe",
+    "Saudi Arabia",
+    "Senegal",
+    "Serbia",
+    "Seychelles",
+    "Sierra Leone",
+    "Singapore",
+    "Slovakia",
+    "Slovenia",
+    "Solomon Islands",
+    "Somalia",
+    "South Africa",
+    "South Sudan",
+    "Spain",
+    "Sri Lanka",
+    "Sudan",
+    "Suriname",
+    "Sweden",
+    "Switzerland",
+    "Syrian Arab Republic",
+    "Tajikistan",
+    "Thailand",
+    "Timor-Leste",
+    "Togo",
+    "Tonga",
+    "Trinidad and Tobago",
+    "Tunisia",
+    "Türkiye",
+    "Turkmenistan",
+    "Tuvalu",
+    "Uganda",
+    "Ukraine",
+    "United Arab Emirates",
+    "United Kingdom",
+    "United Republic of Tanzania",
+    "United States",
+    "Uruguay",
+    "Uzbekistan",
+    "Vanuatu",
+    "Venezuela",
+    "Viet Nam",
+    "Yemen",
+    "Zambia",
+    "Zimbabwe",
+    "Holy See"
+  ].map(country => (
+    <option key={country} value={country} />
+  ))}
+</datalist>
+</div>
+            <label className="kyc-field-label">Document Type</label>
+            <select
+              className="kyc-field"
+              value={kycDocumentType}
+              onChange={e => setKycDocumentType(e.target.value)}
+            >
+              <option value="Passport">Passport</option>
+              <option value="National ID">National ID Card</option>
+              <option value="Driving License">Driving License</option>
+            </select>
+
+            <label className="kyc-field-label">Document Number (Optional)</label>
+            <input
+              className="kyc-field"
+              type="text"
+              value={kycDocumentNumber}
+              onChange={e => setKycDocumentNumber(e.target.value)}
+              placeholder="Enter your document number"
+            />
+
+            <label className="kyc-field-label">Document Front Side</label>
+            <input
+              className="kyc-field kyc-file-input"
+              type="file"
+              accept=".jpg,.jpeg,.png,.webp,.pdf"
+              onChange={e => setKycFrontFile(e.target.files?.[0] || null)}
+            />
+
+            <label className="kyc-field-label">Document Back Side (If Applicable)</label>
+            <input
+              className="kyc-field kyc-file-input"
+              type="file"
+              accept=".jpg,.jpeg,.png,.webp,.pdf"
+              onChange={e => setKycBackFile(e.target.files?.[0] || null)}
+            />
+
+            <label className="kyc-field-label">Selfie Photo</label>
+            <input
+              className="kyc-field kyc-file-input"
+              type="file"
+              accept=".jpg,.jpeg,.png,.webp"
+              onChange={e => setKycSelfieFile(e.target.files?.[0] || null)}
+            />
+
+            {kycMessage && (
+              <p className="kyc-form-message">{kycMessage}</p>
+            )}
+
+            <div className="kyc-form-actions">
+              <button
+                type="button"
+                className="kyc-cancel-button"
+                onClick={() => setShowKycForm(false)}
+              >
+                Cancel
+              </button>
+
+              <button
+                type="button"
+                className="kyc-official-button"
+                disabled={kycSaving}
+                onClick={submitKyc}
+              >
+                {kycSaving ? 'Submitting...' : 'Submit for Review'}
+              </button>
+            </div>
+          </div>
+        )}
+      </>
+    )}
+  </section>
+)}
   {page === 'Home' && <section className="page-section">
           <div className="welcome-row"><div><div className="binance-wallet panel">
   <div className="wallet-heading">
@@ -6999,7 +7580,7 @@ const goldPoints = candles
     : '—'}
 </td>
 
-<td>
+<td>S
   {Number(gold.supplyTonnes) > 0
     ? Number(gold.supplyTonnes).toLocaleString('en-US', {
         maximumFractionDigits: 2
@@ -9945,7 +10526,22 @@ style={{ touchAction: 'pan-y', cursor: 'crosshair' }}
   <section className="page-section assets-page">
     <div className="eyebrow">WALLET OVERVIEW</div>
     <h1>Your <span className="gold-text">Assets</span></h1>
+   <div className="panel assets-profile-card">
+  <button
+    type="button"
+    className="assets-profile-button"
+    onClick={() => setAssetsAction('MyProfile')}
+  >
+    <span className="assets-profile-icon">♙</span>
 
+    <span className="assets-profile-text">
+      <strong>My Profile</strong>
+      <small>Manage your personal information</small>
+    </span>
+
+    <span className="assets-profile-arrow">›</span>
+  </button>
+</div>
     <div className="assets-total-card panel">
       <div className="assets-total-heading">
         <span>Estimated Total Value</span>
@@ -10700,24 +11296,6 @@ setTransferAmount(String(available));
         <span className="status-pill status-on">IGtrade Account</span>
       </div>
     </div>
-<div className="panel assets-profile-card">
-  <button
-    type="button"
-    className="assets-profile-button"
-    onClick={() => setAssetsAction('MyProfile')}
-  >
-    <span className="assets-profile-icon">♙</span>
-
-    <span className="assets-profile-text">
-      <strong>My Profile</strong>
-      <small>Manage your personal information</small>
-    </span>
-
-    <span className="assets-profile-arrow">›</span>
-  </button>
-</div>
-
-
 {assetsAction === 'MyProfile' && (
   <div className="myprofile-popup-overlay">
     <div className="myprofile-popup">
@@ -10742,9 +11320,10 @@ setTransferAmount(String(available));
 
       <div className="myprofile-popup-content">
         <MyProfile
-          session={authSession}
-          supabase={supabase}
-        />
+  session={authSession}
+  supabase={supabase}
+  kycRecord={kycRecord}
+/>
       </div>
     </div>
   </div>

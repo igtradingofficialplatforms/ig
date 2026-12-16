@@ -100,6 +100,12 @@ const [noticeSending, setNoticeSending] = useState(false);
   const [advancedRejectionNotes, setAdvancedRejectionNotes] = useState({});
 const [latestLoginByUser, setLatestLoginByUser] = useState({});
 const [loginCountryLoading, setLoginCountryLoading] = useState(false);
+
+// IGtrade KYC Admin State
+const [kycSubmissions, setKycSubmissions] = useState([]);
+const [kycLoading, setKycLoading] = useState(false);
+const [kycReviewingId, setKycReviewingId] = useState(null);
+const [kycReviewNotes, setKycReviewNotes] = useState({});
   const goTo = (page) => {
     setActivePage(page);
     setSearch('');
@@ -208,15 +214,129 @@ useEffect(() => {
     active = false;
   };
 }, [supabase, adminOpen]);
+// =====================================
+// IGTRADE KYC ADMIN MANAGEMENT
+// =====================================
+
+const loadKycSubmissions = async () => {
+  if (!supabase) return;
+
+  setKycLoading(true);
+
+  try {
+    const { data, error } = await supabase
+      .from('kyc_submissions')
+      .select('*')
+      .order('created_at', { ascending: false });
+
+    if (error) throw error;
+
+    setKycSubmissions(data || []);
+
+  } catch (error) {
+    console.error('KYC submissions loading failed:', error);
+    setToast?.(`KYC loading failed: ${error.message}`);
+  } finally {
+    setKycLoading(false);
+  }
+};
+
+useEffect(() => {
+  if (!adminOpen || !supabase) return;
+
+  loadKycSubmissions();
+}, [supabase, adminOpen]);
+
+const reviewKycSubmission = async (submissionId, status) => {
+  if (!supabase || kycReviewingId) return;
+
+  if (!['Approved', 'Rejected'].includes(status)) return;
+
+  const note = (kycReviewNotes[submissionId] || '').trim();
+
+  if (status === 'Rejected' && !note) {
+    setToast?.('Please write a rejection reason first.');
+    return;
+  }
+
+  setKycReviewingId(submissionId);
+
+  try {
+    const {
+      data: { user },
+      error: userError
+    } = await supabase.auth.getUser();
+
+    if (userError || !user?.id) {
+      throw new Error('Admin session unavailable. Please sign in again.');
+    }
+
+    const { error } = await supabase
+      .from('kyc_submissions')
+      .update({
+        status,
+        admin_note: status === 'Rejected' ? note : '',
+        reviewed_by: user.id,
+        reviewed_at: new Date().toISOString()
+      })
+      .eq('id', submissionId);
+
+    if (error) throw error;
+
+    await loadKycSubmissions();
+
+    setKycReviewNotes(previous => ({
+      ...previous,
+      [submissionId]: ''
+    }));
+
+    setToast?.(
+      status === 'Approved'
+        ? 'KYC verification approved successfully.'
+        : 'KYC verification rejected. User can resubmit.'
+    );
+
+  } catch (error) {
+    console.error('KYC review failed:', error);
+    setToast?.(`KYC review failed: ${error.message}`);
+  } finally {
+    setKycReviewingId(null);
+  }
+};
+// Open private KYC document securely
+const openKycDocument = async (filePath) => {
+  if (!supabase || !filePath) {
+    setToast?.('KYC document is unavailable.');
+    return;
+  }
+
+  try {
+    const { data, error } = await supabase.storage
+      .from('kyc-documents')
+      .createSignedUrl(filePath, 60);
+
+    if (error) throw error;
+
+    if (!data?.signedUrl) {
+      throw new Error('Could not generate secure document link.');
+    }
+
+    window.open(data.signedUrl, '_blank', 'noopener,noreferrer');
+  } catch (error) {
+    console.error('KYC document opening failed:', error);
+    setToast?.(`Document opening failed: ${error.message}`);
+  }
+};
   const navItems = [
-    { name: 'Overview', icon: '⌂' },
-    { name: 'Requests', icon: '▤' },
-    { name: 'Borrow', icon: '⇄' },
-    { name: 'Users', icon: '♙' },
-    { name: 'Monitoring', icon: '◉' },
-    { name: 'Support', icon: '☏' },
-    { name: 'Settings', icon: '⚙' }
-  ];
+  { name: 'Overview', icon: '⌂' },
+  { name: 'Requests', icon: '▤' },
+  { name: 'Borrow', icon: '⇄' },
+  { name: 'Users', icon: '♙' },
+  { name: 'KYC Verification', icon: '▣' },
+  { name: 'Monitoring', icon: '◉' },
+  { name: 'Support', icon: '☏' },
+  { name: 'Settings', icon: '⚙' }
+];
 
   const pendingCount = requests.filter(r => r.status === 'Pending').length;
   const pendingBorrow = advancedRequests.filter(r => r.status === 'Pending').length;
@@ -624,6 +744,12 @@ const toggleDepositAsset = async (asset) => {
               {item.name === 'Borrow' && pendingBorrow > 0 && (
                 <b>{pendingBorrow}</b>
               )}
+              {item.name === 'KYC Verification' &&
+  kycSubmissions.filter(item => item.status === 'Pending').length > 0 && (
+    <b>
+      {kycSubmissions.filter(item => item.status === 'Pending').length}
+    </b>
+  )}
             </button>
           ))}
         </nav>
@@ -1236,6 +1362,194 @@ const toggleDepositAsset = async (asset) => {
             </section>
           </>
         )}
+
+{activePage === 'KYC Verification' && (
+  <section className="admin-panel-card kyc-admin-panel">
+    <div className="admin-card-heading">
+      <div>
+        <h3>IGtrade Identity Verification</h3>
+        <p className="admin-help">
+          Review submitted identity documents and manage verification status.
+        </p>
+      </div>
+
+      <button
+        type="button"
+        className="btn btn-small btn-outline"
+        onClick={loadKycSubmissions}
+        disabled={kycLoading}
+      >
+        {kycLoading ? 'Loading...' : 'Refresh'}
+      </button>
+    </div>
+
+    <div className="admin-summary-line">
+      <span>Total submissions</span>
+      <strong>{kycSubmissions.length}</strong>
+    </div>
+
+    <div className="admin-summary-line">
+      <span>Pending review</span>
+      <strong>
+        {kycSubmissions.filter(item => item.status === 'Pending').length}
+      </strong>
+    </div>
+
+    {kycLoading ? (
+      <div className="empty-state">Loading KYC submissions...</div>
+    ) : kycSubmissions.length === 0 ? (
+      <div className="empty-state">
+        No identity verification submissions found.
+      </div>
+    ) : (
+      kycSubmissions
+        .filter(item => {
+          const member = members.find(m => m.id === item.user_id);
+          const term = search.toLowerCase();
+
+          return !term ||
+            String(member?.email || '').toLowerCase().includes(term) ||
+            String(member?.name || '').toLowerCase().includes(term) ||
+            String(item.country || '').toLowerCase().includes(term) ||
+            String(item.document_type || '').toLowerCase().includes(term) ||
+            String(item.user_id || '').toLowerCase().includes(term);
+        })
+        .map(item => {
+          const member = members.find(m => m.id === item.user_id);
+
+          return (
+            <article className="kyc-admin-card" key={item.id}>
+              <div className="kyc-admin-card-header">
+                <div>
+                  <strong>{member?.name || 'IGtrade Member'}</strong>
+                  <p>{member?.email || item.user_id}</p>
+                </div>
+
+                <span className={`kyc-status-badge ${(item.status || 'pending').toLowerCase()}`}>
+                  {item.status}
+                </span>
+              </div>
+
+              <div className="kyc-admin-details">
+                <div>
+                  <span>Country</span>
+                  <strong>{item.country || 'N/A'}</strong>
+                </div>
+
+                <div>
+                  <span>Document Type</span>
+                  <strong>{item.document_type || 'N/A'}</strong>
+                </div>
+
+                <div>
+                  <span>Document Number</span>
+                  <strong>{item.document_number || 'Not provided'}</strong>
+                </div>
+
+                <div>
+                  <span>Submitted</span>
+                  <strong>
+                    {item.created_at
+                      ? new Date(item.created_at).toLocaleString()
+                      : 'N/A'}
+                  </strong>
+                </div>
+              </div>
+
+              <div className="kyc-admin-documents">
+                <strong>Submitted Documents</strong>
+
+                <div className="kyc-admin-document-buttons">
+                  {item.front_path && (
+                    <button
+                      type="button"
+                      className="btn btn-small btn-outline"
+                      onClick={() => openKycDocument(item.front_path)}
+                    >
+                      View Front
+                    </button>
+                  )}
+
+                  {item.back_path && (
+                    <button
+                      type="button"
+                      className="btn btn-small btn-outline"
+                      onClick={() => openKycDocument(item.back_path)}
+                    >
+                      View Back
+                    </button>
+                  )}
+
+                  {item.selfie_path && (
+                    <button
+                      type="button"
+                      className="btn btn-small btn-outline"
+                      onClick={() => openKycDocument(item.selfie_path)}
+                    >
+                      View Selfie
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              {item.status === 'Pending' && (
+                <>
+                  <label className="field-label">
+                    Rejection Reason (Required only when rejecting)
+                  </label>
+
+                  <textarea
+                    className="text-input"
+                    rows={3}
+                    value={kycReviewNotes[item.id] || ''}
+                    onChange={e =>
+                      setKycReviewNotes(previous => ({
+                        ...previous,
+                        [item.id]: e.target.value
+                      }))
+                    }
+                    placeholder="Write the reason if the submitted documents are not acceptable..."
+                  />
+
+                  <div className="request-actions">
+                    <button
+                      type="button"
+                      className="btn btn-small btn-gold"
+                      disabled={kycReviewingId === item.id}
+                      onClick={() => reviewKycSubmission(item.id, 'Approved')}
+                    >
+                      {kycReviewingId === item.id ? 'Processing...' : 'Approve KYC'}
+                    </button>
+
+                    <button
+                      type="button"
+                      className="btn btn-small btn-outline"
+                      disabled={kycReviewingId === item.id}
+                      onClick={() => reviewKycSubmission(item.id, 'Rejected')}
+                    >
+                      Reject KYC
+                    </button>
+                  </div>
+                </>
+              )}
+
+              {item.status === 'Rejected' && item.admin_note && (
+                <div className="admin-warning">
+                  Rejection reason: {item.admin_note}
+                </div>
+              )}
+
+              {item.status === 'Approved' && (
+                <div className="admin-help">
+                  This user's identity verification has been approved.
+                </div>
+              )}
+            </article>
+          );
+        })
+    )}
+  </section>
+)}
 
         {activePage === 'Monitoring' && (
           <section className="admin-panel-card">

@@ -25,7 +25,7 @@ const emptyProfile = {
   avatar_url: ''
 }
 
-export default function MyProfile({ session, supabase, onProfileUpdate }) {
+export default function MyProfile({ session, supabase, onProfileUpdate, kycRecord }) {
   const [profile, setProfile] = useState(emptyProfile)
   const [originalProfile, setOriginalProfile] = useState(emptyProfile)
   const [loading, setLoading] = useState(true)
@@ -35,7 +35,7 @@ export default function MyProfile({ session, supabase, onProfileUpdate }) {
   const [photoPreview, setPhotoPreview] = useState('')
   const [message, setMessage] = useState('')
   const [messageType, setMessageType] = useState('success')
-
+const [showKycDetails, setShowKycDetails] = useState(false)
   const user = session?.user
 
   useEffect(() => {
@@ -276,6 +276,114 @@ export default function MyProfile({ session, supabase, onProfileUpdate }) {
         </div>
       </section>
 
+      {/* IGtrade Official KYC Menu */}
+<section className="mp-card mp-kyc-menu-card">
+  <button
+    type="button"
+    className="mp-kyc-menu-button"
+    onClick={() => setShowKycDetails(true)}
+  >
+    <span className="mp-kyc-menu-icon">
+      <FiShield />
+    </span>
+
+    <span className="mp-kyc-menu-text">
+      <strong>KYC Verification</strong>
+      <small>Identity verification and status details</small>
+    </span>
+
+    <span className={`mp-kyc-badge ${(kycRecord?.status || 'not-submitted').toLowerCase()}`}>
+      {kycRecord?.status || 'Not Submitted'}
+    </span>
+
+    <span className="mp-kyc-menu-arrow">›</span>
+  </button>
+</section>
+
+{/* KYC Verification Details */}
+{showKycDetails && (
+  <section className="mp-card mp-kyc-card">
+    <div className="mp-section-heading">
+      <div>
+        <h3>Identity Verification</h3>
+        <p className="mp-section-subtitle">
+          IG Official Platforms · KYC Verification Status
+        </p>
+      </div>
+
+      <button
+        type="button"
+        className="mp-edit"
+        onClick={() => setShowKycDetails(false)}
+      >
+        <FiX /> Close
+      </button>
+    </div>
+
+    {!kycRecord ? (
+      <div className="mp-kyc-content not-submitted">
+        <strong>Verification Not Submitted</strong>
+        <p>
+          Please submit your identity documents to complete
+          your account verification.
+        </p>
+      </div>
+    ) : (
+      <div className={`mp-kyc-content ${kycRecord.status.toLowerCase()}`}>
+        {kycRecord.status === 'Approved' ? (
+          <>
+            <strong>Identity Verified Successfully</strong>
+            <p>
+              Your identity has been verified by IG Official Platforms.
+              Your KYC verification is complete.
+            </p>
+          </>
+        ) : kycRecord.status === 'Pending' ? (
+          <>
+            <strong>Verification Under Review</strong>
+            <p>
+              Your documents have been submitted successfully.
+              Our verification team is reviewing your information.
+            </p>
+          </>
+        ) : kycRecord.status === 'Rejected' ? (
+          <>
+            <strong>Verification Rejected</strong>
+            <p>
+              Your KYC submission was not approved.
+              Please review the reason below and submit your documents again.
+            </p>
+
+            {kycRecord.admin_note && (
+              <div className="mp-kyc-reason">
+                <strong>Admin Review Reason</strong>
+                <p>{kycRecord.admin_note}</p>
+              </div>
+            )}
+          </>
+        ) : null}
+
+        <div className="mp-kyc-details">
+          <span><strong>Country:</strong> {kycRecord.country || '—'}</span>
+          <span><strong>Document:</strong> {kycRecord.document_type || '—'}</span>
+          <span>
+            <strong>Submitted:</strong>{' '}
+            {kycRecord.created_at
+              ? new Date(kycRecord.created_at).toLocaleDateString()
+              : '—'}
+          </span>
+
+          {kycRecord.reviewed_at && (
+            <span>
+              <strong>Reviewed:</strong>{' '}
+              {new Date(kycRecord.reviewed_at).toLocaleDateString()}
+            </span>
+          )}
+        </div>
+      </div>
+    )}
+  </section>
+)}
       <section className="mp-card">
         <div className="mp-section-heading">
           <div>
