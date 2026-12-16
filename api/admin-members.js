@@ -96,7 +96,9 @@ if (membersError) {
 
 const members = (profiles || []).map(member => {
   const authUser = authUsersById.get(member.id);
-  const isVerified = Boolean(authUser?.email_confirmed_at);
+ const isVerified = Boolean(
+  authUser?.email_confirmed_at || authUser?.confirmed_at
+);
 
   return {
     ...member,
