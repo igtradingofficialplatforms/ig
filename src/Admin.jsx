@@ -1198,6 +1198,7 @@ const toggleDepositAsset = async (asset) => {
                     <tr>
                       <th>User</th>
                       <th>Email</th>
+                      <th>Verification Status</th>
                       <th>User ID</th>
                       <th>Virtual Balance</th>
                       <th>Last Login Country</th>
@@ -1218,7 +1219,29 @@ const toggleDepositAsset = async (asset) => {
   >
                         <td>{m.name || 'Student'}</td>
                         <td>{m.email || 'N/A'}</td>
-                        <td>{m.id || 'N/A'}</td>
+<td>
+  <span
+    style={{
+      display: 'inline-block',
+      padding: '5px 10px',
+      borderRadius: '20px',
+      fontSize: '12px',
+      fontWeight: 700,
+      color: m.email_verified ? '#16a34a' : '#d97706',
+      background: m.email_verified
+        ? 'rgba(22, 163, 74, 0.12)'
+        : 'rgba(217, 119, 6, 0.12)',
+      border: `1px solid ${
+        m.email_verified
+          ? 'rgba(22, 163, 74, 0.35)'
+          : 'rgba(217, 119, 6, 0.35)'
+      }`
+    }}
+  >
+    {m.verification_status || 'Pending'}
+  </span>
+</td>
+<td>{m.id || 'N/A'}</td>
                         <td>{money(m.balance)}</td>
                         <td>
                         {loginCountryLoading
