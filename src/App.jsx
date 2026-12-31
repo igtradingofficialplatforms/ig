@@ -6174,16 +6174,16 @@ if (!Number.isFinite(tradePrice) || tradePrice <= 0) {
 
   if (tradeStarting) return;
 
-  const rate = duration === 30 ? 0.20
-    : duration === 60 ? 0.40 : 0.80;
+ const rate = duration === 30 ? 0.25
+  : duration === 60 ? 0.40 : 0.80;
 
   const targetPrice = Number(
-    (tradePrice * (
-      direction === 'BUY'
-        ? 1 + rate / 100
-        : 1 - rate / 100
-    )).toFixed(tradePrice < 10 ? 5 : 2)
-  );
+  (tradePrice * (
+    direction === 'BUY'
+      ? 1 + rate
+      : 1 - rate
+  )).toFixed(tradePrice < 10 ? 5 : 2)
+);
 
   setTradeStarting(true);
 
@@ -7542,7 +7542,7 @@ notifications.map(n => (
           <button
             type="button"
             className="kyc-official-button"
-            onOpenKyc={() => {
+            onClick={() => {
   setKycMessage('');
   setShowKycForm(true);
   setShowKycFullPage(true);
@@ -8565,14 +8565,20 @@ const goldPoints = candles
 timeframe={chartTimeframe}
 onTimeframeChange={setChartTimeframe}
 />
-            {trade && <div className={`trade-result ${trade.done ? 'result-done' : ''}`}>{trade.awaitingDone && (
+{trade && <div className={`trade-result ${trade.done ? 'result-done' : ''}`}>
+ {trade.awaitingDone && (
   <button
-    className="btn btn-gold btn-full"
+    type="button"
+    className="trade-review-btn"
     onClick={finishTrade}
+    aria-label="View trade result"
   >
-    REVIEW TRADE RESULT
+    <span className="trade-review-icon" aria-hidden="true">↗</span>
+    <span>View Trade Result</span>
+    <span className="trade-review-arrow" aria-hidden="true">›</span>
   </button>
-)}<div className="result-grid"><div><small>Asset</small><strong>{trade.assetName || trade.symbol}</strong></div><div><small>Direction</small><strong>{trade.direction}</strong></div><div><small>Duration</small><strong>{trade.duration}s</strong></div><div><small>Trade amount</small><strong>{money(trade.amount)}</strong></div><div><small>Opening price</small><strong>{quotePrice(trade.openPrice ?? trade.price, trade.symbol)}</strong></div><div><small>Target price</small><strong>{quotePrice(trade.targetPrice, trade.symbol)}</strong></div><div><small>Closing price</small><strong>{trade.endPrice == null ? 'Waiting for close' : quotePrice(trade.endPrice, trade.symbol)}</strong></div><div>
+)}
+<div className="result-grid"><div><small>Asset</small><strong>{trade.assetName || trade.symbol}</strong></div><div><small>Direction</small><strong>{trade.direction}</strong></div><div><small>Duration</small><strong>{trade.duration}s</strong></div><div><small>Trade amount</small><strong>{money(trade.amount)}</strong></div><div><small>Opening price</small><strong>{quotePrice(trade.openPrice ?? trade.price, trade.symbol)}</strong></div><div><small>Target price</small><strong>{quotePrice(trade.targetPrice, trade.symbol)}</strong></div><div><small>Closing price</small><strong>{trade.endPrice == null ? 'Waiting for close' : quotePrice(trade.endPrice, trade.symbol)}</strong></div><div>
   <small>{!trade.done ? 'EXPECTED RESULT' : trade.profit < 0 ? 'LOSS' : 'PROFIT'}</small>
   <strong className={
     trade.done
@@ -8585,7 +8591,7 @@ onTimeframeChange={setChartTimeframe}
     }
   </strong>
 </div><div><small>rate</small><strong className="gold-text">{Math.round(trade.virtualRate * 100)}%</strong></div></div><div className="trade-timestamps"><span>Opened: {trade.openTime || trade.startedAt}</span><span>{trade.closeTime ? `Closed: ${trade.closeTime}` : trade.awaitingDone ?'': 'Waiting for timer to finish.'}</span></div><Candles compact candles={trade.done || trade.awaitingDone ? (trade.endCandles || liveCandles[trade.symbol] || []) : (liveCandles[trade.symbol] || trade.startCandles || [])} targetPrice={trade.targetPrice} /><div className="result-top"><span className="eyebrow">{trade.done ? 'TRADE COMPLETED' : trade.awaitingDone ? 'REVIEW TRADE RESULT' : 'TRADE IN PROGRESS'}</span>{trade.done ? <span className="status-pill status-on">Saved ✓</span> : trade.awaitingDone ? <span className="status-pill status-on">Timer ended</span> : <span className="countdown">Remaining:{String(Math.floor(remaining / 60)).padStart(2, '0')}:{String(remaining % 60).padStart(2, '0')}</span>}</div>{trade.done && <><p className="result-message">Saved to Profile → Trades with opening price, target price, closing price and chart snapshot.</p><button className="btn btn-gold" onClick={() => { setTrade(null); setRemaining(0) }}>Start another trade</button></>}</div>}
-          </div><div className="panel trade-controls"><div className="control-head"><h2>Place trade</h2><span className="tiny-tag">IG</span></div><div className="label-row"><label>Direction</label></div><div className="direction-row"><button className={`direction buy ${direction === 'BUY' ? 'direction-active' : ''}`} onClick={() => setDirection('BUY')}>↗ BUY</button><button className={`direction sell ${direction === 'SELL' ? 'direction-active' : ''}`} onClick={() => setDirection('SELL')}>↘ SELL</button></div><label className="field-label">Trade duration</label><div className="duration-options">{[30, 60, 120].map(d => <button key={d} className={duration === d ? 'duration-active' : ''} onClick={() => { setDuration(d); setAmount(d === 30 ? '100' : d === 60 ? '12000' : '35000') }}><strong>{d}s</strong><small>{d === 30 ? '20% rate' : d === 60 ? '40% rate' : '80% rate'}</small></button>)}</div><label className="field-label" htmlFor="amount">Amount (USDT)</label><div className="amount-input"><span>$</span><input id="amount" type="number" min="1" value={amount} onChange={e => setAmount(e.target.value)} /></div><div className="amount-hint">{duration === 30 ? 'Amount range: $20 – $10,000' : duration === 60 ? '$12,000 – $30,000' : '$35,000 – $99,000'} · Account balance: {money(balance)}</div><button className="btn btn-gold btn-full btn-large"disabled={tradeStarting || !!(trade && !trade.done)}onClick={startTrade}
+          </div><div className="panel trade-controls"><div className="control-head"><h2>Place trade</h2><span className="tiny-tag">IG</span></div><div className="label-row"><label>Direction</label></div><div className="direction-row"><button className={`direction buy ${direction === 'BUY' ? 'direction-active' : ''}`} onClick={() => setDirection('BUY')}>↗ BUY</button><button className={`direction sell ${direction === 'SELL' ? 'direction-active' : ''}`} onClick={() => setDirection('SELL')}>↘ SELL</button></div><label className="field-label">Trade duration</label><div className="duration-options">{[30, 60, 120].map(d => <button key={d} className={duration === d ? 'duration-active' : ''} onClick={() => { setDuration(d); setAmount(d === 30 ? '100' : d === 60 ? '12000' : '35000') }}><strong>{d}s</strong><small>{d === 30 ? '25% rate' : d === 60 ? '40% rate' : '80% rate'}</small></button>)}</div><label className="field-label" htmlFor="amount">Amount (USDT)</label><div className="amount-input"><span>$</span><input id="amount" type="number" min="1" value={amount} onChange={e => setAmount(e.target.value)} /></div><div className="amount-hint">{duration === 30 ? 'Amount range: $20 – $10,000' : duration === 60 ? '$12,000 – $30,000' : '$35,000 – $99,000'} · Account balance: {money(balance)}</div><button className="btn btn-gold btn-full btn-large"disabled={tradeStarting || !!(trade && !trade.done)}onClick={startTrade}
 >{tradeStarting ? 'Saving trade...' : !tradeEnabled ? 'Trading' : trade && !trade.done ? `Trade running · ${remaining}s` : 'Start trade'} <span>↗</span></button><p className="fine-print">IG trading platforms</p></div></div>
         </section>}
 {page === 'AI Trading' && (
